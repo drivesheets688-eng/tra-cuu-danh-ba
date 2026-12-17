@@ -3,6 +3,9 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate" />
+  <meta http-equiv="Pragma" content="no-cache" />
+  <meta http-equiv="Expires" content="0" />
   <meta name="theme-color" content="#070b14" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="mobile-web-app-capable" content="yes" />
@@ -61,12 +64,11 @@
       display: none !important;
     }
 
-    /* ===== TOP BAR (CHỐNG ĐÈ CHỮ TRÊN MỌI KÍCH THƯỚC ĐIỆN THOẠI) ===== */
+    /* ===== TOP BAR (LUÔN XẾP 2 HÀNG GỌN ĐẸP, TUYỆT ĐỐI KHÔNG ĐÈ CHỮ) ===== */
     .top-bar {
       display: flex;
-      align-items: center;
-      justify-content: space-between;
-      flex-wrap: wrap;
+      flex-direction: column;
+      align-items: stretch;
       gap: 8px;
       padding: 10px 12px;
       background: var(--bg-surface);
@@ -77,10 +79,10 @@
     .brand {
       display: flex;
       align-items: center;
+      justify-content: space-between;
       flex-wrap: wrap;
-      gap: 7px;
-      min-width: 0;
-      flex: 1 1 auto;
+      gap: 8px;
+      width: 100%;
     }
 
     .brand-badges {
@@ -128,33 +130,15 @@
     .top-actions {
       display: flex;
       align-items: center;
+      justify-content: flex-end;
       gap: 6px;
-      flex-shrink: 0;
+      width: 100%;
+      padding-top: 7px;
+      border-top: 1px solid rgba(40, 53, 72, 0.65);
     }
 
-    @media (max-width: 480px) {
-      .top-bar {
-        flex-direction: column;
-        align-items: stretch;
-        gap: 8px;
-        padding: 10px 12px;
-      }
-
-      .brand {
-        width: 100%;
-        justify-content: space-between;
-      }
-
-      .top-actions {
-        width: 100%;
-        justify-content: flex-end;
-        padding-top: 7px;
-        border-top: 1px solid rgba(40, 53, 72, 0.65);
-      }
-
-      .top-actions #btnSpeaker {
-        margin-right: auto;
-      }
+    .top-actions #btnSpeaker {
+      margin-right: auto;
     }
 
     .icon-pill-btn {
@@ -2336,9 +2320,15 @@
         var name = String(voice.name || '').toLowerCase();
         var score = 10;
         if (lang === 'vi-vn' || lang === 'vi_vn') score += 20;
-        if (/(natural|neural|online|google)/.test(name)) score += 50;
+        if (voice.localService) score += 25;
+        if (/(natural|neural|online|google)/.test(name)) score += 35;
         if (/(hoaimy|namminh|linh|an)/.test(name)) score += 30;
         return score;
+      }
+
+      function isRestrictedInAppWebView() {
+        var ua = String(navigator.userAgent || '');
+        return /Zalo|FBAN|FBAV|Line/i.test(ua);
       }
 
       function refreshVietnameseVoice() {
@@ -2395,6 +2385,8 @@
         updateSpeakerUI();
         if (!state.speakerEnabled) {
           stopSpeaking();
+        } else {
+          speakText('Đã bật loa đọc', true);
         }
       });
 
@@ -2423,30 +2415,30 @@
         updateSpeakingUI();
       }
 
-      function speakText(text, forceSpeak) {
-        if ((!state.speakerEnabled && !forceSpeak) || !('speechSynthesis' in window) || !text) {
+      function speakText(text, forceSpeak, retryWithoutVoice) {
+        if ((!state.speakerEnabled && !forceSpeak) || !text) {
           stopSpeaking();
           return;
         }
 
-        var wasBusy = false;
-        try {
-          wasBusy = window.speechSynthesis.speaking || window.speechSynthesis.pending;
-        } catch (e) {}
+        if (!('speechSynthesis' in window) || typeof SpeechSynthesisUtterance === 'undefined') {
+          stopSpeaking();
+          showStatusNotice(
+            'Trình duyệt hiện tại không hỗ trợ đọc giọng nói. Hãy bấm dấu ⋮ góc trên phải → Mở bằng trình duyệt (Chrome/Safari).',
+            true
+          );
+          return;
+        }
 
         if (state.speechFallbackTimer) {
           clearTimeout(state.speechFallbackTimer);
           state.speechFallbackTimer = null;
         }
 
-        if (wasBusy) {
-          try {
-            window.speechSynthesis.cancel();
-          } catch (e) {}
-        }
-
         try {
-          window.speechSynthesis.resume();
+          if (window.speechSynthesis.speaking || window.speechSynthesis.pending) {
+            window.speechSynthesis.cancel();
+          }
         } catch (e) {}
 
         refreshVietnameseVoice();
@@ -2455,7 +2447,7 @@
         utterance.lang = 'vi-VN';
         utterance.rate = 0.94;
         utterance.pitch = 1.0;
-        if (state.viVoice) {
+        if (!retryWithoutVoice && state.viVoice) {
           utterance.voice = state.viVoice;
         }
 
@@ -2464,6 +2456,8 @@
         updateSpeakingUI();
 
         var finished = false;
+        var didStart = false;
+
         function onFinishSpeech() {
           if (finished) return;
           finished = true;
@@ -2476,25 +2470,57 @@
           updateSpeakingUI();
         }
 
+        utterance.onstart = function () {
+          didStart = true;
+        };
         utterance.onend = onFinishSpeech;
-        utterance.onerror = onFinishSpeech;
-
-        var estimatedMs = Math.max(2500, Math.min(20000, text.length * 105));
-        state.speechFallbackTimer = setTimeout(onFinishSpeech, estimatedMs);
-
-        var startSpeakNow = function () {
-          try {
-            window.speechSynthesis.resume();
-            window.speechSynthesis.speak(utterance);
-          } catch (err) {
-            onFinishSpeech();
+        utterance.onerror = function () {
+          if (!didStart && !retryWithoutVoice && state.viVoice) {
+            finished = true;
+            speakText(text, forceSpeak, true);
+            return;
+          }
+          onFinishSpeech();
+          if (isRestrictedInAppWebView()) {
+            showStatusNotice(
+              'Trình duyệt trong Zalo đang chặn âm thanh đọc. Hãy bấm dấu ⋮ góc trên phải → Mở bằng trình duyệt (Chrome/Safari) để nghe loa đọc.',
+              true
+            );
           }
         };
 
-        if (wasBusy) {
-          setTimeout(startSpeakNow, 70);
-        } else {
-          startSpeakNow();
+        var estimatedMs = Math.max(2500, Math.min(20000, text.length * 115));
+        state.speechFallbackTimer = setTimeout(onFinishSpeech, estimatedMs);
+
+        // Nếu sau 1300ms trình duyệt hoàn toàn im lặng (thường gặp trong Zalo WebView) -> thử không ép giọng hoặc báo mở trình duyệt ngoài
+        setTimeout(function () {
+          if (finished || didStart) return;
+          try {
+            if (window.speechSynthesis.speaking) {
+              didStart = true;
+              return;
+            }
+          } catch (e) {}
+          if (!retryWithoutVoice && state.viVoice) {
+            finished = true;
+            speakText(text, forceSpeak, true);
+            return;
+          }
+          onFinishSpeech();
+          if (isRestrictedInAppWebView()) {
+            showStatusNotice(
+              'Zalo đang chặn loa đọc giọng nói. Chạm dấu ⋮ góc trên phải → Mở bằng trình duyệt (Chrome/Safari) để nghe đọc tự động.',
+              true
+            );
+          }
+        }, 1300);
+
+        // Gọi speak() đồng bộ trực tiếp để giữ quyền kích hoạt âm thanh (user gesture) trên iOS/Android
+        try {
+          window.speechSynthesis.resume();
+          window.speechSynthesis.speak(utterance);
+        } catch (err) {
+          onFinishSpeech();
         }
       }
 
