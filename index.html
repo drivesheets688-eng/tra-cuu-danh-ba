@@ -38,6 +38,19 @@
       -webkit-tap-highlight-color: transparent;
     }
 
+    button,
+    a,
+    input,
+    select,
+    textarea,
+    .field-item,
+    .suggest-item,
+    .candidate-item,
+    .recent-chip,
+    .key-btn {
+      touch-action: manipulation;
+    }
+
     html, body {
       margin: 0;
       padding: 0;
@@ -1301,6 +1314,7 @@
       var API_URL = 'https://script.google.com/macros/s/AKfycbx4YfMZDQx6Kfbly4mD-PyuR_hWoSWcdIHbt-sL0l9WHQ_GA32NV18fYisbWXmc_wy2zQ/exec';
 
       var STORAGE_PIN_TOKEN_KEY = 'gv_lookup_pin_token_v2';
+      var STORAGE_DIR_CACHE_KEY = 'gv_lookup_dir_cache_v2';
       var STORAGE_SPEAKER_KEY = 'gv_lookup_speaker_enabled_v1';
       var STORAGE_RECENT_KEY = 'gv_lookup_recent_names_v1';
 
@@ -1313,6 +1327,7 @@
       var state = {
         authMode: 'USER',
         isAdmin: false,
+        currentDataHash: '',
         secretHeaders: [],
         pinInput: '',
         pinVerifying: false,
@@ -1539,6 +1554,7 @@
           state.liveSuggestTimer = null;
         }
         state.isAdmin = false;
+        state.currentDataHash = '';
         state.secretHeaders = [];
         state.headers = [];
         state.defaultColumns = [];
@@ -1589,10 +1605,78 @@
         }
       }
 
+      function clearLocalDirectoryCache() {
+        try {
+          localStorage.removeItem(STORAGE_DIR_CACHE_KEY);
+        } catch (e) {}
+      }
+
+      function saveLocalUserDirectoryCache(res) {
+        // Tuyệt đối không lưu dữ liệu chứa cột mật của phiên Quản trị vào localStorage
+        if (!res || res.isAdmin || res.role === 'ADMIN') {
+          clearLocalDirectoryCache();
+          return;
+        }
+        try {
+          var bundle = {
+            role: 'USER',
+            isAdmin: false,
+            tokenExpiresAt: Number(res.tokenExpiresAt) || 0,
+            dataHash: String(res.dataHash || ''),
+            defaultColumns: Array.isArray(res.defaultColumns) ? res.defaultColumns : [],
+            abbreviations: Array.isArray(res.abbreviations) ? res.abbreviations : [],
+            headers: Array.isArray(res.headers) ? res.headers : [],
+            secretHeaders: [],
+            records: Array.isArray(res.records) ? res.records : [],
+            savedAt: Date.now()
+          };
+          localStorage.setItem(STORAGE_DIR_CACHE_KEY, JSON.stringify(bundle));
+        } catch (e) {}
+      }
+
+      function updateLocalCacheTokenMeta(res) {
+        try {
+          var raw = localStorage.getItem(STORAGE_DIR_CACHE_KEY);
+          if (!raw) return;
+          var parsed = JSON.parse(raw);
+          if (!parsed || parsed.isAdmin || parsed.role === 'ADMIN') {
+            clearLocalDirectoryCache();
+            return;
+          }
+          if (res && res.tokenExpiresAt) {
+            parsed.tokenExpiresAt = Number(res.tokenExpiresAt) || parsed.tokenExpiresAt;
+            localStorage.setItem(STORAGE_DIR_CACHE_KEY, JSON.stringify(parsed));
+          }
+        } catch (e) {}
+      }
+
+      function readLocalUserDirectoryCache() {
+        try {
+          var raw = localStorage.getItem(STORAGE_DIR_CACHE_KEY);
+          if (!raw) return null;
+          var parsed = JSON.parse(raw);
+          if (!parsed || parsed.isAdmin || parsed.role === 'ADMIN') {
+            clearLocalDirectoryCache();
+            return null;
+          }
+          if (!Array.isArray(parsed.headers) || !Array.isArray(parsed.records)) {
+            return null;
+          }
+          if (parsed.tokenExpiresAt && Date.now() > Number(parsed.tokenExpiresAt)) {
+            clearLocalDirectoryCache();
+            return null;
+          }
+          return parsed;
+        } catch (e) {
+          return null;
+        }
+      }
+
       function lockSessionNow() {
         try {
           localStorage.removeItem(STORAGE_PIN_TOKEN_KEY);
         } catch (e) {}
+        clearLocalDirectoryCache();
         clearSensitiveMemoryState();
         clearPinLockCountdown();
         setAuthMode('USER');
@@ -1654,26 +1738,93 @@
       }
 
       function initFromServer(forceRefresh) {
-        showScreen('loading');
-        els.recordCountLabel.textContent = forceRefresh ? 'Đang đồng bộ' : 'Đang kết nối';
+        var endpoint = String(API_URL || '').trim();
+        if (!endpoint || endpoint.indexOf('https://script.google.com/') !== 0) {
+          clearLocalDirectoryCache();
+          callBackendApi({ action: 'initApp' })
+            .then(handleServerAuthResponse)
+            .catch(handleServerError);
+          return;
+        }
+
         var savedToken = '';
         try {
           savedToken = localStorage.getItem(STORAGE_PIN_TOKEN_KEY) || '';
         } catch (e) {}
 
+        if (!forceRefresh) {
+          if (savedToken) {
+            var localCache = readLocalUserDirectoryCache();
+            if (localCache) {
+              // Mở tức thì giao diện chính từ dữ liệu USER thường đã cắt sạch cột mật, rồi đồng bộ ngầm với máy chủ
+              loadDirectoryIntoMemory(localCache);
+              showScreen('main');
+              els.btnSync.classList.remove('hidden');
+              els.btnLockApp.classList.remove('hidden');
+              resetConversation();
+              els.recordCountLabel.textContent = state.records.length + ' GV • Đang cập nhật';
+
+              callBackendApi({
+                action: 'initApp',
+                pinToken: savedToken,
+                forceRefresh: false,
+                clientDataHash: localCache.dataHash || ''
+              })
+                .then(function (res) {
+                  handleServerAuthResponse(res, { isBackgroundSync: true });
+                })
+                .catch(function (err) {
+                  handleServerError(err, { isBackgroundSync: true });
+                });
+              return;
+            }
+          } else {
+            // Chưa có phiên đăng nhập -> mở ngay bàn phím PIN tức thì thay vì bắt chờ màn hình loading
+            clearLocalDirectoryCache();
+            clearPinLockCountdown();
+            setAuthMode('USER');
+            els.recordCountLabel.textContent = 'Đang kết nối';
+            els.btnSync.classList.add('hidden');
+            els.btnLockApp.classList.add('hidden');
+            showScreen('pin');
+
+            callBackendApi({
+              action: 'initApp',
+              pinToken: '',
+              forceRefresh: false
+            })
+              .then(function (res) {
+                handleServerAuthResponse(res, { isBgEmptyTokenCheck: true });
+              })
+              .catch(function (err) {
+                handleServerError(err, { isBgEmptyTokenCheck: true });
+              });
+            return;
+          }
+        }
+
+        showScreen('loading');
+        els.recordCountLabel.textContent = forceRefresh ? 'Đang đồng bộ' : 'Đang kết nối';
         callBackendApi({
           action: 'initApp',
           pinToken: savedToken,
-          forceRefresh: Boolean(forceRefresh)
+          forceRefresh: Boolean(forceRefresh),
+          clientDataHash: !forceRefresh && !state.isAdmin ? state.currentDataHash || '' : ''
         })
-          .then(handleServerAuthResponse)
-          .catch(handleServerError);
+          .then(function (res) {
+            handleServerAuthResponse(res, { fromManualSync: Boolean(forceRefresh) });
+          })
+          .catch(function (err) {
+            handleServerError(err, { fromManualSync: Boolean(forceRefresh) });
+          });
       }
 
-      function handleServerAuthResponse(res) {
+      function handleServerAuthResponse(res, opts) {
+        var flowOpts = opts || {};
         state.pinVerifying = false;
 
         if (!res || res.status === 'ERROR' || res.status === 'CONFIG_ERROR' || res.status === 'NO_API_URL') {
+          clearLocalDirectoryCache();
           clearSensitiveMemoryState();
           els.closedMessage.textContent = (res && res.message) || 'Đã xảy ra lỗi kết nối.';
           els.recordCountLabel.textContent =
@@ -1689,6 +1840,7 @@
         }
 
         if (res.status === 'CLOSED') {
+          clearLocalDirectoryCache();
           clearSensitiveMemoryState();
           els.closedMessage.textContent = res.message || 'Hệ thống tra cứu đang tạm đóng';
           els.recordCountLabel.textContent = 'Tạm đóng';
@@ -1699,6 +1851,14 @@
         }
 
         if (res.status === 'NEED_PIN') {
+          if (flowOpts.isBgEmptyTokenCheck) {
+            if (!els.screenMain.classList.contains('hidden') || state.pinVerifying) {
+              return;
+            }
+            els.recordCountLabel.textContent = 'Cần PIN';
+            return;
+          }
+          clearLocalDirectoryCache();
           try {
             localStorage.removeItem(STORAGE_PIN_TOKEN_KEY);
           } catch (e) {}
@@ -1745,6 +1905,30 @@
           return;
         }
 
+        if (res.status === 'NOT_MODIFIED') {
+          clearPinLockCountdown();
+          try {
+            if (res.pinToken) {
+              localStorage.setItem(STORAGE_PIN_TOKEN_KEY, res.pinToken);
+            }
+          } catch (e) {}
+          if (res.isAdmin || res.role === 'ADMIN') {
+            clearLocalDirectoryCache();
+          } else {
+            updateLocalCacheTokenMeta(res);
+          }
+          els.recordCountLabel.textContent = state.records.length + ' GV';
+          els.btnSync.classList.remove('hidden');
+          els.btnLockApp.classList.remove('hidden');
+          if (els.screenMain.classList.contains('hidden')) {
+            showScreen('main');
+          }
+          if (flowOpts.fromManualSync) {
+            showStatusNotice('Dữ liệu hiện tại đã là bản mới nhất.', false);
+          }
+          return;
+        }
+
         if (res.status === 'OK') {
           clearPinLockCountdown();
           try {
@@ -1753,16 +1937,43 @@
             }
           } catch (e) {}
 
+          if (res.isAdmin || res.role === 'ADMIN') {
+            clearLocalDirectoryCache();
+          } else {
+            saveLocalUserDirectoryCache(res);
+          }
+
+          var userAlreadyInteracting =
+            flowOpts.isBackgroundSync &&
+            !els.screenMain.classList.contains('hidden') &&
+            (state.step !== STEPS.SEARCH_NAME ||
+              Boolean(state.selectedEntry) ||
+              String(els.manualInput.value || '').trim() !== '');
+
           loadDirectoryIntoMemory(res);
           showScreen('main');
           els.btnSync.classList.remove('hidden');
           els.btnLockApp.classList.remove('hidden');
-          resetConversation();
+
+          if (userAlreadyInteracting) {
+            showStatusNotice('Đã đồng bộ ngầm dữ liệu mới nhất từ Google Sheets.', false);
+          } else {
+            resetConversation();
+          }
         }
       }
 
-      function handleServerError(err) {
+      function handleServerError(err, opts) {
+        var flowOpts = opts || {};
         state.pinVerifying = false;
+        if (flowOpts.isBackgroundSync && !els.screenMain.classList.contains('hidden') && state.records.length > 0) {
+          els.recordCountLabel.textContent = state.records.length + ' GV';
+          return;
+        }
+        if (flowOpts.isBgEmptyTokenCheck && !els.screenPin.classList.contains('hidden')) {
+          els.recordCountLabel.textContent = 'Cần PIN';
+          return;
+        }
         els.closedMessage.textContent = (err && err.message) || 'Không thể kết nối máy chủ API Apps Script.';
         els.btnSync.classList.add('hidden');
         els.btnLockApp.classList.add('hidden');
@@ -1988,6 +2199,7 @@
 
       function loadDirectoryIntoMemory(payload) {
         state.isAdmin = Boolean(payload.isAdmin);
+        state.currentDataHash = String(payload.dataHash || '');
         state.secretHeaders = Array.isArray(payload.secretHeaders) ? payload.secretHeaders : [];
         if (state.isAdmin) {
           els.adminBadge.classList.remove('hidden');
@@ -3483,7 +3695,19 @@
         if (!state.selectedEntry) return;
         state.highlightedHeader = headerName;
         updateQuickFieldButtons();
-        renderLecturerCard();
+        var fieldRows = els.fieldList.children;
+        if (!fieldRows || fieldRows.length === 0) {
+          renderLecturerCard();
+        } else {
+          for (var rIdx = 0; rIdx < fieldRows.length; rIdx++) {
+            var rowNode = fieldRows[rIdx];
+            if (rowNode.getAttribute && rowNode.getAttribute('data-header') === headerName) {
+              rowNode.classList.add('highlighted');
+            } else {
+              rowNode.classList.remove('highlighted');
+            }
+          }
+        }
 
         var rawVal = String(state.selectedEntry.raw[headerName] || '').trim();
         var displayVal = rawVal !== '' ? rawVal : 'Chưa cập nhật';
@@ -3727,7 +3951,7 @@
         }
         state.liveSuggestTimer = setTimeout(function () {
           renderLiveSuggestions(els.manualInput.value);
-        }, 150);
+        }, 75);
       });
 
       els.btnClearInput.addEventListener('click', function () {
