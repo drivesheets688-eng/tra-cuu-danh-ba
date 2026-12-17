@@ -1,0 +1,3795 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="theme-color" content="#070b14" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="Tra Cứu GV" />
+  <title>Tra Cứu Giảng Viên</title>
+  <style>
+    :root {
+      --bg-primary: #060a13;
+      --bg-surface: #0f172a;
+      --bg-elevated: #1e293b;
+      --bg-card-row: #0a101d;
+      --border-subtle: #283548;
+      --text-primary: #f8fafc;
+      --text-secondary: #cbd5e1;
+      --text-muted: #94a3b8;
+      --accent-blue: #38bdf8;
+      --accent-blue-strong: #0284c7;
+      --accent-green: #10b981;
+      --accent-amber: #f59e0b;
+      --accent-red: #ef4444;
+      --radius-lg: 16px;
+      --radius-md: 12px;
+      --safe-top: env(safe-area-inset-top, 0px);
+      --safe-bottom: env(safe-area-inset-bottom, 0px);
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      width: 100%;
+      min-height: 100dvh;
+      background-color: var(--bg-primary);
+      color: var(--text-primary);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      line-height: 1.45;
+      overscroll-behavior-y: contain;
+    }
+
+    .app-shell {
+      max-width: 560px;
+      min-height: 100dvh;
+      margin: 0 auto;
+      padding: calc(10px + var(--safe-top)) 14px calc(24px + var(--safe-bottom));
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .hidden {
+      display: none !important;
+    }
+
+    /* ===== TOP BAR (GỌN 1 DÒNG CÂN ĐỐI) ===== */
+    .top-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 9px 12px;
+      background: var(--bg-surface);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-md);
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      min-width: 0;
+      flex: 1;
+    }
+
+    .brand-title {
+      font-size: 15.5px;
+      font-weight: 800;
+      color: var(--text-primary);
+      white-space: nowrap;
+    }
+
+    .count-pill {
+      display: inline-flex;
+      align-items: center;
+      height: 22px;
+      padding: 0 8px;
+      border-radius: 999px;
+      background: rgba(56, 189, 248, 0.14);
+      border: 1px solid rgba(56, 189, 248, 0.35);
+      color: var(--accent-blue);
+      font-size: 11.5px;
+      font-weight: 700;
+      white-space: nowrap;
+    }
+
+    .admin-pill {
+      display: inline-flex;
+      align-items: center;
+      height: 22px;
+      padding: 0 8px;
+      border-radius: 999px;
+      background: rgba(245, 158, 11, 0.18);
+      border: 1px solid rgba(245, 158, 11, 0.55);
+      color: #fcd34d;
+      font-size: 11px;
+      font-weight: 800;
+      white-space: nowrap;
+    }
+
+    .top-actions {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-shrink: 0;
+    }
+
+    .icon-pill-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 5px;
+      height: 36px;
+      padding: 0 11px;
+      border-radius: 999px;
+      border: 1px solid var(--border-subtle);
+      background: var(--bg-elevated);
+      color: var(--text-primary);
+      font-size: 12.5px;
+      font-weight: 700;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: transform 0.12s ease, background-color 0.15s ease, border-color 0.15s ease;
+    }
+
+    .icon-pill-btn.icon-only {
+      width: 36px;
+      padding: 0;
+      font-size: 15px;
+    }
+
+    .icon-pill-btn:active {
+      transform: scale(0.95);
+    }
+
+    .icon-pill-btn.speaker-on {
+      background: rgba(16, 185, 129, 0.16);
+      border-color: var(--accent-green);
+      color: #6ee7b7;
+    }
+
+    .icon-pill-btn.speaker-off {
+      background: rgba(239, 68, 68, 0.14);
+      border-color: var(--accent-red);
+      color: #fca5a5;
+    }
+
+    /* ===== FULLSCREEN STATES (LOADING / CLOSED / PIN) ===== */
+    .center-screen {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 20px 10px;
+      gap: 18px;
+    }
+
+    .state-card {
+      width: 100%;
+      background: var(--bg-surface);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-lg);
+      padding: 28px 20px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .spinner {
+      width: 42px;
+      height: 42px;
+      border: 4px solid var(--bg-elevated);
+      border-top-color: var(--accent-blue);
+      border-radius: 50%;
+      animation: spin 0.85s linear infinite;
+    }
+
+    @keyframes spin {
+      to { transform: rotate(360deg); }
+    }
+
+    .closed-icon {
+      width: 64px;
+      height: 64px;
+      border-radius: 50%;
+      background: rgba(239, 68, 68, 0.15);
+      border: 2px solid var(--accent-red);
+      color: #fca5a5;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 30px;
+    }
+
+    .closed-title {
+      margin: 0;
+      font-size: 21px;
+      font-weight: 800;
+      color: #fecaca;
+    }
+
+    .closed-desc {
+      margin: 0;
+      font-size: 14.5px;
+      color: var(--text-secondary);
+    }
+
+    /* ===== PIN PAD ===== */
+    .pin-title {
+      margin: 0;
+      font-size: 20px;
+      font-weight: 800;
+    }
+
+    .pin-subtitle {
+      margin: 0;
+      font-size: 14px;
+      color: var(--text-secondary);
+    }
+
+    .pin-dots {
+      display: flex;
+      gap: 14px;
+      margin: 6px 0;
+    }
+
+    .pin-dot {
+      width: 48px;
+      height: 56px;
+      border-radius: 12px;
+      border: 2px solid var(--border-subtle);
+      background: var(--bg-primary);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 26px;
+      font-weight: 800;
+      color: var(--accent-blue);
+      transition: border-color 0.15s ease, transform 0.15s ease;
+    }
+
+    .pin-dot.filled {
+      border-color: var(--accent-blue);
+      transform: translateY(-1px);
+    }
+
+    .pin-error {
+      min-height: 20px;
+      font-size: 14px;
+      font-weight: 700;
+      color: #fca5a5;
+    }
+
+    .keypad {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+      width: 100%;
+      max-width: 300px;
+    }
+
+    .key-btn {
+      height: 56px;
+      border-radius: 14px;
+      border: 1px solid var(--border-subtle);
+      background: var(--bg-elevated);
+      color: var(--text-primary);
+      font-size: 22px;
+      font-weight: 800;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      user-select: none;
+    }
+
+    .key-btn:active {
+      background: var(--accent-blue-strong);
+      border-color: var(--accent-blue);
+    }
+
+    .key-btn.key-muted {
+      font-size: 15px;
+      font-weight: 700;
+      color: var(--text-secondary);
+      background: var(--bg-primary);
+    }
+
+    .primary-btn {
+      height: 44px;
+      padding: 0 16px;
+      border-radius: 10px;
+      border: none;
+      background: var(--accent-blue-strong);
+      color: #ffffff;
+      font-size: 15px;
+      font-weight: 800;
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+
+    .primary-btn:active {
+      opacity: 0.88;
+    }
+
+    .pin-mode-tabs {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 6px;
+      width: 100%;
+      max-width: 310px;
+      padding: 4px;
+      border-radius: 12px;
+      background: var(--bg-primary);
+      border: 1px solid var(--border-subtle);
+    }
+
+    .pin-mode-btn {
+      height: 36px;
+      border: none;
+      border-radius: 9px;
+      background: transparent;
+      color: var(--text-muted);
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: background-color 0.15s ease, color 0.15s ease;
+    }
+
+    .pin-mode-btn.active {
+      background: var(--bg-elevated);
+      color: #ffffff;
+    }
+
+    .pin-mode-btn.admin-active {
+      background: rgba(245, 158, 11, 0.22);
+      color: #fcd34d;
+    }
+
+    .admin-login-box {
+      width: 100%;
+      max-width: 310px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .admin-input-wrap {
+      position: relative;
+      display: flex;
+      align-items: center;
+    }
+
+    .admin-pass-input {
+      width: 100%;
+      height: 48px;
+      padding: 0 44px 0 14px;
+      border-radius: 12px;
+      border: 2px solid var(--border-subtle);
+      background: var(--bg-primary);
+      color: #ffffff;
+      font-size: 16px;
+      outline: none;
+    }
+
+    .admin-pass-input:focus {
+      border-color: var(--accent-amber);
+    }
+
+    .admin-eye-btn {
+      position: absolute;
+      right: 8px;
+      width: 32px;
+      height: 32px;
+      border: none;
+      border-radius: 8px;
+      background: var(--bg-elevated);
+      color: var(--text-secondary);
+      cursor: pointer;
+      font-size: 14px;
+    }
+
+    .admin-submit-btn {
+      background: #d97706;
+    }
+
+    /* ===== MAIN WORKSPACE ===== */
+    .main-view {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .step-banner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 8px 12px;
+      background: var(--bg-surface);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-md);
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--accent-blue);
+    }
+
+    .step-banner.step-2 {
+      border-color: var(--accent-amber);
+      color: #fcd34d;
+    }
+
+    .step-banner.step-3 {
+      border-color: var(--accent-green);
+      color: #6ee7b7;
+    }
+
+    .step-left {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      min-width: 0;
+      flex: 1;
+    }
+
+    .speed-chip {
+      font-size: 11px;
+      font-weight: 700;
+      padding: 1px 6px;
+      border-radius: 999px;
+      background: rgba(16, 185, 129, 0.14);
+      color: #6ee7b7;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
+    .reset-btn {
+      height: 30px;
+      padding: 0 10px;
+      border-radius: 8px;
+      border: 1px solid var(--border-subtle);
+      background: var(--bg-elevated);
+      color: var(--text-primary);
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+
+    /* ===== SEARCH PANEL + LIVE AUTOCOMPLETE + QUICK BUTTONS ===== */
+    .text-controls-panel {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      padding: 10px;
+      background: var(--bg-surface);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-md);
+    }
+
+    .manual-bar {
+      display: flex;
+      gap: 8px;
+      align-items: center;
+    }
+
+    .input-wrap {
+      position: relative;
+      flex: 1;
+      min-width: 0;
+      display: flex;
+      align-items: center;
+    }
+
+    .manual-input {
+      width: 100%;
+      height: 44px;
+      padding: 0 36px 0 12px;
+      border-radius: 10px;
+      border: 1px solid var(--border-subtle);
+      background: var(--bg-primary);
+      color: #ffffff;
+      font-size: 16px;
+      outline: none;
+    }
+
+    .manual-input:focus {
+      border-color: var(--accent-blue);
+    }
+
+    .manual-input::placeholder {
+      color: var(--text-muted);
+      font-size: 13.5px;
+    }
+
+    .clear-input-btn {
+      position: absolute;
+      right: 6px;
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      border: none;
+      background: var(--bg-elevated);
+      color: var(--text-secondary);
+      font-size: 13px;
+      font-weight: 800;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .kbd-mic-row {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .kbd-mic-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 5px;
+      height: 32px;
+      padding: 0 11px;
+      border-radius: 8px;
+      border: 1px solid rgba(56, 189, 248, 0.4);
+      background: rgba(56, 189, 248, 0.12);
+      color: #bae6fd;
+      font-size: 12.5px;
+      font-weight: 700;
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+
+    .kbd-mic-btn:active {
+      transform: scale(0.97);
+    }
+
+    .kbd-mic-tip {
+      font-size: 11.5px;
+      color: var(--text-muted);
+      line-height: 1.3;
+    }
+
+    /* LIVE AUTOCOMPLETE DROPDOWN */
+    .live-suggest-box {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      padding-top: 2px;
+    }
+
+    .live-suggest-header {
+      font-size: 11.5px;
+      font-weight: 700;
+      color: var(--accent-blue);
+      padding: 0 2px;
+    }
+
+    .suggest-item {
+      width: 100%;
+      text-align: left;
+      padding: 9px 11px;
+      border-radius: 10px;
+      border: 1px solid var(--border-subtle);
+      background: var(--bg-primary);
+      color: var(--text-primary);
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+
+    .suggest-item:active {
+      border-color: var(--accent-blue);
+      background: rgba(56, 189, 248, 0.14);
+    }
+
+    .suggest-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .suggest-name {
+      font-size: 15px;
+      font-weight: 800;
+      color: #ffffff;
+    }
+
+    .match-tag {
+      font-size: 10.5px;
+      font-weight: 800;
+      padding: 1px 6px;
+      border-radius: 999px;
+      flex-shrink: 0;
+    }
+
+    .match-tag.phonetic {
+      background: rgba(245, 158, 11, 0.18);
+      color: #fcd34d;
+    }
+
+    .match-tag.fuzzy {
+      background: rgba(56, 189, 248, 0.18);
+      color: #7dd3fc;
+    }
+
+    .suggest-meta {
+      font-size: 12.5px;
+      color: var(--text-muted);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .quick-fields-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 6px;
+    }
+
+    .quick-chip-btn {
+      height: 36px;
+      padding: 0 6px;
+      border-radius: 9px;
+      border: 1px solid var(--border-subtle);
+      background: var(--bg-elevated);
+      color: var(--text-primary);
+      font-size: 12.5px;
+      font-weight: 700;
+      cursor: pointer;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      transition: transform 0.1s ease, background-color 0.15s ease, border-color 0.15s ease, opacity 0.15s ease;
+    }
+
+    .quick-chip-btn:active {
+      transform: scale(0.96);
+    }
+
+    .quick-chip-btn.disabled-hint {
+      opacity: 0.45;
+    }
+
+    .quick-chip-btn.active {
+      background: rgba(16, 185, 129, 0.22);
+      border-color: var(--accent-green);
+      color: #6ee7b7;
+    }
+
+    /* ===== RECENT HISTORY CHIPS ===== */
+    .recent-bar {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      padding: 8px 10px;
+      background: var(--bg-surface);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-md);
+    }
+
+    .recent-title {
+      font-size: 11.5px;
+      font-weight: 700;
+      color: var(--text-muted);
+    }
+
+    .recent-chips {
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    .recent-chip {
+      height: 30px;
+      padding: 0 10px;
+      border-radius: 999px;
+      border: 1px solid var(--border-subtle);
+      background: var(--bg-primary);
+      color: var(--text-secondary);
+      font-size: 12.5px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .recent-chip:active {
+      border-color: var(--accent-blue);
+      color: #ffffff;
+    }
+
+    /* ===== SPEAKING BAR & NOTICE BOX ===== */
+    .speaking-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 7px 11px;
+      border-radius: 10px;
+      border: 1px solid var(--accent-green);
+      background: rgba(16, 185, 129, 0.15);
+      color: #6ee7b7;
+      font-size: 12.5px;
+      font-weight: 700;
+    }
+
+    .stop-speak-btn {
+      height: 26px;
+      padding: 0 10px;
+      border-radius: 7px;
+      border: 1px solid var(--accent-green);
+      background: var(--bg-surface);
+      color: #ffffff;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+
+    .status-notice {
+      padding: 10px 12px;
+      background: var(--bg-surface);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-md);
+      font-size: 13.5px;
+      font-weight: 600;
+      color: var(--text-secondary);
+    }
+
+    .status-notice.is-phonetic {
+      border-color: rgba(245, 158, 11, 0.5);
+      background: rgba(245, 158, 11, 0.1);
+      color: #fde68a;
+    }
+
+    /* ===== ANSWER SPOTLIGHT (PHÍA TRÊN THẺ KHI HỎI TRƯỜNG RIÊNG) ===== */
+    .answer-spotlight {
+      background: linear-gradient(135deg, rgba(16, 185, 129, 0.2), rgba(14, 165, 233, 0.14));
+      border: 2px solid var(--accent-green);
+      border-radius: var(--radius-md);
+      padding: 12px 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .answer-spotlight-label {
+      font-size: 12px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: #6ee7b7;
+    }
+
+    .answer-spotlight-value {
+      font-size: 20px;
+      font-weight: 900;
+      color: #ffffff;
+      word-break: break-word;
+    }
+
+    .answer-spotlight-actions {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    /* ===== CANDIDATE LIST (STEP 2: >= 2 NGƯỜI HOẶC GỢI Ý GẦN ĐÚNG) ===== */
+    .candidate-list {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .candidate-header-note {
+      font-size: 13px;
+      font-weight: 700;
+      color: #fcd34d;
+      padding: 0 2px;
+    }
+
+    .candidate-item {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      padding: 12px 14px;
+      border-radius: 12px;
+      border: 1px solid var(--accent-amber);
+      background: rgba(245, 158, 11, 0.1);
+      color: #ffffff;
+      cursor: pointer;
+      text-align: left;
+      width: 100%;
+    }
+
+    .candidate-item:active {
+      background: rgba(245, 158, 11, 0.22);
+    }
+
+    .candidate-line {
+      font-size: 15.5px;
+      font-weight: 800;
+      color: #ffffff;
+      line-height: 1.4;
+    }
+
+    .candidate-line .cand-year {
+      color: #fcd34d;
+    }
+
+    .candidate-sub {
+      font-size: 13px;
+      color: var(--text-secondary);
+    }
+
+    /* ===== RESULT DETAIL CARD (XẾP DỌC 2 TẦNG CHỐNG VỠ CHỮ) ===== */
+    .result-card {
+      background: var(--bg-surface);
+      border: 2px solid var(--accent-blue);
+      border-radius: var(--radius-lg);
+      padding: 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .result-header {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      padding-bottom: 10px;
+      border-bottom: 1px solid var(--border-subtle);
+    }
+
+    .result-name {
+      margin: 0;
+      font-size: 21px;
+      font-weight: 900;
+      color: #ffffff;
+      line-height: 1.25;
+    }
+
+    .result-sub-meta {
+      font-size: 13.5px;
+      font-weight: 700;
+      color: var(--accent-blue);
+      line-height: 1.35;
+    }
+
+    .card-toolbar {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .card-tool-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 5px;
+      height: 34px;
+      padding: 0 12px;
+      border-radius: 9px;
+      border: 1px solid var(--border-subtle);
+      background: var(--bg-elevated);
+      color: var(--text-primary);
+      font-size: 12.5px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .card-tool-btn.copied {
+      background: var(--accent-green);
+      border-color: var(--accent-green);
+      color: #060a13;
+    }
+
+    .field-list {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    /* Bố cục xếp dọc 2 tầng: nhãn nhỏ phía trên, giá trị 100% chiều ngang bên dưới */
+    .field-item {
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+      padding: 10px 12px;
+      border-radius: 11px;
+      background: var(--bg-card-row);
+      border: 1px solid var(--border-subtle);
+      cursor: pointer;
+      transition: border-color 0.15s ease, background-color 0.15s ease;
+    }
+
+    .field-item.priority-b4 {
+      border-color: rgba(56, 189, 248, 0.5);
+    }
+
+    .field-item.highlighted {
+      border-color: var(--accent-green);
+      border-width: 2px;
+      background: rgba(16, 185, 129, 0.14);
+    }
+
+    .field-label-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .field-label {
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--text-muted);
+      line-height: 1.3;
+    }
+
+    .field-priority-tag {
+      display: inline-block;
+      padding: 1px 6px;
+      border-radius: 999px;
+      background: rgba(56, 189, 248, 0.16);
+      color: var(--accent-blue);
+      font-size: 10px;
+      font-weight: 800;
+      flex-shrink: 0;
+    }
+
+    .field-secret-tag {
+      display: inline-block;
+      padding: 1px 6px;
+      border-radius: 999px;
+      background: rgba(239, 68, 68, 0.2);
+      border: 1px solid rgba(239, 68, 68, 0.45);
+      color: #fca5a5;
+      font-size: 10px;
+      font-weight: 800;
+      flex-shrink: 0;
+    }
+
+    .field-tags-group {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      flex-shrink: 0;
+    }
+
+    .field-value-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .field-value {
+      font-size: 16.5px;
+      font-weight: 800;
+      color: var(--text-primary);
+      text-align: left;
+      word-break: break-word;
+      line-height: 1.38;
+      flex: 1;
+      min-width: 140px;
+    }
+
+    .field-value.is-placeholder {
+      color: var(--text-muted);
+      font-weight: 600;
+      font-style: italic;
+      font-size: 14.5px;
+    }
+
+    .field-actions-row {
+      display: flex;
+      gap: 7px;
+      flex-shrink: 0;
+    }
+
+    .action-mini-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 4px;
+      height: 34px;
+      padding: 0 12px;
+      border-radius: 8px;
+      border: 1px solid var(--border-subtle);
+      background: var(--bg-elevated);
+      color: #ffffff;
+      font-size: 12.5px;
+      font-weight: 800;
+      text-decoration: none;
+      cursor: pointer;
+    }
+
+    .action-mini-btn.call-btn {
+      background: rgba(16, 185, 129, 0.22);
+      border-color: var(--accent-green);
+      color: #6ee7b7;
+    }
+
+    .action-mini-btn.copy-btn {
+      background: rgba(56, 189, 248, 0.16);
+      border-color: var(--accent-blue);
+      color: #bae6fd;
+    }
+
+    .action-mini-btn.copied {
+      background: var(--accent-green);
+      border-color: var(--accent-green);
+      color: #060a13;
+    }
+
+    /* ===== PWA INSTALL MODAL ===== */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.75);
+      display: flex;
+      align-items: flex-end;
+      justify-content: center;
+      padding: 16px;
+      z-index: 50;
+    }
+
+    .modal-sheet {
+      width: 100%;
+      max-width: 500px;
+      background: var(--bg-surface);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-lg);
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .modal-sheet h3 {
+      margin: 0;
+      font-size: 18px;
+    }
+
+    .modal-sheet p {
+      margin: 0;
+      font-size: 14px;
+      color: var(--text-secondary);
+    }
+
+    .shake {
+      animation: shake 0.36s ease;
+    }
+
+    @keyframes shake {
+      0%, 100% { transform: translateX(0); }
+      20%, 60% { transform: translateX(-8px); }
+      40%, 80% { transform: translateX(8px); }
+    }
+  </style>
+</head>
+<body>
+  <div class="app-shell">
+    <!-- TOP BAR (GỌN 1 DÒNG) -->
+    <header class="top-bar">
+      <div class="brand">
+        <div class="brand-title">Tra Cứu GV</div>
+        <span id="recordCountLabel" class="count-pill">Đang kết nối</span>
+        <span id="adminBadge" class="admin-pill hidden">Quản trị</span>
+      </div>
+      <div class="top-actions">
+        <button id="btnInstallPwa" class="icon-pill-btn icon-only hidden" type="button" title="Cài ra màn hình chính" aria-label="Cài ứng dụng">
+          <span>📲</span>
+        </button>
+        <button id="btnSpeaker" class="icon-pill-btn speaker-on" type="button" aria-label="Bật hoặc tắt loa đọc">
+          <span id="speakerIcon">🔊</span>
+          <span id="speakerLabel">Loa BẬT</span>
+        </button>
+        <button id="btnSync" class="icon-pill-btn icon-only hidden" type="button" title="Đồng bộ dữ liệu mới nhất" aria-label="Đồng bộ lại">
+          <span>↻</span>
+        </button>
+        <button id="btnLockApp" class="icon-pill-btn icon-only hidden" type="button" title="Khóa phiên tra cứu" aria-label="Khóa phiên">
+          <span>🔒</span>
+        </button>
+      </div>
+    </header>
+
+    <!-- LOADING SCREEN -->
+    <section id="screenLoading" class="center-screen">
+      <div class="state-card">
+        <div class="spinner"></div>
+        <div style="font-size: 17px; font-weight: 800;">Đang tải danh bạ...</div>
+        <div style="font-size: 14px; color: var(--text-muted);">Đang kiểm tra bảo mật &amp; nạp dữ liệu từ máy chủ API</div>
+      </div>
+    </section>
+
+    <!-- CLOSED SCREEN -->
+    <section id="screenClosed" class="center-screen hidden">
+      <div class="state-card">
+        <div class="closed-icon">🔒</div>
+        <h2 id="closedMessage" class="closed-title">Hệ thống tra cứu đang tạm đóng</h2>
+        <p class="closed-desc">Vui lòng liên hệ quản trị viên để mở lại quyền truy cập trên bảng tính.</p>
+        <button id="btnRetryClosed" class="primary-btn" type="button">Kiểm tra lại</button>
+      </div>
+    </section>
+
+    <!-- PIN SCREEN -->
+    <section id="screenPin" class="center-screen hidden">
+      <div class="state-card" id="pinCard">
+        <div class="pin-mode-tabs" role="tablist" aria-label="Chọn chế độ đăng nhập">
+          <button id="tabModeUser" class="pin-mode-btn active" type="button">👤 Tra cứu</button>
+          <button id="tabModeAdmin" class="pin-mode-btn" type="button">🛡️ Quản trị</button>
+        </div>
+        <h2 id="pinTitle" class="pin-title">Nhập mã PIN bảo vệ</h2>
+        <p id="pinSubtitle" class="pin-subtitle">Nhập 4 chữ số để mở danh bạ giảng viên</p>
+        <div class="pin-dots" id="pinDots">
+          <div class="pin-dot"></div>
+          <div class="pin-dot"></div>
+          <div class="pin-dot"></div>
+          <div class="pin-dot"></div>
+        </div>
+        <div id="pinError" class="pin-error"></div>
+        <div class="keypad" id="keypad">
+          <button class="key-btn" type="button" data-key="1">1</button>
+          <button class="key-btn" type="button" data-key="2">2</button>
+          <button class="key-btn" type="button" data-key="3">3</button>
+          <button class="key-btn" type="button" data-key="4">4</button>
+          <button class="key-btn" type="button" data-key="5">5</button>
+          <button class="key-btn" type="button" data-key="6">6</button>
+          <button class="key-btn" type="button" data-key="7">7</button>
+          <button class="key-btn" type="button" data-key="8">8</button>
+          <button class="key-btn" type="button" data-key="9">9</button>
+          <button class="key-btn key-muted" type="button" data-key="clear">Xóa</button>
+          <button class="key-btn" type="button" data-key="0">0</button>
+          <button class="key-btn key-muted" type="button" data-key="back">⌫</button>
+        </div>
+        <form id="adminLoginForm" class="admin-login-box hidden" autocomplete="off">
+          <div class="admin-input-wrap">
+            <input
+              id="adminPinInput"
+              class="admin-pass-input"
+              type="password"
+              placeholder="Nhập mã Quản trị viên..."
+              aria-label="Mã Quản trị viên"
+            />
+            <button id="btnToggleAdminEye" class="admin-eye-btn" type="button" aria-label="Hiện hoặc ẩn mã">👁️</button>
+          </div>
+          <button class="primary-btn admin-submit-btn" type="submit">Mở chế độ Quản trị</button>
+        </form>
+      </div>
+    </section>
+
+    <!-- MAIN APP SCREEN -->
+    <main id="screenMain" class="main-view hidden">
+      <div id="stepBanner" class="step-banner">
+        <div class="step-left">
+          <span id="stepText">Bước 1: Nhập tên, 4 số SĐT hoặc đơn vị</span>
+          <span id="speedBadge" class="speed-chip hidden"></span>
+        </div>
+        <button id="btnResetSession" class="reset-btn hidden" type="button">Tìm mới</button>
+      </div>
+
+      <!-- BỘ TÌM KIẾM TỨC THÌ + MICRO BÀN PHÍM + 6 NÚT NHANH -->
+      <section class="text-controls-panel" aria-label="Điều khiển tra cứu thông minh">
+        <form id="manualForm" class="manual-bar" autocomplete="off">
+          <div class="input-wrap">
+            <input
+              id="manualInput"
+              class="manual-input"
+              type="text"
+              enterkeyhint="search"
+              placeholder="Tìm tên, 4 số SĐT hoặc đơn vị..."
+              aria-label="Ô tìm kiếm thông minh"
+            />
+            <button id="btnClearInput" class="clear-input-btn hidden" type="button" aria-label="Xóa chữ">✕</button>
+          </div>
+          <button class="primary-btn" type="submit">Tìm</button>
+        </form>
+
+        <div class="kbd-mic-row">
+          <button id="btnKbdMic" class="kbd-mic-btn" type="button">🎤 Micro bàn phím</button>
+          <span class="kbd-mic-tip">Chạm để nói bằng Micro bàn phím điện thoại (hỗ trợ đồng âm)</span>
+        </div>
+
+        <!-- LIVE AUTOCOMPLETE (HIỆN TỨC THÌ KHI GÕ / NÓI VÀO Ô) -->
+        <div id="liveSuggestBox" class="live-suggest-box hidden"></div>
+
+        <div id="quickFieldBar" class="quick-fields-grid" aria-label="Nút bấm nhanh trường ưu tiên">
+          <button class="quick-chip-btn disabled-hint" type="button" data-quick-field="Số điện thoại">Điện thoại</button>
+          <button class="quick-chip-btn disabled-hint" type="button" data-quick-field="STK">STK</button>
+          <button class="quick-chip-btn disabled-hint" type="button" data-quick-field="Đơn vị">Đơn vị</button>
+          <button class="quick-chip-btn disabled-hint" type="button" data-quick-field="Chức vụ">Chức vụ</button>
+          <button class="quick-chip-btn disabled-hint" type="button" data-quick-field="Trình độ">Trình độ</button>
+          <button class="quick-chip-btn disabled-hint" type="button" data-quick-field="Ngày sinh">Ngày sinh</button>
+        </div>
+      </section>
+
+      <!-- LỊCH SỬ TRA CỨU GẦN ĐÂY -->
+      <section id="recentBar" class="recent-bar hidden">
+        <div class="recent-title">Tra cứu gần đây:</div>
+        <div id="recentChips" class="recent-chips"></div>
+      </section>
+
+      <!-- THANH TRẠNG THÁI ĐANG ĐỌC LOA -->
+      <div id="speakingBar" class="speaking-bar hidden">
+        <span>🔊 Đang đọc bằng giọng nói thông minh...</span>
+        <button id="btnStopSpeak" class="stop-speak-btn" type="button">Dừng</button>
+      </div>
+
+      <!-- THÔNG BÁO NGẮN (CHỈ HIỆN KHI CẦN THIẾT) -->
+      <div id="statusNotice" class="status-notice hidden"></div>
+
+      <!-- KHUNG TIÊU ĐIỂM (CHỈ HIỆN KHI HỎI / BẤM 1 TRƯỜNG CỤ THỂ) -->
+      <div id="answerSpotlight" class="answer-spotlight hidden" aria-live="polite">
+        <div id="answerSpotlightLabel" class="answer-spotlight-label"></div>
+        <div id="answerSpotlightValue" class="answer-spotlight-value"></div>
+        <div id="answerSpotlightActions" class="answer-spotlight-actions"></div>
+      </div>
+
+      <!-- STEP 2: DANH SÁCH CHỌN NHANH (>= 2 NGƯỜI HOẶC GỢI Ý GẦN ĐÚNG) -->
+      <div id="candidateList" class="candidate-list hidden"></div>
+
+      <!-- STEP 3: THẺ HỒ SƠ CHI TIẾT CHUẨN MOBILE (XẾP DỌC 2 TẦNG) -->
+      <section id="resultCard" class="result-card hidden">
+        <div class="result-header">
+          <div>
+            <h2 id="resultName" class="result-name"></h2>
+            <div id="resultSubMeta" class="result-sub-meta hidden"></div>
+          </div>
+          <div class="card-toolbar">
+            <button id="btnReplaySpeech" class="card-tool-btn" type="button">🔊 Đọc lại</button>
+            <button id="btnCopyProfile" class="card-tool-btn" type="button">📋 Copy hồ sơ</button>
+          </div>
+        </div>
+        <div id="fieldList" class="field-list"></div>
+      </section>
+    </main>
+  </div>
+
+  <!-- PWA GUIDE MODAL -->
+  <div id="pwaModal" class="modal-backdrop hidden">
+    <div class="modal-sheet">
+      <h3>Cài ứng dụng ra màn hình chính</h3>
+      <p id="pwaGuideText"></p>
+      <button id="btnClosePwaModal" class="primary-btn" type="button">Đã hiểu</button>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      'use strict';
+
+      // Đường link Web App API (@8) trên Google Apps Script đã được gắn sẵn:
+      var API_URL = 'https://script.google.com/macros/s/AKfycbx4YfMZDQx6Kfbly4mD-PyuR_hWoSWcdIHbt-sL0l9WHQ_GA32NV18fYisbWXmc_wy2zQ/exec';
+
+      var STORAGE_PIN_TOKEN_KEY = 'gv_lookup_pin_token_v2';
+      var STORAGE_SPEAKER_KEY = 'gv_lookup_speaker_enabled_v1';
+      var STORAGE_RECENT_KEY = 'gv_lookup_recent_names_v1';
+
+      var STEPS = {
+        SEARCH_NAME: 1,
+        CONFIRM_BIRTH_YEAR: 2,
+        QUERY_FIELD: 3
+      };
+
+      var state = {
+        authMode: 'USER',
+        isAdmin: false,
+        secretHeaders: [],
+        pinInput: '',
+        pinVerifying: false,
+        pinLockUntilMs: 0,
+        pinLockTimer: null,
+        headers: [],
+        defaultColumns: [],
+        customAbbreviations: [],
+        records: [],
+        searchIndex: [],
+        nameCol: '',
+        birthYearCol: '',
+        unitCol: '',
+        phoneCol: '',
+        stkCol: '',
+        roleCol: '',
+        degreeCol: '',
+        step: STEPS.SEARCH_NAME,
+        pendingMatches: [],
+        lastNameQuery: '',
+        selectedEntry: null,
+        lastSpeechText: '',
+        highlightedHeader: '',
+        speakerEnabled: true,
+        isSpeaking: false,
+        deferredInstallPrompt: null,
+        viVoice: null,
+        activeUtterance: null,
+        speechFallbackTimer: null,
+        liveSuggestTimer: null,
+        manifestObjectUrl: ''
+      };
+
+      var els = {
+        screenLoading: document.getElementById('screenLoading'),
+        screenClosed: document.getElementById('screenClosed'),
+        screenPin: document.getElementById('screenPin'),
+        screenMain: document.getElementById('screenMain'),
+        closedMessage: document.getElementById('closedMessage'),
+        btnRetryClosed: document.getElementById('btnRetryClosed'),
+        pinCard: document.getElementById('pinCard'),
+        tabModeUser: document.getElementById('tabModeUser'),
+        tabModeAdmin: document.getElementById('tabModeAdmin'),
+        pinTitle: document.getElementById('pinTitle'),
+        pinSubtitle: document.getElementById('pinSubtitle'),
+        pinDots: document.getElementById('pinDots'),
+        pinError: document.getElementById('pinError'),
+        keypad: document.getElementById('keypad'),
+        adminLoginForm: document.getElementById('adminLoginForm'),
+        adminPinInput: document.getElementById('adminPinInput'),
+        btnToggleAdminEye: document.getElementById('btnToggleAdminEye'),
+        recordCountLabel: document.getElementById('recordCountLabel'),
+        adminBadge: document.getElementById('adminBadge'),
+        speedBadge: document.getElementById('speedBadge'),
+        btnSpeaker: document.getElementById('btnSpeaker'),
+        speakerIcon: document.getElementById('speakerIcon'),
+        speakerLabel: document.getElementById('speakerLabel'),
+        btnSync: document.getElementById('btnSync'),
+        btnLockApp: document.getElementById('btnLockApp'),
+        btnInstallPwa: document.getElementById('btnInstallPwa'),
+        stepBanner: document.getElementById('stepBanner'),
+        stepText: document.getElementById('stepText'),
+        btnResetSession: document.getElementById('btnResetSession'),
+        manualForm: document.getElementById('manualForm'),
+        manualInput: document.getElementById('manualInput'),
+        btnClearInput: document.getElementById('btnClearInput'),
+        btnKbdMic: document.getElementById('btnKbdMic'),
+        liveSuggestBox: document.getElementById('liveSuggestBox'),
+        quickFieldBar: document.getElementById('quickFieldBar'),
+        recentBar: document.getElementById('recentBar'),
+        recentChips: document.getElementById('recentChips'),
+        speakingBar: document.getElementById('speakingBar'),
+        btnStopSpeak: document.getElementById('btnStopSpeak'),
+        statusNotice: document.getElementById('statusNotice'),
+        answerSpotlight: document.getElementById('answerSpotlight'),
+        answerSpotlightLabel: document.getElementById('answerSpotlightLabel'),
+        answerSpotlightValue: document.getElementById('answerSpotlightValue'),
+        answerSpotlightActions: document.getElementById('answerSpotlightActions'),
+        candidateList: document.getElementById('candidateList'),
+        resultCard: document.getElementById('resultCard'),
+        resultName: document.getElementById('resultName'),
+        resultSubMeta: document.getElementById('resultSubMeta'),
+        btnReplaySpeech: document.getElementById('btnReplaySpeech'),
+        btnCopyProfile: document.getElementById('btnCopyProfile'),
+        fieldList: document.getElementById('fieldList'),
+        pwaModal: document.getElementById('pwaModal'),
+        pwaGuideText: document.getElementById('pwaGuideText'),
+        btnClosePwaModal: document.getElementById('btnClosePwaModal')
+      };
+
+      /* =====================================================================
+       * 1. PWA SETUP
+       * ===================================================================== */
+      function setupPwaAssets() {
+        try {
+          var svgIcon =
+            '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">' +
+            '<rect width="512" height="512" rx="112" fill="#060a13"/>' +
+            '<circle cx="256" cy="256" r="196" fill="#0284c7"/>' +
+            '<path fill="#ffffff" d="M210 130h92c30 0 54 24 54 54v144c0 30-24 54-54 54h-92c-30 0-54-24-54-54V184c0-30 24-54 54-54zm26 62v26h80v-26h-80zm0 52v26h80v-26h-80zm0 52v26h56v-26h-56z"/>' +
+            '</svg>';
+          var iconDataUrl = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(svgIcon);
+
+          var linkIcon = document.createElement('link');
+          linkIcon.rel = 'icon';
+          linkIcon.href = iconDataUrl;
+          document.head.appendChild(linkIcon);
+
+          var appleIcon = document.createElement('link');
+          appleIcon.rel = 'apple-touch-icon';
+          appleIcon.href = iconDataUrl;
+          document.head.appendChild(appleIcon);
+
+          var manifestObj = {
+            name: 'Tra Cứu Giảng Viên',
+            short_name: 'Tra Cứu GV',
+            description: 'Tra cứu danh bạ giảng viên siêu tốc & đọc thông minh',
+            start_url: window.location.href,
+            display: 'standalone',
+            background_color: '#060a13',
+            theme_color: '#060a13',
+            lang: 'vi',
+            icons: [
+              { src: iconDataUrl, sizes: '192x192', type: 'image/svg+xml', purpose: 'any' },
+              { src: iconDataUrl, sizes: '512x512', type: 'image/svg+xml', purpose: 'any' }
+            ]
+          };
+
+          if (state.manifestObjectUrl) {
+            try { URL.revokeObjectURL(state.manifestObjectUrl); } catch (revokeErr) {}
+          }
+          var blob = new Blob([JSON.stringify(manifestObj)], { type: 'application/manifest+json' });
+          var manifestUrl = URL.createObjectURL(blob);
+          state.manifestObjectUrl = manifestUrl;
+          var manifestLink = document.createElement('link');
+          manifestLink.rel = 'manifest';
+          manifestLink.href = manifestUrl;
+          document.head.appendChild(manifestLink);
+
+          var isStandalone =
+            window.matchMedia('(display-mode: standalone)').matches ||
+            window.navigator.standalone === true;
+
+          if (!isStandalone) {
+            els.btnInstallPwa.classList.remove('hidden');
+          }
+        } catch (e) {}
+      }
+
+      window.addEventListener('beforeinstallprompt', function (e) {
+        e.preventDefault();
+        state.deferredInstallPrompt = e;
+        els.btnInstallPwa.classList.remove('hidden');
+      });
+
+      els.btnInstallPwa.addEventListener('click', function () {
+        if (state.deferredInstallPrompt) {
+          state.deferredInstallPrompt.prompt();
+          state.deferredInstallPrompt.userChoice.then(function () {
+            state.deferredInstallPrompt = null;
+          });
+          return;
+        }
+        var isIOS = /iPad|iPhone|iPod/.test(navigator.userAgent);
+        els.pwaGuideText.textContent = isIOS
+          ? 'Trên iPhone/iPad (Safari): Chạm vào biểu tượng Chia sẻ ở thanh dưới cùng, sau đó chọn "Thêm vào MH chính" (Add to Home Screen).'
+          : 'Trên Android (Chrome): Chạm vào menu 3 chấm (⋮) ở góc trên bên phải và chọn "Thêm vào màn hình chính" hoặc "Cài đặt ứng dụng".';
+        els.pwaModal.classList.remove('hidden');
+      });
+
+      els.btnClosePwaModal.addEventListener('click', function () {
+        els.pwaModal.classList.add('hidden');
+      });
+
+      /* =====================================================================
+       * 2. QUẢN LÝ MÀN HÌNH & XÁC THỰC APPS SCRIPT
+       * ===================================================================== */
+      function showScreen(name) {
+        els.screenLoading.classList.add('hidden');
+        els.screenClosed.classList.add('hidden');
+        els.screenPin.classList.add('hidden');
+        els.screenMain.classList.add('hidden');
+
+        if (name === 'loading') els.screenLoading.classList.remove('hidden');
+        if (name === 'closed') els.screenClosed.classList.remove('hidden');
+        if (name === 'pin') els.screenPin.classList.remove('hidden');
+        if (name === 'main') els.screenMain.classList.remove('hidden');
+      }
+
+      function clearPinLockCountdown() {
+        if (state.pinLockTimer) {
+          clearInterval(state.pinLockTimer);
+          state.pinLockTimer = null;
+        }
+        state.pinLockUntilMs = 0;
+      }
+
+      function startPinLockCountdown(retryAfterSeconds, baseMsg) {
+        clearPinLockCountdown();
+        var secLeft = Math.max(1, parseInt(retryAfterSeconds, 10) || 60);
+        state.pinLockUntilMs = Date.now() + secLeft * 1000;
+
+        function renderCountdown() {
+          var rem = Math.ceil((state.pinLockUntilMs - Date.now()) / 1000);
+          if (rem <= 0) {
+            clearPinLockCountdown();
+            els.pinError.textContent = 'Đã hết thời gian tạm khóa. Bạn có thể nhập lại mã PIN.';
+            return;
+          }
+          var mins = Math.floor(rem / 60);
+          var secs = rem % 60;
+          var timerStr = mins > 0 ? mins + 'p ' + ('0' + secs).slice(-2) + 's' : secs + ' giây';
+          els.pinError.textContent = (baseMsg || 'Tạm khóa nhập PIN.') + ' (' + timerStr + ')';
+        }
+
+        renderCountdown();
+        state.pinLockTimer = setInterval(renderCountdown, 1000);
+      }
+
+      function clearSensitiveMemoryState() {
+        stopSpeaking();
+        if (state.liveSuggestTimer) {
+          clearTimeout(state.liveSuggestTimer);
+          state.liveSuggestTimer = null;
+        }
+        state.isAdmin = false;
+        state.secretHeaders = [];
+        state.headers = [];
+        state.defaultColumns = [];
+        state.customAbbreviations = [];
+        state.records = [];
+        state.searchIndex = [];
+        state.pendingMatches = [];
+        state.selectedEntry = null;
+        state.lastSpeechText = '';
+        state.highlightedHeader = '';
+        els.adminBadge.classList.add('hidden');
+        els.candidateList.innerHTML = '';
+        els.fieldList.innerHTML = '';
+        els.recentChips.innerHTML = '';
+        els.liveSuggestBox.innerHTML = '';
+        els.resultName.textContent = '';
+        els.resultSubMeta.textContent = '';
+        hideAnswerSpotlight();
+        showStatusNotice('', false);
+      }
+
+      function setAuthMode(mode) {
+        state.authMode = mode === 'ADMIN' ? 'ADMIN' : 'USER';
+        state.pinInput = '';
+        renderPinDots();
+        els.pinError.textContent = '';
+
+        if (state.authMode === 'ADMIN') {
+          els.tabModeUser.classList.remove('active');
+          els.tabModeAdmin.classList.add('admin-active');
+          els.pinTitle.textContent = 'Đăng nhập Quản trị viên';
+          els.pinSubtitle.textContent = 'Nhập mã Quản trị để mở toàn bộ dữ liệu (bao gồm cột mật)';
+          els.pinDots.classList.add('hidden');
+          els.keypad.classList.add('hidden');
+          els.adminLoginForm.classList.remove('hidden');
+          els.adminPinInput.value = '';
+          setTimeout(function () {
+            try { els.adminPinInput.focus(); } catch (e) {}
+          }, 40);
+        } else {
+          els.tabModeAdmin.classList.remove('admin-active');
+          els.tabModeUser.classList.add('active');
+          els.pinTitle.textContent = 'Nhập mã PIN bảo vệ';
+          els.pinSubtitle.textContent = 'Nhập 4 chữ số để mở danh bạ giảng viên';
+          els.pinDots.classList.remove('hidden');
+          els.keypad.classList.remove('hidden');
+          els.adminLoginForm.classList.add('hidden');
+        }
+      }
+
+      function lockSessionNow() {
+        try {
+          localStorage.removeItem(STORAGE_PIN_TOKEN_KEY);
+        } catch (e) {}
+        clearSensitiveMemoryState();
+        clearPinLockCountdown();
+        setAuthMode('USER');
+        els.pinError.textContent = 'Đã khóa phiên tra cứu.';
+        els.recordCountLabel.textContent = 'Đã khóa';
+        els.btnSync.classList.add('hidden');
+        els.btnLockApp.classList.add('hidden');
+        showScreen('pin');
+      }
+
+      function callBackendApi(payloadObj) {
+        var endpoint = String(API_URL || '').trim();
+        if (!endpoint || endpoint.indexOf('https://script.google.com/') !== 0) {
+          return Promise.resolve({
+            status: 'NO_API_URL',
+            message:
+              'Chưa cấu hình API_URL trong file index.html. Hãy dán đường link Web App (/exec) từ Google Apps Script vào biến API_URL.'
+          });
+        }
+
+        var controller = typeof AbortController !== 'undefined' ? new AbortController() : null;
+        var timeoutId = null;
+        if (controller) {
+          timeoutId = setTimeout(function () {
+            try { controller.abort(); } catch (e) {}
+          }, 25000);
+        }
+
+        var fetchOpts = {
+          method: 'POST',
+          headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+          body: JSON.stringify(payloadObj || {}),
+          redirect: 'follow'
+        };
+        if (controller) fetchOpts.signal = controller.signal;
+
+        return fetch(endpoint, fetchOpts)
+          .then(function (resp) {
+            if (timeoutId) clearTimeout(timeoutId);
+            if (!resp.ok) {
+              throw new Error('Máy chủ API phản hồi mã lỗi HTTP ' + resp.status);
+            }
+            return resp.text();
+          })
+          .then(function (rawText) {
+            try {
+              return JSON.parse(rawText);
+            } catch (parseErr) {
+              throw new Error('Phản hồi từ Apps Script không phải JSON hợp lệ (kiểm tra quyền truy cập "Bất kỳ ai / Anyone").');
+            }
+          })
+          .catch(function (err) {
+            if (timeoutId) clearTimeout(timeoutId);
+            if (err && err.name === 'AbortError') {
+              throw new Error('Kết nối máy chủ quá thời gian chờ (25 giây). Vui lòng thử lại.');
+            }
+            throw err;
+          });
+      }
+
+      function initFromServer(forceRefresh) {
+        showScreen('loading');
+        els.recordCountLabel.textContent = forceRefresh ? 'Đang đồng bộ' : 'Đang kết nối';
+        var savedToken = '';
+        try {
+          savedToken = localStorage.getItem(STORAGE_PIN_TOKEN_KEY) || '';
+        } catch (e) {}
+
+        callBackendApi({
+          action: 'initApp',
+          pinToken: savedToken,
+          forceRefresh: Boolean(forceRefresh)
+        })
+          .then(handleServerAuthResponse)
+          .catch(handleServerError);
+      }
+
+      function handleServerAuthResponse(res) {
+        state.pinVerifying = false;
+
+        if (!res || res.status === 'ERROR' || res.status === 'CONFIG_ERROR' || res.status === 'NO_API_URL') {
+          clearSensitiveMemoryState();
+          els.closedMessage.textContent = (res && res.message) || 'Đã xảy ra lỗi kết nối.';
+          els.recordCountLabel.textContent =
+            res && res.status === 'NO_API_URL'
+              ? 'Thiếu API_URL'
+              : res && res.status === 'CONFIG_ERROR'
+                ? 'Lỗi cấu hình'
+                : 'Lỗi';
+          els.btnSync.classList.add('hidden');
+          els.btnLockApp.classList.add('hidden');
+          showScreen('closed');
+          return;
+        }
+
+        if (res.status === 'CLOSED') {
+          clearSensitiveMemoryState();
+          els.closedMessage.textContent = res.message || 'Hệ thống tra cứu đang tạm đóng';
+          els.recordCountLabel.textContent = 'Tạm đóng';
+          els.btnSync.classList.add('hidden');
+          els.btnLockApp.classList.add('hidden');
+          showScreen('closed');
+          return;
+        }
+
+        if (res.status === 'NEED_PIN') {
+          try {
+            localStorage.removeItem(STORAGE_PIN_TOKEN_KEY);
+          } catch (e) {}
+          clearSensitiveMemoryState();
+          clearPinLockCountdown();
+          setAuthMode('USER');
+          els.pinError.textContent = res.message || '';
+          els.recordCountLabel.textContent = 'Cần PIN';
+          els.btnSync.classList.add('hidden');
+          els.btnLockApp.classList.add('hidden');
+          showScreen('pin');
+          return;
+        }
+
+        if (res.status === 'ADMIN_NOT_CONFIGURED') {
+          els.pinError.textContent = res.message || 'Chưa thiết lập mã Quản trị trên Google Sheets.';
+          showScreen('pin');
+          return;
+        }
+
+        if (res.status === 'PIN_LOCKED') {
+          state.pinInput = '';
+          renderPinDots();
+          els.recordCountLabel.textContent = 'Tạm khóa';
+          els.btnSync.classList.add('hidden');
+          els.btnLockApp.classList.add('hidden');
+          startPinLockCountdown(res.retryAfterSeconds, 'Tạm khóa xác thực');
+          els.pinCard.classList.remove('shake');
+          void els.pinCard.offsetWidth;
+          els.pinCard.classList.add('shake');
+          showScreen('pin');
+          return;
+        }
+
+        if (res.status === 'INVALID_PIN') {
+          clearPinLockCountdown();
+          state.pinInput = '';
+          renderPinDots();
+          els.pinError.textContent = res.message || 'Mã xác thực không đúng.';
+          els.pinCard.classList.remove('shake');
+          void els.pinCard.offsetWidth;
+          els.pinCard.classList.add('shake');
+          showScreen('pin');
+          return;
+        }
+
+        if (res.status === 'OK') {
+          clearPinLockCountdown();
+          try {
+            if (res.pinToken) {
+              localStorage.setItem(STORAGE_PIN_TOKEN_KEY, res.pinToken);
+            }
+          } catch (e) {}
+
+          loadDirectoryIntoMemory(res);
+          showScreen('main');
+          els.btnSync.classList.remove('hidden');
+          els.btnLockApp.classList.remove('hidden');
+          resetConversation();
+        }
+      }
+
+      function handleServerError(err) {
+        state.pinVerifying = false;
+        els.closedMessage.textContent = (err && err.message) || 'Không thể kết nối máy chủ API Apps Script.';
+        els.btnSync.classList.add('hidden');
+        els.btnLockApp.classList.add('hidden');
+        showScreen('closed');
+      }
+
+      /* =====================================================================
+       * 3. BÀN PHÍM MÃ PIN 4 CHỮ SỐ & ĐĂNG NHẬP QUẢN TRỊ
+       * ===================================================================== */
+      function renderPinDots() {
+        var dots = els.pinDots.children;
+        for (var i = 0; i < dots.length; i++) {
+          if (i < state.pinInput.length) {
+            dots[i].textContent = '•';
+            dots[i].classList.add('filled');
+          } else {
+            dots[i].textContent = '';
+            dots[i].classList.remove('filled');
+          }
+        }
+      }
+
+      function verifyCredentials(pinOrPass, mode) {
+        if (state.pinVerifying) return;
+        state.pinVerifying = true;
+        els.pinError.textContent =
+          mode === 'ADMIN' ? 'Đang xác thực quyền Quản trị...' : 'Đang kiểm tra mã PIN...';
+
+        callBackendApi({
+          action: 'verifyPin',
+          pinInput: pinOrPass,
+          mode: mode || 'USER'
+        })
+          .then(handleServerAuthResponse)
+          .catch(function (err) {
+            state.pinVerifying = false;
+            state.pinInput = '';
+            renderPinDots();
+            els.pinError.textContent = (err && err.message) || 'Lỗi kết nối xác thực.';
+          });
+      }
+
+      function submitPinIfReady() {
+        if (state.pinInput.length !== 4 || state.pinVerifying) return;
+        verifyCredentials(state.pinInput, 'USER');
+      }
+
+      function handlePinKey(key) {
+        if (state.pinVerifying) return;
+        if (state.pinLockUntilMs && Date.now() < state.pinLockUntilMs) return;
+        els.pinError.textContent = '';
+
+        if (key === 'clear') {
+          state.pinInput = '';
+          renderPinDots();
+          return;
+        }
+        if (key === 'back') {
+          state.pinInput = state.pinInput.slice(0, -1);
+          renderPinDots();
+          return;
+        }
+        if (/^\d$/.test(key) && state.pinInput.length < 4) {
+          state.pinInput += key;
+          renderPinDots();
+          if (state.pinInput.length === 4) {
+            if ('speechSynthesis' in window) {
+              try {
+                window.speechSynthesis.getVoices();
+              } catch (e) {}
+            }
+            submitPinIfReady();
+          }
+        }
+      }
+
+      els.keypad.addEventListener('click', function (e) {
+        var btn = e.target.closest('[data-key]');
+        if (!btn) return;
+        handlePinKey(btn.getAttribute('data-key'));
+      });
+
+      document.addEventListener('keydown', function (e) {
+        if (els.screenPin.classList.contains('hidden') || state.authMode !== 'USER') return;
+        if (/^\d$/.test(e.key)) {
+          handlePinKey(e.key);
+        } else if (e.key === 'Backspace') {
+          handlePinKey('back');
+        } else if (e.key === 'Escape') {
+          handlePinKey('clear');
+        }
+      });
+
+      /* =====================================================================
+       * 4. CHỈ MỤC DỮ LIỆU RAM + CHUẨN HÓA NGỮ ÂM ĐỒNG ÂM TIẾNG VIỆT
+       * ===================================================================== */
+      function normalizeVietnamese(str) {
+        return String(str || '')
+          .toLowerCase()
+          .normalize('NFD')
+          .replace(/[\u0300-\u036f]/g, '')
+          .replace(/đ/g, 'd')
+          .replace(/\s+/g, ' ')
+          .trim();
+      }
+
+      /**
+       * Chuyển chuỗi tiếng Việt sang khóa ngữ âm chuẩn hóa để bắt đồng âm khi nói:
+       * - k <-> c (Kường <-> Cường, Kiên <-> Ciên), q(u) -> cu
+       * - tr <-> ch, gi/r <-> d, s <-> x, ngh -> ng, gh -> g, ph -> f, y <-> i
+       * - looseMode=true gộp thêm l <-> n, v <-> d ở đầu từ
+       */
+      function toVietnamesePhoneticKey(str, looseMode) {
+        var s = normalizeVietnamese(str);
+        if (!s) return '';
+        var words = s.split(' ');
+        var mapped = [];
+
+        for (var i = 0; i < words.length; i++) {
+          var w = words[i];
+          if (!w) continue;
+
+          if (w.indexOf('ngh') === 0) {
+            w = 'ng' + w.slice(3);
+          } else if (w.indexOf('gh') === 0) {
+            w = 'g' + w.slice(2);
+          } else if (w.indexOf('qu') === 0) {
+            w = 'cu' + w.slice(2);
+          } else if (w.indexOf('tr') === 0) {
+            w = 'ch' + w.slice(2);
+          } else if (w.indexOf('gi') === 0) {
+            w = 'd' + w.slice(2);
+          } else if (w.indexOf('ph') === 0) {
+            w = 'f' + w.slice(2);
+          } else if (w.charAt(0) === 'k') {
+            if (w.charAt(1) !== 'h') {
+              w = 'c' + w.slice(1);
+            }
+          } else if (w.charAt(0) === 'r') {
+            w = 'd' + w.slice(1);
+          } else if (w.charAt(0) === 's') {
+            w = 'x' + w.slice(1);
+          }
+
+          if (looseMode) {
+            if (w.charAt(0) === 'l') w = 'n' + w.slice(1);
+            if (w.charAt(0) === 'v') w = 'd' + w.slice(1);
+          }
+
+          w = w.replace(/y/g, 'i');
+          mapped.push(w);
+        }
+
+        return mapped.join(' ');
+      }
+
+      /**
+       * Khoảng cách chỉnh sửa Damerau-Levenshtein (chịu sai 1-2 ký tự khi Speech-to-Text nghe nhầm).
+       */
+      function damerauLevenshtein(a, b) {
+        var la = a.length;
+        var lb = b.length;
+        if (la === 0) return lb;
+        if (lb === 0) return la;
+
+        var dp = [];
+        for (var i = 0; i <= la; i++) {
+          dp[i] = [i];
+        }
+        for (var j = 0; j <= lb; j++) {
+          dp[0][j] = j;
+        }
+
+        for (var r = 1; r <= la; r++) {
+          for (var c = 1; c <= lb; c++) {
+            var cost = a.charAt(r - 1) === b.charAt(c - 1) ? 0 : 1;
+            var del = dp[r - 1][c] + 1;
+            var ins = dp[r][c - 1] + 1;
+            var sub = dp[r - 1][c - 1] + cost;
+            var best = del < ins ? del : ins;
+            if (sub < best) best = sub;
+
+            if (
+              r > 1 &&
+              c > 1 &&
+              a.charAt(r - 1) === b.charAt(c - 2) &&
+              a.charAt(r - 2) === b.charAt(c - 1)
+            ) {
+              var trans = dp[r - 2][c - 2] + cost;
+              if (trans < best) best = trans;
+            }
+            dp[r][c] = best;
+          }
+        }
+        return dp[la][lb];
+      }
+
+      function computeWordSimilarity(a, b) {
+        if (!a || !b) return 0;
+        if (a === b) return 1;
+        var maxLen = Math.max(a.length, b.length);
+        var dist = damerauLevenshtein(a, b);
+        return (maxLen - dist) / maxLen;
+      }
+
+      function detectColumnByKeywords(headers, keywordGroups) {
+        for (var g = 0; g < keywordGroups.length; g++) {
+          var kw = keywordGroups[g];
+          for (var i = 0; i < headers.length; i++) {
+            var norm = normalizeVietnamese(headers[i]);
+            if (norm === kw || norm.indexOf(kw) !== -1) {
+              return headers[i];
+            }
+          }
+        }
+        return '';
+      }
+
+      function isMeaningfulValue(val) {
+        var s = String(val || '').trim();
+        return s !== '' && normalizeVietnamese(s) !== 'chua cap nhat';
+      }
+
+      function loadDirectoryIntoMemory(payload) {
+        state.isAdmin = Boolean(payload.isAdmin);
+        state.secretHeaders = Array.isArray(payload.secretHeaders) ? payload.secretHeaders : [];
+        if (state.isAdmin) {
+          els.adminBadge.classList.remove('hidden');
+        } else {
+          els.adminBadge.classList.add('hidden');
+        }
+        state.headers = Array.isArray(payload.headers) ? payload.headers : [];
+        state.defaultColumns = Array.isArray(payload.defaultColumns) ? payload.defaultColumns : [];
+        state.customAbbreviations = Array.isArray(payload.abbreviations) ? payload.abbreviations : [];
+        // Sắp xếp cụm dài trước để thay thế không cắt nhầm cụm con
+        state.customAbbreviations.sort(function (a, b) {
+          return String(b.token || '').length - String(a.token || '').length;
+        });
+        state.records = Array.isArray(payload.records) ? payload.records : [];
+
+        state.nameCol =
+          detectColumnByKeywords(state.headers, ['ho va ten', 'ho ten', 'ten giang vien', 'giang vien', 'ten']) ||
+          state.headers[0] ||
+          '';
+
+        state.birthYearCol = detectColumnByKeywords(state.headers, ['nam sinh', 'ngay sinh', 'sinh']);
+        state.unitCol = detectColumnByKeywords(state.headers, ['don vi', 'khoa', 'bo mon', 'phong']);
+        state.phoneCol = detectColumnByKeywords(state.headers, ['so dien thoai', 'dien thoai', 'sdt', 'dt']);
+        state.stkCol = detectColumnByKeywords(state.headers, ['stk', 'so tai khoan', 'tai khoan', 'so tk']);
+        state.roleCol = detectColumnByKeywords(state.headers, ['chuc vu', 'chuc danh']);
+        state.degreeCol = detectColumnByKeywords(state.headers, ['trinh do', 'hoc vi', 'hoc ham']);
+
+        state.searchIndex = state.records.map(function (rec, idx) {
+          var nameVal = String(rec[state.nameCol] || '');
+          var birthVal = state.birthYearCol ? String(rec[state.birthYearCol] || '') : '';
+          var unitVal = state.unitCol ? String(rec[state.unitCol] || '') : '';
+          var roleVal = state.roleCol ? String(rec[state.roleCol] || '') : '';
+          var phoneVal = state.phoneCol ? String(rec[state.phoneCol] || '') : '';
+          var stkVal = state.stkCol ? String(rec[state.stkCol] || '') : '';
+          var yearMatch = birthVal.match(/\b(19\d{2}|20\d{2})\b/) || birthVal.match(/\b(\d{4})\b/);
+
+          var nameLower = nameVal.toLowerCase().replace(/\s+/g, ' ').trim();
+          var nameNoAccent = normalizeVietnamese(nameVal);
+          var namePhonetic = toVietnamesePhoneticKey(nameVal, false);
+          var namePhoneticLoose = toVietnamesePhoneticKey(nameVal, true);
+
+          return {
+            id: idx,
+            raw: rec,
+            nameDisplay: nameVal,
+            nameLower: nameLower,
+            nameNoAccent: nameNoAccent,
+            nameNoAccentWords: nameNoAccent ? nameNoAccent.split(' ') : [],
+            namePhonetic: namePhonetic,
+            namePhoneticWords: namePhonetic ? namePhonetic.split(' ') : [],
+            namePhoneticLoose: namePhoneticLoose,
+            birthDisplay: birthVal,
+            birthYear4: yearMatch ? yearMatch[1] : '',
+            unitDisplay: unitVal,
+            unitNoAccent: normalizeVietnamese(unitVal),
+            roleDisplay: roleVal,
+            roleNoAccent: normalizeVietnamese(roleVal),
+            phoneDisplay: phoneVal,
+            phoneDigits: phoneVal.replace(/\D/g, ''),
+            stkDigits: stkVal.replace(/\D/g, '')
+          };
+        });
+
+        els.recordCountLabel.textContent = state.records.length + ' hồ sơ';
+      }
+
+      /* =====================================================================
+       * 5. BỘ ĐỌC THÔNG MINH (TỪ ĐIỂN ĐỘNG CAU_HINH, VIẾT TẮT, TÁCH SỐ)
+       * ===================================================================== */
+      var VIETNAMESE_DIGITS = [
+        'không',
+        'một',
+        'hai',
+        'ba',
+        'bốn',
+        'năm',
+        'sáu',
+        'bảy',
+        'tám',
+        'chín'
+      ];
+
+      function splitDigitGroups(digits) {
+        var str = String(digits || '');
+        var groups = [];
+        var i = 0;
+        var len = str.length;
+
+        while (i < len) {
+          var remaining = len - i;
+          if (remaining <= 4) {
+            groups.push(str.slice(i));
+            break;
+          }
+          if (remaining === 5 || remaining === 6) {
+            groups.push(str.slice(i, i + 3));
+            groups.push(str.slice(i + 3));
+            break;
+          }
+          if (remaining === 7) {
+            groups.push(str.slice(i, i + 4));
+            groups.push(str.slice(i + 4));
+            break;
+          }
+          if (remaining === 9) {
+            groups.push(str.slice(i, i + 3));
+            groups.push(str.slice(i + 3, i + 6));
+            groups.push(str.slice(i + 6));
+            break;
+          }
+          groups.push(str.slice(i, i + 4));
+          i += 4;
+        }
+        return groups;
+      }
+
+      function chunkDigitsForNaturalSpeech(digits) {
+        var str = String(digits || '').replace(/\D/g, '');
+        if (!str) return '';
+        if (str.length < 5) return str;
+
+        var groups = splitDigitGroups(str);
+        var spokenGroups = groups.map(function (group) {
+          var words = [];
+          for (var k = 0; k < group.length; k++) {
+            var digit = parseInt(group.charAt(k), 10);
+            words.push(VIETNAMESE_DIGITS[digit] || group.charAt(k));
+          }
+          return words.join(' ');
+        });
+
+        return spokenGroups.join(', ');
+      }
+
+      function isNumericSensitiveColumn(columnName) {
+        var norm = normalizeVietnamese(columnName);
+        if (!norm) return false;
+        return /\b(dien thoai|sdt|so dt|dt|tai khoan|stk|so tk|cccd|cmnd|can cuoc|chung minh|ma so|thue|bhxh|bao hiem|the)\b/.test(
+          norm
+        ) || /(dien thoai|tai khoan|cccd|cmnd|can cuoc)/.test(norm);
+      }
+
+      function isBirthDateColumn(columnName) {
+        var norm = normalizeVietnamese(columnName);
+        return norm === 'ngay sinh' || norm === 'nam sinh' || norm.indexOf('ngay sinh') !== -1;
+      }
+
+      function isPhoneColumn(columnName) {
+        if (columnName && columnName === state.phoneCol) return true;
+        var norm = normalizeVietnamese(columnName);
+        return norm === 'sdt' || norm === 'so dt' || norm.indexOf('dien thoai') !== -1;
+      }
+
+      function isStkColumn(columnName) {
+        if (columnName && columnName === state.stkCol) return true;
+        var norm = normalizeVietnamese(columnName);
+        return norm === 'stk' || norm === 'so tk' || norm.indexOf('tai khoan') !== -1;
+      }
+
+      function escapeRegex(str) {
+        return String(str).replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+      }
+
+      function replaceTokenWithBoundary(text, tokenRegexStr, replacement, caseInsensitive) {
+        var flags = caseInsensitive ? 'gi' : 'g';
+        var re = new RegExp('(^|[\\s,.;:()\\/\\-])(' + tokenRegexStr + ')(?=$|[\\s,.;:()\\/\\-])', flags);
+        return text.replace(re, function (full, prefix) {
+          return prefix + replacement;
+        });
+      }
+
+      /**
+       * Rút gọn tên cột quá dài thành cụm tự nhiên khi đọc loa.
+       */
+      function formatColumnLabelForSpeech(columnName) {
+        var label = String(columnName || '').trim();
+        var norm = normalizeVietnamese(label);
+        if (norm === 'stk' || norm === 'so tk' || norm === 'tk') return 'Số tài khoản';
+        if (norm === 'sdt' || norm === 'dt' || norm === 'so dt' || norm.indexOf('dien thoai') !== -1) {
+          return 'Số điện thoại';
+        }
+        if (norm.indexOf('chuc vu') !== -1 || norm.indexOf('chuc danh') !== -1) return 'Chức vụ';
+        if (norm.indexOf('trinh do') !== -1) return 'Trình độ';
+        if (norm.indexOf('ngay sinh') !== -1) return 'Ngày sinh';
+        if (norm.indexOf('nam sinh') !== -1) return 'Năm sinh';
+        if (norm.indexOf('don vi') !== -1) return 'Đơn vị';
+        if (norm === 'cccd') return 'Căn cước công dân';
+        if (norm === 'cmnd') return 'Chứng minh nhân dân';
+        if (norm === 'mst') return 'Mã số thuế';
+        if (norm === 'bhxh') return 'Bảo hiểm xã hội';
+        if (norm === 'bhyt') return 'Bảo hiểm y tế';
+        return expandAbbreviationsForSpeech(label);
+      }
+
+      function expandAbbreviationsForSpeech(rawText) {
+        var text = String(rawText || '').trim();
+        if (!text) return '';
+
+        // 1. Ưu tiên áp dụng bảng từ điển động đọc từ sheet Cau_Hinh (cột D:E)
+        if (Array.isArray(state.customAbbreviations) && state.customAbbreviations.length > 0) {
+          for (var c = 0; c < state.customAbbreviations.length; c++) {
+            var item = state.customAbbreviations[c];
+            if (!item || !item.token || !item.meaning) continue;
+            var hasLower = /[a-zà-ỹđ]/.test(item.token);
+            text = replaceTokenWithBoundary(
+              text,
+              escapeRegex(item.token),
+              item.meaning,
+              !hasLower
+            );
+          }
+        }
+
+        // 2. Các cụm ghép chuẩn phổ thông
+        text = replaceTokenWithBoundary(text, 'PGS\\.?\\s*TS\\.?', 'Phó giáo sư tiến sĩ', true);
+        text = replaceTokenWithBoundary(text, 'GS\\.?\\s*TS\\.?', 'Giáo sư tiến sĩ', true);
+        text = replaceTokenWithBoundary(text, 'TP\\.?\\s*HCM', 'Thành phố Hồ Chí Minh', true);
+        text = replaceTokenWithBoundary(text, 'P\\.?\\s*Hiệu\\s+trưởng', 'Phó hiệu trưởng', true);
+        text = replaceTokenWithBoundary(text, 'P\\.?\\s*Trưởng', 'Phó trưởng', true);
+        text = replaceTokenWithBoundary(text, 'P\\.?\\s*Chủ\\s+tịch', 'Phó chủ tịch', true);
+        text = replaceTokenWithBoundary(text, 'P\\.?\\s*Giám\\s+đốc', 'Phó giám đốc', true);
+        text = replaceTokenWithBoundary(text, 'Số\\s+TK', 'Số tài khoản', true);
+        text = replaceTokenWithBoundary(text, 'Số\\s+ĐT', 'Số điện thoại', true);
+
+        var insensitivePairs = [
+          ['STK', 'Số tài khoản'],
+          ['SĐT', 'Số điện thoại'],
+          ['CCCD', 'Căn cước công dân'],
+          ['CMND', 'Chứng minh nhân dân'],
+          ['BHXH', 'Bảo hiểm xã hội'],
+          ['BHYT', 'Bảo hiểm y tế'],
+          ['TSKH', 'Tiến sĩ khoa học'],
+          ['GVCC', 'Giảng viên cao cấp'],
+          ['CNTT', 'Công nghệ thông tin'],
+          ['ĐTVT', 'Điện tử viễn thông'],
+          ['TCHC', 'Tổ chức hành chính'],
+          ['TCKT', 'Tài chính kế toán'],
+          ['KHCN', 'Khoa học công nghệ'],
+          ['KHTN', 'Khoa học tự nhiên'],
+          ['KHXH', 'Khoa học xã hội'],
+          ['TPHCM', 'Thành phố Hồ Chí Minh'],
+          ['PGS\\.?', 'Phó giáo sư'],
+          ['Th\\.?S\\.?', 'Thạc sĩ'],
+          ['BGH', 'Ban giám hiệu'],
+          ['MST', 'Mã số thuế']
+        ];
+
+        for (var i = 0; i < insensitivePairs.length; i++) {
+          text = replaceTokenWithBoundary(text, insensitivePairs[i][0], insensitivePairs[i][1], true);
+        }
+
+        var caseSensitivePairs = [
+          ['GS\\.?', 'Giáo sư'],
+          ['TS\\.?', 'Tiến sĩ'],
+          ['CN\\.?', 'Cử nhân'],
+          ['KS\\.?', 'Kỹ sư'],
+          ['GVC', 'Giảng viên chính'],
+          ['GV', 'Giảng viên'],
+          ['ĐT', 'Điện thoại'],
+          ['ĐH', 'Đại học'],
+          ['CĐ', 'Cao đẳng'],
+          ['HN', 'Hà Nội'],
+          ['VCB', 'Vietcombank'],
+          ['ACB', 'Ngân hàng Á Châu'],
+          ['TP\\.?', 'Thành phố']
+        ];
+
+        for (var j = 0; j < caseSensitivePairs.length; j++) {
+          text = replaceTokenWithBoundary(text, caseSensitivePairs[j][0], caseSensitivePairs[j][1], false);
+        }
+
+        // Tách dấu & (VD: "HTĐT&KNDN" nếu chưa có trong từ điển) và dấu / để đọc mượt
+        text = text.replace(/\s*&\s*/g, ' và ');
+        text = text.replace(/\s*\/\s*/g, ', ');
+
+        return text.replace(/\s+/g, ' ').trim();
+      }
+
+      function formatBirthDateForSpeech(text) {
+        var mFull = text.match(/^(\d{1,2})[\/\-](\d{1,2})[\/\-](\d{4})$/);
+        if (mFull) {
+          var day = parseInt(mFull[1], 10);
+          var month = parseInt(mFull[2], 10);
+          return 'ngày ' + day + ' tháng ' + month + ' năm ' + mFull[3];
+        }
+        var mMonthYear = text.match(/^(\d{1,2})[\/\-](\d{4})$/);
+        if (mMonthYear) {
+          return 'tháng ' + parseInt(mMonthYear[1], 10) + ' năm ' + mMonthYear[2];
+        }
+        return text;
+      }
+
+      function isSpokenNumericField(rawValue, columnName) {
+        var compact = String(rawValue || '').trim().replace(/[\s.\-]/g, '');
+        return /^\d+$/.test(compact) && (compact.length >= 7 || (isNumericSensitiveColumn(columnName) && compact.length >= 5));
+      }
+
+      function formatValueForSpeech(rawValue, columnName) {
+        var text = String(rawValue || '').trim();
+        if (!text || normalizeVietnamese(text) === 'chua cap nhat') {
+          return 'Chưa cập nhật';
+        }
+
+        if (isBirthDateColumn(columnName)) {
+          return formatBirthDateForSpeech(text);
+        }
+
+        var compactNumeric = text.replace(/[\s.\-]/g, '');
+        var isSensitive = isNumericSensitiveColumn(columnName);
+
+        if (/^\d+$/.test(compactNumeric)) {
+          if (compactNumeric.length >= 7 || (isSensitive && compactNumeric.length >= 5)) {
+            return chunkDigitsForNaturalSpeech(compactNumeric);
+          }
+          return text;
+        }
+
+        var expanded = expandAbbreviationsForSpeech(text);
+        return expanded.replace(/\d{7,}/g, function (match) {
+          return chunkDigitsForNaturalSpeech(match);
+        });
+      }
+
+      /* =====================================================================
+       * 6. SPEECH SYNTHESIS (CHỌN GIỌNG CHẤT LƯỢNG CAO & NHỊP MƯỢT)
+       * ===================================================================== */
+      function scoreVietnameseVoice(voice) {
+        var lang = String(voice.lang || '').toLowerCase();
+        if (lang.indexOf('vi') !== 0) return -1;
+        var name = String(voice.name || '').toLowerCase();
+        var score = 10;
+        if (lang === 'vi-vn' || lang === 'vi_vn') score += 20;
+        if (/(natural|neural|online|google)/.test(name)) score += 50;
+        if (/(hoaimy|namminh|linh|an)/.test(name)) score += 30;
+        return score;
+      }
+
+      function refreshVietnameseVoice() {
+        if (!('speechSynthesis' in window)) return;
+        var voices = window.speechSynthesis.getVoices() || [];
+        var bestVoice = null;
+        var bestScore = -1;
+        for (var i = 0; i < voices.length; i++) {
+          var s = scoreVietnameseVoice(voices[i]);
+          if (s > bestScore) {
+            bestScore = s;
+            bestVoice = voices[i];
+          }
+        }
+        state.viVoice = bestVoice;
+      }
+
+      if ('speechSynthesis' in window) {
+        refreshVietnameseVoice();
+        if (typeof window.speechSynthesis.onvoiceschanged !== 'undefined') {
+          window.speechSynthesis.onvoiceschanged = refreshVietnameseVoice;
+        }
+      }
+
+      function updateSpeakerUI() {
+        if (state.speakerEnabled) {
+          els.btnSpeaker.classList.add('speaker-on');
+          els.btnSpeaker.classList.remove('speaker-off');
+          els.speakerIcon.textContent = '🔊';
+          els.speakerLabel.textContent = 'Loa BẬT';
+        } else {
+          els.btnSpeaker.classList.remove('speaker-on');
+          els.btnSpeaker.classList.add('speaker-off');
+          els.speakerIcon.textContent = '🔇';
+          els.speakerLabel.textContent = 'Loa TẮT';
+        }
+      }
+
+      function loadSpeakerPreference() {
+        try {
+          var saved = localStorage.getItem(STORAGE_SPEAKER_KEY);
+          if (saved !== null) {
+            state.speakerEnabled = saved === '1';
+          }
+        } catch (e) {}
+        updateSpeakerUI();
+      }
+
+      els.btnSpeaker.addEventListener('click', function () {
+        state.speakerEnabled = !state.speakerEnabled;
+        try {
+          localStorage.setItem(STORAGE_SPEAKER_KEY, state.speakerEnabled ? '1' : '0');
+        } catch (e) {}
+        updateSpeakerUI();
+        if (!state.speakerEnabled) {
+          stopSpeaking();
+        }
+      });
+
+      function updateSpeakingUI() {
+        if (state.isSpeaking) {
+          els.speakingBar.classList.remove('hidden');
+        } else {
+          els.speakingBar.classList.add('hidden');
+        }
+      }
+
+      function stopSpeaking() {
+        if (state.speechFallbackTimer) {
+          clearTimeout(state.speechFallbackTimer);
+          state.speechFallbackTimer = null;
+        }
+        state.isSpeaking = false;
+        state.activeUtterance = null;
+        if ('speechSynthesis' in window) {
+          try {
+            if (window.speechSynthesis.speaking || window.speechSynthesis.pending) {
+              window.speechSynthesis.cancel();
+            }
+          } catch (e) {}
+        }
+        updateSpeakingUI();
+      }
+
+      function speakText(text, forceSpeak) {
+        if ((!state.speakerEnabled && !forceSpeak) || !('speechSynthesis' in window) || !text) {
+          stopSpeaking();
+          return;
+        }
+
+        var wasBusy = false;
+        try {
+          wasBusy = window.speechSynthesis.speaking || window.speechSynthesis.pending;
+        } catch (e) {}
+
+        if (state.speechFallbackTimer) {
+          clearTimeout(state.speechFallbackTimer);
+          state.speechFallbackTimer = null;
+        }
+
+        if (wasBusy) {
+          try {
+            window.speechSynthesis.cancel();
+          } catch (e) {}
+        }
+
+        try {
+          window.speechSynthesis.resume();
+        } catch (e) {}
+
+        refreshVietnameseVoice();
+
+        var utterance = new SpeechSynthesisUtterance(text);
+        utterance.lang = 'vi-VN';
+        utterance.rate = 0.94;
+        utterance.pitch = 1.0;
+        if (state.viVoice) {
+          utterance.voice = state.viVoice;
+        }
+
+        state.activeUtterance = utterance;
+        state.isSpeaking = true;
+        updateSpeakingUI();
+
+        var finished = false;
+        function onFinishSpeech() {
+          if (finished) return;
+          finished = true;
+          if (state.speechFallbackTimer) {
+            clearTimeout(state.speechFallbackTimer);
+            state.speechFallbackTimer = null;
+          }
+          state.isSpeaking = false;
+          state.activeUtterance = null;
+          updateSpeakingUI();
+        }
+
+        utterance.onend = onFinishSpeech;
+        utterance.onerror = onFinishSpeech;
+
+        var estimatedMs = Math.max(2500, Math.min(20000, text.length * 105));
+        state.speechFallbackTimer = setTimeout(onFinishSpeech, estimatedMs);
+
+        var startSpeakNow = function () {
+          try {
+            window.speechSynthesis.resume();
+            window.speechSynthesis.speak(utterance);
+          } catch (err) {
+            onFinishSpeech();
+          }
+        };
+
+        if (wasBusy) {
+          setTimeout(startSpeakNow, 70);
+        } else {
+          startSpeakNow();
+        }
+      }
+
+      /* =====================================================================
+       * 7. TIỆN ÍCH COPY 1 CHẠM, GỌI & LỊCH SỬ GẦN ĐÂY
+       * ===================================================================== */
+      function copyToClipboard(text, btnEl) {
+        var value = String(text || '').trim();
+        if (!value) return;
+
+        function markCopied() {
+          if (!btnEl) return;
+          var oldText = btnEl.textContent;
+          btnEl.textContent = 'Đã chép ✓';
+          btnEl.classList.add('copied');
+          setTimeout(function () {
+            btnEl.textContent = oldText;
+            btnEl.classList.remove('copied');
+          }, 1400);
+        }
+
+        if (navigator.clipboard && typeof navigator.clipboard.writeText === 'function') {
+          navigator.clipboard
+            .writeText(value)
+            .then(markCopied)
+            .catch(function () {
+              fallbackExecCopy(value, markCopied);
+            });
+        } else {
+          fallbackExecCopy(value, markCopied);
+        }
+      }
+
+      function fallbackExecCopy(value, onSuccess) {
+        try {
+          var ta = document.createElement('textarea');
+          ta.value = value;
+          ta.setAttribute('readonly', '');
+          ta.style.position = 'fixed';
+          ta.style.top = '-9999px';
+          document.body.appendChild(ta);
+          ta.select();
+          ta.setSelectionRange(0, value.length);
+          var ok = document.execCommand('copy');
+          document.body.removeChild(ta);
+          if (ok && onSuccess) onSuccess();
+        } catch (e) {}
+      }
+
+      function createPhoneAndCopyActions(colHeader, rawValue) {
+        var actions = [];
+        if (!isMeaningfulValue(rawValue)) return actions;
+
+        if (isPhoneColumn(colHeader)) {
+          var dialDigits = String(rawValue).replace(/[^\d+]/g, '');
+          if (dialDigits) {
+            var callLink = document.createElement('a');
+            callLink.className = 'action-mini-btn call-btn';
+            callLink.href = 'tel:' + dialDigits;
+            callLink.textContent = '📞 Gọi';
+            callLink.addEventListener('click', function (e) {
+              e.stopPropagation();
+            });
+            actions.push(callLink);
+          }
+
+          var copyPhoneBtn = document.createElement('button');
+          copyPhoneBtn.type = 'button';
+          copyPhoneBtn.className = 'action-mini-btn copy-btn';
+          copyPhoneBtn.textContent = '📋 Copy';
+          copyPhoneBtn.addEventListener('click', function (e) {
+            e.stopPropagation();
+            copyToClipboard(rawValue, copyPhoneBtn);
+          });
+          actions.push(copyPhoneBtn);
+          return actions;
+        }
+
+        if (isStkColumn(colHeader)) {
+          var copyStkBtn = document.createElement('button');
+          copyStkBtn.type = 'button';
+          copyStkBtn.className = 'action-mini-btn copy-btn';
+          copyStkBtn.textContent = '📋 Copy';
+          copyStkBtn.addEventListener('click', function (e) {
+            e.stopPropagation();
+            copyToClipboard(rawValue, copyStkBtn);
+          });
+          actions.push(copyStkBtn);
+        }
+
+        return actions;
+      }
+
+      function loadRecentHistory() {
+        try {
+          var raw = localStorage.getItem(STORAGE_RECENT_KEY);
+          var list = raw ? JSON.parse(raw) : [];
+          return Array.isArray(list) ? list : [];
+        } catch (e) {
+          return [];
+        }
+      }
+
+      function saveRecentLecturer(nameDisplay) {
+        if (!nameDisplay) return;
+        try {
+          var list = loadRecentHistory().filter(function (n) {
+            return n !== nameDisplay;
+          });
+          list.unshift(nameDisplay);
+          if (list.length > 5) list = list.slice(0, 5);
+          localStorage.setItem(STORAGE_RECENT_KEY, JSON.stringify(list));
+        } catch (e) {}
+      }
+
+      function renderRecentHistoryBar() {
+        if (state.step !== STEPS.SEARCH_NAME) {
+          els.recentBar.classList.add('hidden');
+          return;
+        }
+        var names = loadRecentHistory();
+        var validEntries = [];
+        for (var i = 0; i < names.length; i++) {
+          for (var j = 0; j < state.searchIndex.length; j++) {
+            if (state.searchIndex[j].nameDisplay === names[i]) {
+              validEntries.push(state.searchIndex[j]);
+              break;
+            }
+          }
+        }
+        if (validEntries.length === 0) {
+          els.recentBar.classList.add('hidden');
+          return;
+        }
+
+        els.recentChips.innerHTML = '';
+        for (var k = 0; k < validEntries.length; k++) {
+          var entry = validEntries[k];
+          var chip = document.createElement('button');
+          chip.type = 'button';
+          chip.className = 'recent-chip';
+          chip.textContent = entry.nameDisplay;
+          (function (selected) {
+            chip.addEventListener('click', function () {
+              selectSingleLecturer(selected);
+            });
+          })(entry);
+          els.recentChips.appendChild(chip);
+        }
+        els.recentBar.classList.remove('hidden');
+      }
+
+      /* =====================================================================
+       * 8. BỘ TÌM KIẾM THÔNG MINH 4 TẦNG (CHÍNH XÁC, KHÔNG DẤU, ĐỒNG ÂM, FUZZY)
+       * ===================================================================== */
+      function wordsMatchAll(targetWords, queryWords) {
+        if (queryWords.length === 0) return false;
+        for (var q = 0; q < queryWords.length; q++) {
+          var qw = queryWords[q];
+          var found = false;
+          for (var t = 0; t < targetWords.length; t++) {
+            if (targetWords[t] === qw || (qw.length >= 2 && targetWords[t].indexOf(qw) !== -1)) {
+              found = true;
+              break;
+            }
+          }
+          if (!found) return false;
+        }
+        return true;
+      }
+
+      function computeBestFuzzyScore(entry, qPhonetic, qPhoneticWords) {
+        // 1. So toàn bộ chuỗi ngữ âm
+        var fullSim = computeWordSimilarity(entry.namePhonetic, qPhonetic);
+
+        // 2. So phần đuôi cùng số từ (VD tìm "Việt Cường" trong "Vũ Việt Kường")
+        var tailWords = entry.namePhoneticWords.slice(-qPhoneticWords.length);
+        var tailStr = tailWords.join(' ');
+        var tailSim = tailWords.length === qPhoneticWords.length ? computeWordSimilarity(tailStr, qPhonetic) : 0;
+
+        // 3. Điểm trung bình từng từ khớp tốt nhất
+        var wordScoreSum = 0;
+        for (var q = 0; q < qPhoneticWords.length; q++) {
+          var bestW = 0;
+          for (var t = 0; t < entry.namePhoneticWords.length; t++) {
+            var sim = computeWordSimilarity(entry.namePhoneticWords[t], qPhoneticWords[q]);
+            if (sim > bestW) bestW = sim;
+          }
+          wordScoreSum += bestW;
+        }
+        var avgWordSim = qPhoneticWords.length > 0 ? wordScoreSum / qPhoneticWords.length : 0;
+
+        return Math.max(fullSim, tailSim, avgWordSim * 0.96);
+      }
+
+      /**
+       * Tìm kiếm đa tầng (Omni-search + Đồng âm + Fuzzy):
+       * - Tier 1: Khớp chính xác có dấu
+       * - Tier 2: Khớp không dấu (hoặc khớp SĐT/STK/Đơn vị/Chức vụ nếu omni=true)
+       * - Tier 3: Khớp ngữ âm đồng âm tiếng Việt (Vũ Việt Cường <-> Vũ Việt Kường)
+       * - Tier 4: Khớp gần đúng Damerau-Levenshtein (chịu sai 1-2 ký tự do nghe nhầm)
+       */
+      function runSmartSearch(rawQuery, options) {
+        var opts = options || {};
+        var includeOmni = Boolean(opts.includeOmni);
+        var clean = stripSearchCommandPrefix(rawQuery);
+        if (!clean) {
+          return { tier: 0, query: '', results: [] };
+        }
+
+        var qLower = clean.toLowerCase();
+        var qNoAccent = normalizeVietnamese(clean);
+        var qWords = qNoAccent.split(' ').filter(Boolean);
+        var qPhonetic = toVietnamesePhoneticKey(clean, false);
+        var qPhoneticWords = qPhonetic.split(' ').filter(Boolean);
+        var qPhoneticLoose = toVietnamesePhoneticKey(clean, true);
+        var qPhoneticLooseWords = qPhoneticLoose.split(' ').filter(Boolean);
+        var qDigits = clean.replace(/\D/g, '');
+
+        // Tầng 1: Khớp chính xác có dấu trên tên
+        var tier1 = [];
+        for (var i = 0; i < state.searchIndex.length; i++) {
+          if (state.searchIndex[i].nameLower.indexOf(qLower) !== -1) {
+            tier1.push({ entry: state.searchIndex[i], matchType: 'exact', reason: '' });
+          }
+        }
+        if (tier1.length > 0 && !includeOmni) {
+          return { tier: 1, query: clean, results: tier1 };
+        }
+
+        // Tầng 2: Khớp không dấu trên tên (toàn chuỗi hoặc đủ tất cả các từ)
+        var tier2 = [];
+        var seenIds = {};
+        for (var k1 = 0; k1 < tier1.length; k1++) {
+          seenIds[tier1[k1].entry.id] = true;
+        }
+        for (var i2 = 0; i2 < state.searchIndex.length; i2++) {
+          var item2 = state.searchIndex[i2];
+          if (seenIds[item2.id]) continue;
+          if (
+            item2.nameNoAccent.indexOf(qNoAccent) !== -1 ||
+            (qWords.length >= 2 && wordsMatchAll(item2.nameNoAccentWords, qWords))
+          ) {
+            seenIds[item2.id] = true;
+            tier2.push({ entry: item2, matchType: 'noaccent', reason: '' });
+          }
+        }
+        if (!includeOmni && tier2.length > 0) {
+          return { tier: 2, query: clean, results: tier2 };
+        }
+
+        // Tầng 3: Khớp đồng âm tiếng Việt (Vũ Việt Cường <-> Vũ Việt Kường)
+        var tier3 = [];
+        for (var i3 = 0; i3 < state.searchIndex.length; i3++) {
+          var item3 = state.searchIndex[i3];
+          if (seenIds[item3.id]) continue;
+          var isPhoneticMatch =
+            item3.namePhonetic.indexOf(qPhonetic) !== -1 ||
+            (qPhoneticWords.length >= 2 && wordsMatchAll(item3.namePhoneticWords, qPhoneticWords)) ||
+            (qPhoneticLoose.length >= 4 &&
+              (item3.namePhoneticLoose.indexOf(qPhoneticLoose) !== -1 ||
+                (qPhoneticLooseWords.length >= 2 &&
+                  wordsMatchAll(item3.namePhoneticLoose.split(' '), qPhoneticLooseWords))));
+          if (isPhoneticMatch) {
+            seenIds[item3.id] = true;
+            tier3.push({ entry: item3, matchType: 'phonetic', reason: 'Khớp đồng âm' });
+          }
+        }
+        if (!includeOmni && tier3.length > 0) {
+          return { tier: 3, query: clean, results: tier3 };
+        }
+
+        // Tìm theo SĐT / STK / Đơn vị / Chức vụ (khi Live Search hoặc khi tìm tên không thấy)
+        var omniMatches = [];
+        for (var io = 0; io < state.searchIndex.length; io++) {
+          var itemO = state.searchIndex[io];
+          if (seenIds[itemO.id]) continue;
+          if (qDigits.length >= 3) {
+            if (itemO.phoneDigits.indexOf(qDigits) !== -1) {
+              seenIds[itemO.id] = true;
+              omniMatches.push({ entry: itemO, matchType: 'omni', reason: 'Khớp SĐT' });
+              continue;
+            }
+            if (itemO.stkDigits.indexOf(qDigits) !== -1) {
+              seenIds[itemO.id] = true;
+              omniMatches.push({ entry: itemO, matchType: 'omni', reason: 'Khớp STK' });
+              continue;
+            }
+          }
+          if (qNoAccent.length >= 2) {
+            if (itemO.unitNoAccent.indexOf(qNoAccent) !== -1) {
+              seenIds[itemO.id] = true;
+              omniMatches.push({ entry: itemO, matchType: 'omni', reason: 'Khớp Đơn vị' });
+              continue;
+            }
+            if (itemO.roleNoAccent.indexOf(qNoAccent) !== -1) {
+              seenIds[itemO.id] = true;
+              omniMatches.push({ entry: itemO, matchType: 'omni', reason: 'Khớp Chức vụ' });
+            }
+          }
+        }
+
+        if (includeOmni) {
+          var combined = tier1.concat(tier2).concat(tier3).concat(omniMatches);
+          if (combined.length > 0) {
+            return { tier: tier1.length ? 1 : tier2.length ? 2 : 3, query: clean, results: combined };
+          }
+        } else if (omniMatches.length > 0) {
+          return { tier: 3, query: clean, results: omniMatches };
+        }
+
+        // Tầng 4: Fuzzy gần đúng (sai lệch 1-2 ký tự do nghe nhầm qua giọng nói)
+        if (!opts.skipFuzzy && qPhonetic.length >= 3) {
+          var fuzzyCandidates = [];
+          for (var i4 = 0; i4 < state.searchIndex.length; i4++) {
+            var item4 = state.searchIndex[i4];
+            if (seenIds[item4.id]) continue;
+            var score = computeBestFuzzyScore(item4, qPhonetic, qPhoneticWords);
+            if (score >= 0.76) {
+              fuzzyCandidates.push({
+                entry: item4,
+                matchType: 'fuzzy',
+                reason: 'Gần giống',
+                score: score
+              });
+            }
+          }
+          fuzzyCandidates.sort(function (a, b) {
+            return b.score - a.score;
+          });
+          if (fuzzyCandidates.length > 0) {
+            return { tier: 4, query: clean, results: fuzzyCandidates.slice(0, 6) };
+          }
+        }
+
+        return { tier: 0, query: clean, results: [] };
+      }
+
+      /* =====================================================================
+       * 9. HỘI THOẠI & HIỂN THỊ KẾT QUẢ TỐI ƯU MOBILE
+       * ===================================================================== */
+      function showStatusNotice(text, isPhoneticStyle) {
+        if (!text) {
+          els.statusNotice.classList.add('hidden');
+          els.statusNotice.textContent = '';
+          els.statusNotice.classList.remove('is-phonetic');
+          return;
+        }
+        els.statusNotice.textContent = text;
+        if (isPhoneticStyle) {
+          els.statusNotice.classList.add('is-phonetic');
+        } else {
+          els.statusNotice.classList.remove('is-phonetic');
+        }
+        els.statusNotice.classList.remove('hidden');
+      }
+
+      function updateQuickFieldButtons() {
+        var btns = els.quickFieldBar.querySelectorAll('[data-quick-field]');
+        var hasLecturer = Boolean(state.selectedEntry);
+        var activeNorm = state.highlightedHeader ? normalizeVietnamese(state.highlightedHeader) : '';
+        var visibleCount = 0;
+
+        for (var i = 0; i < btns.length; i++) {
+          var btn = btns[i];
+          var fieldAlias = btn.getAttribute('data-quick-field');
+          var mappedHeader = matchHeaderFromQuery(fieldAlias);
+
+          // Ẩn nút nhanh nếu cột tương ứng đã bị cắt bỏ / ẩn tại Backend
+          if (!mappedHeader) {
+            btn.classList.add('hidden');
+            btn.classList.remove('active');
+            continue;
+          }
+
+          btn.classList.remove('hidden');
+          visibleCount++;
+
+          if (!hasLecturer) {
+            btn.classList.add('disabled-hint');
+            btn.classList.remove('active');
+          } else {
+            btn.classList.remove('disabled-hint');
+            if (normalizeVietnamese(mappedHeader) === activeNorm) {
+              btn.classList.add('active');
+            } else {
+              btn.classList.remove('active');
+            }
+          }
+        }
+
+        if (visibleCount === 0) {
+          els.quickFieldBar.classList.add('hidden');
+        } else {
+          els.quickFieldBar.classList.remove('hidden');
+        }
+      }
+
+      function hideAnswerSpotlight() {
+        els.answerSpotlight.classList.add('hidden');
+        els.answerSpotlightLabel.textContent = '';
+        els.answerSpotlightValue.textContent = '';
+        els.answerSpotlightActions.innerHTML = '';
+      }
+
+      function showAnswerSpotlight(headerName, rawValue) {
+        els.answerSpotlightLabel.textContent = headerName;
+        els.answerSpotlightValue.textContent = rawValue || 'Chưa cập nhật';
+        els.answerSpotlightActions.innerHTML = '';
+
+        var actionNodes = createPhoneAndCopyActions(headerName, rawValue);
+        for (var i = 0; i < actionNodes.length; i++) {
+          els.answerSpotlightActions.appendChild(actionNodes[i]);
+        }
+
+        els.answerSpotlight.classList.remove('hidden');
+      }
+
+      function hideLiveSuggestions() {
+        els.liveSuggestBox.classList.add('hidden');
+        els.liveSuggestBox.innerHTML = '';
+      }
+
+      function renderLiveSuggestions(rawInput) {
+        var q = String(rawInput || '').trim();
+        if (q.length < 2) {
+          hideLiveSuggestions();
+          return;
+        }
+
+        // Nếu đang ở Bước 3 và gõ từ khóa tên cột rõ ràng -> không cần bung gợi ý tên người
+        if (state.step === STEPS.QUERY_FIELD && matchHeaderFromQuery(q)) {
+          hideLiveSuggestions();
+          return;
+        }
+
+        var t0 = performance.now();
+        var searchRes = runSmartSearch(q, { includeOmni: true, skipFuzzy: q.length < 3 });
+        var elapsedMs = Math.max(0.05, performance.now() - t0);
+        showSpeedBadge(elapsedMs);
+
+        if (searchRes.results.length === 0) {
+          hideLiveSuggestions();
+          return;
+        }
+
+        var topItems = searchRes.results.slice(0, 6);
+        els.liveSuggestBox.innerHTML = '';
+
+        var hdr = document.createElement('div');
+        hdr.className = 'live-suggest-header';
+        hdr.textContent = 'Gợi ý nhanh (' + searchRes.results.length + ' kết quả) — chạm để mở ngay:';
+        els.liveSuggestBox.appendChild(hdr);
+
+        for (var i = 0; i < topItems.length; i++) {
+          var resItem = topItems[i];
+          var entry = resItem.entry;
+
+          var btn = document.createElement('button');
+          btn.type = 'button';
+          btn.className = 'suggest-item';
+
+          var topRow = document.createElement('div');
+          topRow.className = 'suggest-top';
+
+          var nameSpan = document.createElement('span');
+          nameSpan.className = 'suggest-name';
+          nameSpan.textContent = entry.nameDisplay;
+          topRow.appendChild(nameSpan);
+
+          if (resItem.reason) {
+            var tagSpan = document.createElement('span');
+            tagSpan.className =
+              'match-tag ' + (resItem.matchType === 'phonetic' ? 'phonetic' : 'fuzzy');
+            tagSpan.textContent = resItem.reason;
+            topRow.appendChild(tagSpan);
+          }
+
+          var metaSpan = document.createElement('div');
+          metaSpan.className = 'suggest-meta';
+          var metaParts = [];
+          if (isMeaningfulValue(entry.unitDisplay)) metaParts.push(entry.unitDisplay);
+          if (isMeaningfulValue(entry.phoneDisplay)) metaParts.push(entry.phoneDisplay);
+          if (entry.birthYear4) metaParts.push('SN ' + entry.birthYear4);
+          metaSpan.textContent = metaParts.join(' • ') || 'Chạm để xem hồ sơ';
+
+          btn.appendChild(topRow);
+          btn.appendChild(metaSpan);
+
+          (function (selectedObj) {
+            btn.addEventListener('click', function () {
+              els.manualInput.value = '';
+              els.btnClearInput.classList.add('hidden');
+              els.manualInput.blur();
+              hideLiveSuggestions();
+              var note =
+                selectedObj.matchType === 'phonetic' || selectedObj.matchType === 'fuzzy'
+                  ? 'Đã chọn gợi ý (' + selectedObj.reason + '): ' + selectedObj.entry.nameDisplay
+                  : '';
+              selectSingleLecturer(selectedObj.entry, note);
+            });
+          })(resItem);
+
+          els.liveSuggestBox.appendChild(btn);
+        }
+
+        els.liveSuggestBox.classList.remove('hidden');
+      }
+
+      function resetConversation() {
+        state.step = STEPS.SEARCH_NAME;
+        state.pendingMatches = [];
+        state.lastNameQuery = '';
+        state.selectedEntry = null;
+        state.lastSpeechText = '';
+        state.highlightedHeader = '';
+
+        els.candidateList.classList.add('hidden');
+        els.candidateList.innerHTML = '';
+        els.resultCard.classList.add('hidden');
+        els.fieldList.innerHTML = '';
+        els.btnResetSession.classList.add('hidden');
+        els.speedBadge.classList.add('hidden');
+        hideAnswerSpotlight();
+        hideLiveSuggestions();
+        showStatusNotice('', false);
+
+        els.stepBanner.className = 'step-banner';
+        els.stepText.textContent = 'Bước 1: Nhập tên, 4 số SĐT hoặc đơn vị';
+
+        updateQuickFieldButtons();
+        updateSpeakingUI();
+        renderRecentHistoryBar();
+      }
+
+      function stripSearchCommandPrefix(rawText) {
+        var cleaned = String(rawText || '')
+          .replace(/[.,?!:;]+$/g, '')
+          .replace(/\s+/g, ' ')
+          .trim();
+
+        var stripped = cleaned.replace(
+          /^(xin\s+)?(hãy\s+|cho\s+|tôi\s+muốn\s+)?(tìm kiếm|tra cứu|tìm|tra|xem thông tin|xem|hỏi)\s+/i,
+          ''
+        );
+        return stripped.trim();
+      }
+
+      function hasExplicitSearchPrefix(rawText) {
+        var cleaned = String(rawText || '').trim();
+        return /^(xin\s+)?(hãy\s+|cho\s+)?(tìm kiếm|tra cứu|tìm|tra)\s+/i.test(cleaned);
+      }
+
+      function extractFourDigitYear(rawText) {
+        var text = String(rawText || '').trim();
+        var direct = text.match(/\b(19\d{2}|20\d{2})\b/) || text.match(/\b(\d{4})\b/);
+        if (direct) return direct[1];
+
+        var digitMap = {
+          khong: '0',
+          linh: '0',
+          le: '0',
+          mot: '1',
+          hai: '2',
+          ba: '3',
+          bon: '4',
+          tu: '4',
+          nam: '5',
+          lam: '5',
+          sau: '6',
+          bay: '7',
+          tam: '8',
+          chin: '9'
+        };
+
+        var tokens = normalizeVietnamese(text).split(' ');
+        var collected = '';
+        for (var i = 0; i < tokens.length; i++) {
+          if (digitMap[tokens[i]] !== undefined) {
+            collected += digitMap[tokens[i]];
+          }
+        }
+        var mappedMatch = collected.match(/(19\d{2}|20\d{2})/) || collected.match(/(\d{4})/);
+        return mappedMatch ? mappedMatch[1] : '';
+      }
+
+      function resolveDefaultHeaders() {
+        var resolved = [];
+        for (var i = 0; i < state.defaultColumns.length; i++) {
+          var matched = matchHeaderFromQuery(state.defaultColumns[i]);
+          if (matched && resolved.indexOf(matched) === -1) {
+            resolved.push(matched);
+          }
+        }
+        if (resolved.length === 0) {
+          for (var j = 0; j < state.headers.length && resolved.length < 3; j++) {
+            if (state.headers[j] !== state.nameCol) {
+              resolved.push(state.headers[j]);
+            }
+          }
+        }
+        return resolved;
+      }
+
+      function matchHeaderFromQuery(query) {
+        var qNorm = normalizeVietnamese(
+          String(query || '').replace(/^(cho hỏi|cho xem|cho biết|hỏi|xem|đọc|nói)\s+/i, '')
+        );
+        if (!qNorm) return '';
+
+        for (var i = 0; i < state.headers.length; i++) {
+          if (normalizeVietnamese(state.headers[i]) === qNorm) {
+            return state.headers[i];
+          }
+        }
+
+        var aliasRules = [
+          {
+            pattern: /\b(stk|so tk|tai khoan|so tai khoan|et te ka|so te ka|the ngan hang)\b/,
+            target: ['stk', 'so tai khoan', 'tai khoan', 'so tk']
+          },
+          {
+            pattern: /\b(sdt|so dt|dien thoai|so dien thoai|di dong|so may|so de te)\b/,
+            target: ['so dien thoai', 'dien thoai', 'sdt', 'dt']
+          },
+          {
+            pattern: /\b(nam sinh|ngay sinh|sinh nam|ngay thang nam sinh|tuoi)\b/,
+            target: ['ngay sinh', 'nam sinh', 'sinh']
+          },
+          {
+            pattern: /\b(trinh do|hoc vi|hoc ham|bang cap|chuyen mon)\b/,
+            target: ['trinh do', 'hoc vi', 'hoc ham']
+          },
+          {
+            pattern: /\b(chuc vu|chuc danh|vi tri)\b/,
+            target: ['chuc vu', 'chuc danh']
+          },
+          {
+            pattern: /\b(don vi|khoa|bo mon|phong|cong tac|to)\b/,
+            target: ['don vi', 'khoa', 'bo mon', 'phong']
+          },
+          {
+            pattern: /\b(ngan hang|bank)\b/,
+            target: ['ngan hang']
+          },
+          {
+            pattern: /\b(cccd|cmnd|can cuoc|chung minh)\b/,
+            target: ['cccd', 'cmnd', 'can cuoc']
+          },
+          {
+            pattern: /\b(email|mail|thu dien tu)\b/,
+            target: ['email', 'mail']
+          }
+        ];
+
+        for (var a = 0; a < aliasRules.length; a++) {
+          if (aliasRules[a].pattern.test(qNorm)) {
+            var foundHeader = detectColumnByKeywords(state.headers, aliasRules[a].target);
+            if (foundHeader) return foundHeader;
+          }
+        }
+
+        for (var j = 0; j < state.headers.length; j++) {
+          var hNorm = normalizeVietnamese(state.headers[j]);
+          if (qNorm.indexOf(hNorm) !== -1) {
+            return state.headers[j];
+          }
+          if (qNorm.length >= 4 && hNorm.indexOf(qNorm) !== -1) {
+            return state.headers[j];
+          }
+        }
+
+        var qWords = qNorm.split(' ').filter(function (w) {
+          return w.length > 1;
+        });
+        var bestHeader = '';
+        var bestScore = 0;
+
+        for (var k = 0; k < state.headers.length; k++) {
+          var hWords = normalizeVietnamese(state.headers[k]).split(' ').filter(function (w) {
+            return w.length > 0;
+          });
+          var matches = 0;
+          for (var x = 0; x < qWords.length; x++) {
+            if (hWords.indexOf(qWords[x]) !== -1) {
+              matches++;
+            }
+          }
+          var ratio = hWords.length > 0 ? matches / hWords.length : 0;
+          if ((matches >= 2 || ratio >= 0.5) && matches > bestScore) {
+            bestScore = matches;
+            bestHeader = state.headers[k];
+          }
+        }
+
+        return bestScore > 0 ? bestHeader : '';
+      }
+
+      /**
+       * Sắp xếp trường theo mức độ ưu tiên hành động:
+       * Số điện thoại & STK lên ngay đầu thẻ để gọi/copy nhanh nhất.
+       */
+      function getOrderedDisplayHeaders() {
+        var priorityOrder = [
+          state.phoneCol,
+          state.stkCol,
+          state.roleCol,
+          state.degreeCol,
+          state.birthYearCol,
+          state.unitCol
+        ];
+
+        var ordered = [];
+        for (var p = 0; p < priorityOrder.length; p++) {
+          var col = priorityOrder[p];
+          if (col && col !== state.nameCol && ordered.indexOf(col) === -1) {
+            ordered.push(col);
+          }
+        }
+
+        for (var i = 0; i < state.headers.length; i++) {
+          var h = state.headers[i];
+          if (h !== state.nameCol && ordered.indexOf(h) === -1) {
+            ordered.push(h);
+          }
+        }
+        return ordered;
+      }
+
+      function buildNaturalSummarySpeech(entry) {
+        var defaultCols = resolveDefaultHeaders();
+        var spokenParts = [expandAbbreviationsForSpeech(entry.nameDisplay)];
+
+        for (var i = 0; i < defaultCols.length; i++) {
+          var colName = defaultCols[i];
+          var rawVal = String(entry.raw[colName] || '').trim();
+          var spokenColName = formatColumnLabelForSpeech(colName);
+          var valForSpeech = rawVal ? formatValueForSpeech(rawVal, colName) : 'Chưa cập nhật';
+
+          if (isSpokenNumericField(rawVal, colName)) {
+            spokenParts.push(spokenColName + ' là, ' + valForSpeech);
+          } else {
+            spokenParts.push(spokenColName + ': ' + valForSpeech);
+          }
+        }
+
+        return spokenParts.join('. ');
+      }
+
+      function selectSingleLecturer(entry, customNotice) {
+        state.selectedEntry = entry;
+        state.pendingMatches = [];
+        state.step = STEPS.QUERY_FIELD;
+        state.highlightedHeader = '';
+
+        saveRecentLecturer(entry.nameDisplay);
+        els.recentBar.classList.add('hidden');
+        els.candidateList.classList.add('hidden');
+        els.candidateList.innerHTML = '';
+        els.btnResetSession.classList.remove('hidden');
+        hideAnswerSpotlight();
+        hideLiveSuggestions();
+
+        els.stepBanner.className = 'step-banner step-3';
+        els.stepText.textContent = 'Bước 3: Bấm nút trên hoặc chạm dòng để nghe riêng';
+
+        if (customNotice) {
+          showStatusNotice(customNotice, true);
+        } else {
+          showStatusNotice('', false);
+        }
+
+        updateQuickFieldButtons();
+        renderLecturerCard();
+
+        state.lastSpeechText = buildNaturalSummarySpeech(entry);
+        speakText(state.lastSpeechText, false);
+
+        setTimeout(function () {
+          try {
+            els.resultCard.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+          } catch (e) {}
+        }, 60);
+      }
+
+      function renderLecturerCard() {
+        if (!state.selectedEntry) return;
+        var rec = state.selectedEntry.raw;
+        var defaultCols = resolveDefaultHeaders();
+
+        els.resultName.textContent = state.selectedEntry.nameDisplay || '(Chưa có tên)';
+
+        var subParts = [];
+        if (state.unitCol && isMeaningfulValue(rec[state.unitCol])) {
+          subParts.push(rec[state.unitCol]);
+        }
+        if (state.roleCol && isMeaningfulValue(rec[state.roleCol])) {
+          subParts.push(rec[state.roleCol]);
+        }
+        if (subParts.length > 0) {
+          els.resultSubMeta.textContent = subParts.join(' • ');
+          els.resultSubMeta.classList.remove('hidden');
+        } else {
+          els.resultSubMeta.classList.add('hidden');
+        }
+
+        els.fieldList.innerHTML = '';
+        var displayHeaders = getOrderedDisplayHeaders();
+
+        for (var i = 0; i < displayHeaders.length; i++) {
+          var header = displayHeaders[i];
+          var rawVal = String(rec[header] !== undefined && rec[header] !== null ? rec[header] : '').trim();
+          var displayVal = rawVal !== '' ? rawVal : 'Chưa cập nhật';
+          var isPlaceholder = !isMeaningfulValue(displayVal);
+          var isPriorityB4 = defaultCols.indexOf(header) !== -1;
+          var isSecretCol = state.isAdmin && state.secretHeaders.indexOf(header) !== -1;
+
+          var rowEl = document.createElement('div');
+          rowEl.className =
+            'field-item' +
+            (isPriorityB4 ? ' priority-b4' : '') +
+            (state.highlightedHeader === header ? ' highlighted' : '');
+          rowEl.setAttribute('data-header', header);
+
+          // Tầng 1: Nhãn cột + tag Ưu tiên / Mật (nếu là Quản trị viên)
+          var labelRow = document.createElement('div');
+          labelRow.className = 'field-label-row';
+
+          var labelEl = document.createElement('span');
+          labelEl.className = 'field-label';
+          labelEl.textContent = header;
+          labelRow.appendChild(labelEl);
+
+          if (isPriorityB4 || isSecretCol) {
+            var tagsGroup = document.createElement('span');
+            tagsGroup.className = 'field-tags-group';
+            if (isSecretCol) {
+              var secTag = document.createElement('span');
+              secTag.className = 'field-secret-tag';
+              secTag.textContent = 'Mật';
+              tagsGroup.appendChild(secTag);
+            }
+            if (isPriorityB4) {
+              var tagEl = document.createElement('span');
+              tagEl.className = 'field-priority-tag';
+              tagEl.textContent = 'Ưu tiên';
+              tagsGroup.appendChild(tagEl);
+            }
+            labelRow.appendChild(tagsGroup);
+          }
+
+          // Tầng 2: Giá trị 100% chiều ngang + nút Gọi / Copy nếu có
+          var valueRow = document.createElement('div');
+          valueRow.className = 'field-value-row';
+
+          var valueEl = document.createElement('span');
+          valueEl.className = 'field-value' + (isPlaceholder ? ' is-placeholder' : '');
+          valueEl.textContent = displayVal;
+          valueRow.appendChild(valueEl);
+
+          var actionNodes = createPhoneAndCopyActions(header, displayVal);
+          if (actionNodes.length > 0) {
+            var actionsRow = document.createElement('div');
+            actionsRow.className = 'field-actions-row';
+            for (var a = 0; a < actionNodes.length; a++) {
+              actionsRow.appendChild(actionNodes[a]);
+            }
+            valueRow.appendChild(actionsRow);
+          }
+
+          rowEl.appendChild(labelRow);
+          rowEl.appendChild(valueRow);
+
+          (function (colHeader) {
+            rowEl.addEventListener('click', function () {
+              answerSingleField(colHeader);
+            });
+          })(header);
+
+          els.fieldList.appendChild(rowEl);
+        }
+
+        els.resultCard.classList.remove('hidden');
+      }
+
+      function renderCandidates(resultItems, headingNote) {
+        els.candidateList.innerHTML = '';
+
+        var MAX_CANDIDATES_DISPLAY = 20;
+        var totalCount = resultItems.length;
+        var visibleItems = totalCount > MAX_CANDIDATES_DISPLAY
+          ? resultItems.slice(0, MAX_CANDIDATES_DISPLAY)
+          : resultItems;
+
+        var noteEl = document.createElement('div');
+        noteEl.className = 'candidate-header-note';
+        if (totalCount > MAX_CANDIDATES_DISPLAY) {
+          noteEl.textContent =
+            'Đang hiện ' +
+            MAX_CANDIDATES_DISPLAY +
+            '/' +
+            totalCount +
+            ' kết quả đầu — nhập thêm tên đệm, đơn vị hoặc 4 số SĐT để thu hẹp:';
+        } else {
+          noteEl.textContent = headingNote || 'Chạm trực tiếp vào đúng người bên dưới hoặc nhập năm sinh:';
+        }
+        els.candidateList.appendChild(noteEl);
+
+        for (var i = 0; i < visibleItems.length; i++) {
+          var resItem = visibleItems[i];
+          var entry = resItem.entry || resItem;
+          var btn = document.createElement('button');
+          btn.type = 'button';
+          btn.className = 'candidate-item';
+
+          var yearStr = entry.birthYear4 || entry.birthDisplay || 'Chưa rõ năm sinh';
+          var unitStr = entry.unitDisplay || 'Chưa cập nhật';
+
+          var line = document.createElement('div');
+          line.className = 'candidate-line';
+
+          var nameText = document.createTextNode((entry.nameDisplay || '') + ' — ');
+          var yearSpan = document.createElement('span');
+          yearSpan.className = 'cand-year';
+          yearSpan.textContent = yearStr;
+
+          line.appendChild(nameText);
+          line.appendChild(yearSpan);
+
+          if (resItem.reason) {
+            line.appendChild(document.createTextNode(' '));
+            var tagSpan = document.createElement('span');
+            tagSpan.className = 'match-tag ' + (resItem.matchType === 'phonetic' ? 'phonetic' : 'fuzzy');
+            tagSpan.textContent = resItem.reason;
+            line.appendChild(tagSpan);
+          }
+
+          var subLine = document.createElement('div');
+          subLine.className = 'candidate-sub';
+          var subParts = [unitStr];
+          if (isMeaningfulValue(entry.phoneDisplay)) subParts.push(entry.phoneDisplay);
+          subLine.textContent = subParts.join(' • ');
+
+          btn.appendChild(line);
+          btn.appendChild(subLine);
+
+          (function (selectedObj) {
+            btn.addEventListener('click', function () {
+              var selectedEntry = selectedObj.entry || selectedObj;
+              selectSingleLecturer(selectedEntry);
+            });
+          })(resItem);
+
+          els.candidateList.appendChild(btn);
+        }
+        els.candidateList.classList.remove('hidden');
+      }
+
+      function answerSingleField(headerName) {
+        if (!state.selectedEntry) return;
+        state.highlightedHeader = headerName;
+        updateQuickFieldButtons();
+        renderLecturerCard();
+
+        var rawVal = String(state.selectedEntry.raw[headerName] || '').trim();
+        var displayVal = rawVal !== '' ? rawVal : 'Chưa cập nhật';
+        var speechVal = formatValueForSpeech(displayVal, headerName);
+        var speechLabel = formatColumnLabelForSpeech(headerName);
+
+        showAnswerSpotlight(headerName, displayVal);
+
+        // Nếu là dãy số (SĐT/STK/CCCD) -> tách nhịp đọc từng con số cực mượt
+        var spokenSentence = isSpokenNumericField(displayVal, headerName)
+          ? speechLabel + ' là, ' + speechVal
+          : speechVal;
+        speakText(spokenSentence, false);
+
+        try {
+          els.answerSpotlight.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+        } catch (e) {}
+      }
+
+      function runStep1NameSearch(rawInput) {
+        var t0 = performance.now();
+        var cleanQuery = stripSearchCommandPrefix(rawInput);
+
+        if (!cleanQuery) {
+          showStatusNotice('Vui lòng nhập tên, 4 số SĐT hoặc tên đơn vị cần tìm.', false);
+          speakText('Vui lòng nhập tên giảng viên cần tìm', false);
+          return;
+        }
+
+        hideLiveSuggestions();
+        var searchRes = runSmartSearch(cleanQuery, { includeOmni: false });
+        var elapsedMs = Math.max(0.05, performance.now() - t0);
+        showSpeedBadge(elapsedMs);
+
+        // 0 kết quả
+        if (searchRes.results.length === 0) {
+          state.step = STEPS.SEARCH_NAME;
+          state.pendingMatches = [];
+          state.selectedEntry = null;
+          state.highlightedHeader = '';
+          els.candidateList.classList.add('hidden');
+          els.resultCard.classList.add('hidden');
+          els.btnResetSession.classList.add('hidden');
+          hideAnswerSpotlight();
+          updateQuickFieldButtons();
+          renderRecentHistoryBar();
+          els.stepBanner.className = 'step-banner';
+          els.stepText.textContent = 'Bước 1: Nhập tên, 4 số SĐT hoặc đơn vị';
+          showStatusNotice('Không tìm thấy hồ sơ nào khớp với "' + cleanQuery + '".', false);
+          speakText('Không tìm thấy', false);
+          return;
+        }
+
+        // Tầng 4 (Fuzzy gần giống) -> luôn hiện danh sách gợi ý để người dùng xác nhận
+        if (searchRes.tier === 4) {
+          state.step = STEPS.CONFIRM_BIRTH_YEAR;
+          state.pendingMatches = searchRes.results.map(function (r) {
+            return r.entry;
+          });
+          state.lastNameQuery = cleanQuery;
+          state.selectedEntry = null;
+          state.highlightedHeader = '';
+
+          els.recentBar.classList.add('hidden');
+          els.resultCard.classList.add('hidden');
+          hideAnswerSpotlight();
+          updateQuickFieldButtons();
+          els.btnResetSession.classList.remove('hidden');
+          els.stepBanner.className = 'step-banner step-2';
+          els.stepText.textContent = 'Gợi ý tên gần giống (' + searchRes.results.length + ' người)';
+          showStatusNotice(
+            'Không có tên chính xác "' + cleanQuery + '", gợi ý các tên đọc gần giống:',
+            true
+          );
+          renderCandidates(searchRes.results, 'Chạm vào đúng người bạn muốn tìm:');
+          speakText('Có ' + searchRes.results.length + ' tên gần giống, vui lòng chọn trên màn hình', false);
+          return;
+        }
+
+        // Đúng 1 kết quả (tầng 1, 2 hoặc đồng âm tầng 3) -> Chốt ngay!
+        if (searchRes.results.length === 1) {
+          var singleRes = searchRes.results[0];
+          var noticeText =
+            singleRes.matchType === 'phonetic'
+              ? 'Đã khớp đồng âm từ "' + cleanQuery + '" → ' + singleRes.entry.nameDisplay
+              : '';
+          selectSingleLecturer(singleRes.entry, noticeText);
+          return;
+        }
+
+        // >= 2 kết quả trùng tên -> Hiện danh sách chọn nhanh & hỏi năm sinh
+        state.step = STEPS.CONFIRM_BIRTH_YEAR;
+        state.pendingMatches = searchRes.results.map(function (r) {
+          return r.entry;
+        });
+        state.lastNameQuery = cleanQuery;
+        state.selectedEntry = null;
+        state.highlightedHeader = '';
+
+        els.recentBar.classList.add('hidden');
+        els.resultCard.classList.add('hidden');
+        hideAnswerSpotlight();
+        updateQuickFieldButtons();
+        els.btnResetSession.classList.remove('hidden');
+        els.stepBanner.className = 'step-banner step-2';
+        els.stepText.textContent = 'Bước 2: Chọn người bên dưới hoặc nhập năm sinh (' + searchRes.results.length + ')';
+
+        var askYearMsg =
+          'Có ' + searchRes.results.length + ' người tên ' + cleanQuery + ', xin cho biết năm sinh?';
+        showStatusNotice(askYearMsg, searchRes.tier === 3);
+        renderCandidates(searchRes.results);
+        var speechAsk =
+          searchRes.results.length > 20
+            ? 'Có ' + searchRes.results.length + ' kết quả, vui lòng chọn trên màn hình hoặc nhập thêm thông tin'
+            : askYearMsg;
+        speakText(speechAsk, false);
+      }
+
+      function runStep2BirthYearFilter(rawInput) {
+        var t0 = performance.now();
+
+        if (/^(hủy|huỷ|thôi|quay lại|tìm lại|tìm mới)$/i.test(rawInput.trim())) {
+          resetConversation();
+          return;
+        }
+
+        if (hasExplicitSearchPrefix(rawInput)) {
+          runStep1NameSearch(rawInput);
+          return;
+        }
+
+        var year = extractFourDigitYear(rawInput);
+        if (!year) {
+          var qNorm = normalizeVietnamese(rawInput);
+          var textFiltered = state.pendingMatches.filter(function (item) {
+            return (
+              item.nameNoAccent.indexOf(qNorm) !== -1 ||
+              item.unitNoAccent.indexOf(qNorm) !== -1
+            );
+          });
+
+          if (textFiltered.length === 1) {
+            selectSingleLecturer(textFiltered[0]);
+            return;
+          }
+
+          // Nếu gõ tên người hoàn toàn mới không liên quan nhóm trùng -> chạy tìm mới
+          runStep1NameSearch(rawInput);
+          return;
+        }
+
+        var yearMatches = state.pendingMatches.filter(function (item) {
+          return item.birthYear4 === year || item.birthDisplay.indexOf(year) !== -1;
+        });
+
+        var elapsedMs = Math.max(0.05, performance.now() - t0);
+        showSpeedBadge(elapsedMs);
+
+        if (yearMatches.length === 1) {
+          selectSingleLecturer(yearMatches[0]);
+          return;
+        }
+
+        if (yearMatches.length === 0) {
+          var notFoundYearMsg =
+            'Không tìm thấy người sinh năm ' + year + ' trong danh sách trên. Hãy chạm chọn tên bên dưới.';
+          showStatusNotice(notFoundYearMsg, false);
+          speakText('Không tìm thấy người sinh năm ' + year, false);
+          return;
+        }
+
+        var wrapped = yearMatches.map(function (entry) {
+          return { entry: entry, matchType: 'exact', reason: '' };
+        });
+        renderCandidates(wrapped, 'Có ' + yearMatches.length + ' người cùng sinh năm ' + year + ', chạm để chọn:');
+        var multiMsg = 'Có ' + yearMatches.length + ' người cùng sinh năm ' + year + '.';
+        showStatusNotice(multiMsg, false);
+        speakText(multiMsg, false);
+      }
+
+      function runStep3FieldQuery(rawInput) {
+        var t0 = performance.now();
+
+        if (/^(tìm mới|tìm người khác|quay lại|reset)$/i.test(rawInput.trim())) {
+          resetConversation();
+          return;
+        }
+
+        var matchedHeader = matchHeaderFromQuery(rawInput);
+        if (hasExplicitSearchPrefix(rawInput) && !matchedHeader) {
+          runStep1NameSearch(rawInput);
+          return;
+        }
+
+        var elapsedMs = Math.max(0.05, performance.now() - t0);
+        showSpeedBadge(elapsedMs);
+
+        if (!matchedHeader) {
+          // Chuyển thẳng sang tìm giảng viên mới (kể cả đồng âm Kường/Cường!)
+          runStep1NameSearch(rawInput);
+          return;
+        }
+
+        answerSingleField(matchedHeader);
+      }
+
+      function processUserQuery(rawInput) {
+        var text = String(rawInput || '').trim();
+        if (!text) return;
+
+        if (state.step === STEPS.SEARCH_NAME) {
+          runStep1NameSearch(text);
+        } else if (state.step === STEPS.CONFIRM_BIRTH_YEAR) {
+          runStep2BirthYearFilter(text);
+        } else if (state.step === STEPS.QUERY_FIELD) {
+          runStep3FieldQuery(text);
+        }
+      }
+
+      function showSpeedBadge(ms) {
+        els.speedBadge.textContent = '⚡ ' + ms.toFixed(2) + ' ms';
+        els.speedBadge.classList.remove('hidden');
+      }
+
+      /* =====================================================================
+       * 10. SỰ KIỆN TƯƠNG TÁC NGƯỜI DÙNG
+       * ===================================================================== */
+      els.manualInput.addEventListener('input', function () {
+        var val = els.manualInput.value;
+        if (val.length > 0) {
+          els.btnClearInput.classList.remove('hidden');
+        } else {
+          els.btnClearInput.classList.add('hidden');
+        }
+        if (state.liveSuggestTimer) {
+          clearTimeout(state.liveSuggestTimer);
+        }
+        if (val.trim().length < 2) {
+          hideLiveSuggestions();
+          return;
+        }
+        state.liveSuggestTimer = setTimeout(function () {
+          renderLiveSuggestions(els.manualInput.value);
+        }, 150);
+      });
+
+      els.btnClearInput.addEventListener('click', function () {
+        if (state.liveSuggestTimer) {
+          clearTimeout(state.liveSuggestTimer);
+          state.liveSuggestTimer = null;
+        }
+        els.manualInput.value = '';
+        els.btnClearInput.classList.add('hidden');
+        hideLiveSuggestions();
+        els.manualInput.focus();
+      });
+
+      els.btnKbdMic.addEventListener('click', function () {
+        els.manualInput.focus();
+        showStatusNotice('Đã bật ô nhập: hãy bấm biểu tượng Micro (🎤) trên bàn phím điện thoại để nói tên.', false);
+      });
+
+      els.manualForm.addEventListener('submit', function (e) {
+        e.preventDefault();
+        if (state.liveSuggestTimer) {
+          clearTimeout(state.liveSuggestTimer);
+          state.liveSuggestTimer = null;
+        }
+        var val = els.manualInput.value.trim();
+        if (!val) return;
+        if ('speechSynthesis' in window) {
+          try {
+            window.speechSynthesis.resume();
+          } catch (err) {}
+        }
+        els.manualInput.value = '';
+        els.btnClearInput.classList.add('hidden');
+        hideLiveSuggestions();
+        els.manualInput.blur();
+        processUserQuery(val);
+      });
+
+      els.quickFieldBar.addEventListener('click', function (e) {
+        var btn = e.target.closest('[data-quick-field]');
+        if (!btn) return;
+        var fieldQuery = btn.getAttribute('data-quick-field');
+
+        if (!state.selectedEntry) {
+          showStatusNotice('Hãy tìm và chọn 1 giảng viên trước khi bấm xem "' + fieldQuery + '".', false);
+          els.manualInput.focus();
+          return;
+        }
+
+        var matched = matchHeaderFromQuery(fieldQuery);
+        if (!matched) {
+          showStatusNotice('Không tìm thấy cột "' + fieldQuery + '" trong sheet Danh_Ba.', false);
+          return;
+        }
+
+        answerSingleField(matched);
+      });
+
+      els.btnReplaySpeech.addEventListener('click', function () {
+        if (!state.selectedEntry) return;
+        var speech = state.lastSpeechText || buildNaturalSummarySpeech(state.selectedEntry);
+        speakText(speech, true);
+      });
+
+      els.btnCopyProfile.addEventListener('click', function () {
+        if (!state.selectedEntry) return;
+        var rec = state.selectedEntry.raw;
+        var lines = [state.selectedEntry.nameDisplay];
+        var allowedHeaders = getOrderedDisplayHeaders();
+        for (var i = 0; i < allowedHeaders.length; i++) {
+          var colName = allowedHeaders[i];
+          if (isMeaningfulValue(rec[colName])) {
+            lines.push(colName + ': ' + rec[colName]);
+          }
+        }
+        copyToClipboard(lines.join('\n'), els.btnCopyProfile);
+      });
+
+      els.btnStopSpeak.addEventListener('click', function () {
+        stopSpeaking();
+      });
+
+      els.btnResetSession.addEventListener('click', function () {
+        stopSpeaking();
+        resetConversation();
+      });
+
+      els.tabModeUser.addEventListener('click', function () {
+        setAuthMode('USER');
+      });
+
+      els.tabModeAdmin.addEventListener('click', function () {
+        setAuthMode('ADMIN');
+      });
+
+      els.btnToggleAdminEye.addEventListener('click', function () {
+        var isPass = els.adminPinInput.type === 'password';
+        els.adminPinInput.type = isPass ? 'text' : 'password';
+        els.btnToggleAdminEye.textContent = isPass ? '🙈' : '👁️';
+      });
+
+      els.adminLoginForm.addEventListener('submit', function (e) {
+        e.preventDefault();
+        if (state.pinLockUntilMs && Date.now() < state.pinLockUntilMs) return;
+        var val = String(els.adminPinInput.value || '').trim();
+        if (val.length < 4) {
+          els.pinError.textContent = 'Vui lòng nhập mã Quản trị (tối thiểu 4 ký tự).';
+          return;
+        }
+        verifyCredentials(val, 'ADMIN');
+      });
+
+      els.btnRetryClosed.addEventListener('click', function () {
+        initFromServer(false);
+      });
+      els.btnSync.addEventListener('click', function () {
+        initFromServer(true);
+      });
+      els.btnLockApp.addEventListener('click', lockSessionNow);
+
+      setupPwaAssets();
+      loadSpeakerPreference();
+      initFromServer(false);
+    })();
+  </script>
+</body>
+</html>
