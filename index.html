@@ -61,13 +61,14 @@
       display: none !important;
     }
 
-    /* ===== TOP BAR (GỌN 1 DÒNG CÂN ĐỐI) ===== */
+    /* ===== TOP BAR (CHỐNG ĐÈ CHỮ TRÊN MỌI KÍCH THƯỚC ĐIỆN THOẠI) ===== */
     .top-bar {
       display: flex;
       align-items: center;
       justify-content: space-between;
+      flex-wrap: wrap;
       gap: 8px;
-      padding: 9px 12px;
+      padding: 10px 12px;
       background: var(--bg-surface);
       border: 1px solid var(--border-subtle);
       border-radius: var(--radius-md);
@@ -76,13 +77,21 @@
     .brand {
       display: flex;
       align-items: center;
-      gap: 8px;
+      flex-wrap: wrap;
+      gap: 7px;
       min-width: 0;
-      flex: 1;
+      flex: 1 1 auto;
+    }
+
+    .brand-badges {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
     }
 
     .brand-title {
-      font-size: 15.5px;
+      font-size: 16px;
       font-weight: 800;
       color: var(--text-primary);
       white-space: nowrap;
@@ -121,6 +130,31 @@
       align-items: center;
       gap: 6px;
       flex-shrink: 0;
+    }
+
+    @media (max-width: 480px) {
+      .top-bar {
+        flex-direction: column;
+        align-items: stretch;
+        gap: 8px;
+        padding: 10px 12px;
+      }
+
+      .brand {
+        width: 100%;
+        justify-content: space-between;
+      }
+
+      .top-actions {
+        width: 100%;
+        justify-content: flex-end;
+        padding-top: 7px;
+        border-top: 1px solid rgba(40, 53, 72, 0.65);
+      }
+
+      .top-actions #btnSpeaker {
+        margin-right: auto;
+      }
     }
 
     .icon-pill-btn {
@@ -1088,12 +1122,14 @@
 </head>
 <body>
   <div class="app-shell">
-    <!-- TOP BAR (GỌN 1 DÒNG) -->
+    <!-- TOP BAR (TỰ XẾP 2 HÀNG GỌN TRÊN ĐIỆN THOẠI, KHÔNG ĐÈ CHỮ) -->
     <header class="top-bar">
       <div class="brand">
         <div class="brand-title">Tra Cứu GV</div>
-        <span id="recordCountLabel" class="count-pill">Đang kết nối</span>
-        <span id="adminBadge" class="admin-pill hidden">Quản trị</span>
+        <div class="brand-badges">
+          <span id="recordCountLabel" class="count-pill">Đang kết nối</span>
+          <span id="adminBadge" class="admin-pill hidden">Quản trị</span>
+        </div>
       </div>
       <div class="top-actions">
         <button id="btnInstallPwa" class="icon-pill-btn icon-only hidden" type="button" title="Cài ra màn hình chính" aria-label="Cài ứng dụng">
@@ -1196,7 +1232,7 @@
               class="manual-input"
               type="text"
               enterkeyhint="search"
-              placeholder="Tìm tên, 4 số SĐT hoặc đơn vị..."
+              placeholder="Tìm tên, 4 số SĐT, đơn vị..."
               aria-label="Ô tìm kiếm thông minh"
             />
             <button id="btnClearInput" class="clear-input-btn hidden" type="button" aria-label="Xóa chữ">✕</button>
@@ -1206,7 +1242,7 @@
 
         <div class="kbd-mic-row">
           <button id="btnKbdMic" class="kbd-mic-btn" type="button">🎤 Micro bàn phím</button>
-          <span class="kbd-mic-tip">Chạm để nói bằng Micro bàn phím điện thoại (hỗ trợ đồng âm)</span>
+          <span class="kbd-mic-tip">Chạm để nói bằng Micro bàn phím (hỗ trợ đồng âm)</span>
         </div>
 
         <!-- LIVE AUTOCOMPLETE (HIỆN TỨC THÌ KHI GÕ / NÓI VÀO Ô) -->
