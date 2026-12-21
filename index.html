@@ -6,29 +6,37 @@
   <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate" />
   <meta http-equiv="Pragma" content="no-cache" />
   <meta http-equiv="Expires" content="0" />
-  <meta name="theme-color" content="#070b14" />
+  <meta name="theme-color" content="#F5F5F7" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="mobile-web-app-capable" content="yes" />
-  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
   <meta name="apple-mobile-web-app-title" content="Tra Cứu GV" />
   <title>Tra Cứu Giảng Viên</title>
   <style>
     :root {
-      --bg-primary: #060a13;
-      --bg-surface: #0f172a;
-      --bg-elevated: #1e293b;
-      --bg-card-row: #0a101d;
-      --border-subtle: #283548;
-      --text-primary: #f8fafc;
-      --text-secondary: #cbd5e1;
-      --text-muted: #94a3b8;
-      --accent-blue: #38bdf8;
-      --accent-blue-strong: #0284c7;
-      --accent-green: #10b981;
-      --accent-amber: #f59e0b;
-      --accent-red: #ef4444;
-      --radius-lg: 16px;
-      --radius-md: 12px;
+      --bg-primary: #F5F5F7;
+      --bg-surface: #FFFFFF;
+      --bg-subtle: #F2F2F7;
+      --bg-segment: rgba(118, 118, 128, 0.12);
+      --border-hairline: rgba(15, 23, 42, 0.08);
+      --divider-row: rgba(15, 23, 42, 0.06);
+      --shadow-card: 0 1px 2px rgba(15, 23, 42, 0.04);
+      --shadow-elevated: 0 2px 8px rgba(15, 23, 42, 0.06);
+      --text-primary: #1D1D1F;
+      --text-secondary: #6E6E73;
+      --text-muted: #86868B;
+      --accent: #0066CC;
+      --accent-hover: #0052A3;
+      --accent-soft: rgba(0, 102, 204, 0.08);
+      --semantic-call: #15803D;
+      --semantic-call-soft: rgba(21, 128, 61, 0.09);
+      --semantic-admin: #92400E;
+      --semantic-admin-soft: #FEF3C7;
+      --semantic-danger: #B91C1C;
+      --semantic-danger-soft: #FEE2E2;
+      --radius-xl: 20px;
+      --radius-lg: 14px;
+      --radius-md: 10px;
       --safe-top: env(safe-area-inset-top, 0px);
       --safe-bottom: env(safe-area-inset-bottom, 0px);
     }
@@ -51,65 +59,88 @@
       touch-action: manipulation;
     }
 
-    html, body {
+    html,
+    body {
       margin: 0;
       padding: 0;
       width: 100%;
       min-height: 100dvh;
       background-color: var(--bg-primary);
       color: var(--text-primary);
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "SF Pro Display", "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      font-size: 15px;
       line-height: 1.45;
+      -webkit-font-smoothing: antialiased;
       overscroll-behavior-y: contain;
-    }
-
-    .app-shell {
-      max-width: 560px;
-      min-height: 100dvh;
-      margin: 0 auto;
-      padding: calc(10px + var(--safe-top)) 14px calc(24px + var(--safe-bottom));
-      display: flex;
-      flex-direction: column;
-      gap: 10px;
     }
 
     .hidden {
       display: none !important;
     }
 
-    /* ===== TOP BAR (LUÔN XẾP 2 HÀNG GỌN ĐẸP, TUYỆT ĐỐI KHÔNG ĐÈ CHỮ) ===== */
+    .sr-only {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      padding: 0;
+      margin: -1px;
+      overflow: hidden;
+      clip: rect(0, 0, 0, 0);
+      white-space: nowrap;
+      border: 0;
+    }
+
+    svg.ui-icon {
+      display: inline-block;
+      flex-shrink: 0;
+      vertical-align: middle;
+    }
+
+    /* ===== STICKY TOP BAR (1 HÀNG GỌN CHUẨN IOS FROSTED GLASS) ===== */
     .top-bar {
+      position: sticky;
+      top: 0;
+      z-index: 30;
+      width: 100%;
+      background: rgba(245, 245, 247, 0.86);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border-bottom: 1px solid var(--border-hairline);
+    }
+
+    .top-bar-inner {
+      max-width: 560px;
+      margin: 0 auto;
+      padding: calc(8px + var(--safe-top)) 14px 8px;
       display: flex;
-      flex-direction: column;
-      align-items: stretch;
+      align-items: center;
+      justify-content: space-between;
       gap: 8px;
-      padding: 10px 12px;
-      background: var(--bg-surface);
-      border: 1px solid var(--border-subtle);
-      border-radius: var(--radius-md);
+      min-height: calc(50px + var(--safe-top));
     }
 
     .brand {
       display: flex;
       align-items: center;
-      justify-content: space-between;
-      flex-wrap: wrap;
-      gap: 8px;
-      width: 100%;
+      gap: 6px;
+      min-width: 0;
+      flex: 1;
+    }
+
+    .brand-title {
+      font-size: 15.5px;
+      font-weight: 700;
+      letter-spacing: -0.015em;
+      color: var(--text-primary);
+      white-space: nowrap;
+      flex-shrink: 0;
     }
 
     .brand-badges {
       display: inline-flex;
       align-items: center;
-      gap: 6px;
-      flex-wrap: wrap;
-    }
-
-    .brand-title {
-      font-size: 16px;
-      font-weight: 800;
-      color: var(--text-primary);
-      white-space: nowrap;
+      gap: 5px;
+      min-width: 0;
     }
 
     .count-pill {
@@ -118,83 +149,119 @@
       height: 22px;
       padding: 0 8px;
       border-radius: 999px;
-      background: rgba(56, 189, 248, 0.14);
-      border: 1px solid rgba(56, 189, 248, 0.35);
-      color: var(--accent-blue);
+      background: var(--accent-soft);
+      color: var(--accent);
       font-size: 11.5px;
-      font-weight: 700;
+      font-weight: 600;
       white-space: nowrap;
+      max-width: 132px;
+      overflow: hidden;
+      text-overflow: ellipsis;
     }
 
     .admin-pill {
       display: inline-flex;
       align-items: center;
       height: 22px;
-      padding: 0 8px;
+      padding: 0 7px;
       border-radius: 999px;
-      background: rgba(245, 158, 11, 0.18);
-      border: 1px solid rgba(245, 158, 11, 0.55);
-      color: #fcd34d;
+      background: var(--semantic-admin-soft);
+      color: var(--semantic-admin);
       font-size: 11px;
-      font-weight: 800;
+      font-weight: 700;
       white-space: nowrap;
+      flex-shrink: 0;
     }
 
     .top-actions {
       display: flex;
       align-items: center;
-      justify-content: flex-end;
       gap: 6px;
-      width: 100%;
-      padding-top: 7px;
-      border-top: 1px solid rgba(40, 53, 72, 0.65);
+      flex-shrink: 0;
     }
 
-    .top-actions #btnSpeaker {
-      margin-right: auto;
-    }
-
-    .icon-pill-btn {
+    .icon-btn {
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      gap: 5px;
-      height: 36px;
-      padding: 0 11px;
-      border-radius: 999px;
-      border: 1px solid var(--border-subtle);
-      background: var(--bg-elevated);
-      color: var(--text-primary);
-      font-size: 12.5px;
-      font-weight: 700;
-      cursor: pointer;
-      white-space: nowrap;
-      transition: transform 0.12s ease, background-color 0.15s ease, border-color 0.15s ease;
-    }
-
-    .icon-pill-btn.icon-only {
-      width: 36px;
+      width: 34px;
+      height: 34px;
       padding: 0;
-      font-size: 15px;
+      border-radius: 999px;
+      border: 1px solid var(--border-hairline);
+      background: var(--bg-surface);
+      color: var(--text-primary);
+      box-shadow: var(--shadow-card);
+      cursor: pointer;
+      transition: transform 0.12s ease, background-color 0.15s ease, color 0.15s ease, border-color 0.15s ease;
     }
 
-    .icon-pill-btn:active {
-      transform: scale(0.95);
+    .icon-btn:hover {
+      background: #FAFAFC;
     }
 
-    .icon-pill-btn.speaker-on {
-      background: rgba(16, 185, 129, 0.16);
-      border-color: var(--accent-green);
-      color: #6ee7b7;
+    .icon-btn:active {
+      transform: scale(0.94);
     }
 
-    .icon-pill-btn.speaker-off {
-      background: rgba(239, 68, 68, 0.14);
-      border-color: var(--accent-red);
-      color: #fca5a5;
+    .icon-btn.speaker-on {
+      background: var(--accent-soft);
+      border-color: rgba(0, 102, 204, 0.22);
+      color: var(--accent);
     }
 
-    /* ===== FULLSCREEN STATES (LOADING / CLOSED / PIN) ===== */
+    .icon-btn.speaker-off {
+      background: var(--bg-surface);
+      color: var(--text-muted);
+    }
+
+    .icon-btn.danger-tint:hover {
+      color: var(--semantic-danger);
+      border-color: rgba(185, 28, 28, 0.2);
+    }
+
+    @media (max-width: 400px) {
+      .top-bar-inner {
+        padding-left: 12px;
+        padding-right: 12px;
+        gap: 6px;
+      }
+      .brand {
+        gap: 5px;
+      }
+      .brand-title {
+        font-size: 14.5px;
+      }
+      .count-pill {
+        font-size: 11px;
+        padding: 0 6px;
+        max-width: 96px;
+      }
+      .admin-pill {
+        font-size: 10.5px;
+        padding: 0 6px;
+      }
+      .top-actions {
+        gap: 4px;
+      }
+      .icon-btn {
+        width: 32px;
+        height: 32px;
+      }
+    }
+
+    .app-shell {
+      max-width: 560px;
+      width: 100%;
+      min-height: calc(100dvh - 54px);
+      margin: 0 auto;
+      padding: 14px 14px calc(28px + var(--safe-bottom));
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    /* ===== FULLSCREEN STATES & SKELETON SHIMMER ===== */
     .center-screen {
       flex: 1;
       display: flex;
@@ -202,196 +269,241 @@
       align-items: center;
       justify-content: center;
       text-align: center;
-      padding: 20px 10px;
-      gap: 18px;
+      padding: 16px 0;
     }
 
     .state-card {
       width: 100%;
+      max-width: 420px;
       background: var(--bg-surface);
-      border: 1px solid var(--border-subtle);
-      border-radius: var(--radius-lg);
-      padding: 28px 20px;
+      border: 1px solid var(--border-hairline);
+      border-radius: var(--radius-xl);
+      box-shadow: var(--shadow-card);
+      padding: 26px 20px;
       display: flex;
       flex-direction: column;
       align-items: center;
       gap: 14px;
     }
 
-    .spinner {
-      width: 42px;
-      height: 42px;
-      border: 4px solid var(--bg-elevated);
-      border-top-color: var(--accent-blue);
-      border-radius: 50%;
-      animation: spin 0.85s linear infinite;
+    .skeleton-wrap {
+      width: 100%;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
     }
 
-    @keyframes spin {
-      to { transform: rotate(360deg); }
+    .skeleton-row {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .skeleton-block {
+      background: linear-gradient(90deg, #EBEBED 25%, #F5F5F7 50%, #EBEBED 75%);
+      background-size: 200% 100%;
+      animation: shimmer 1.4s ease-in-out infinite;
+      border-radius: 8px;
+    }
+
+    .skeleton-circle {
+      width: 46px;
+      height: 46px;
+      border-radius: 50%;
+      flex-shrink: 0;
+    }
+
+    @keyframes shimmer {
+      0% { background-position: 200% 0; }
+      100% { background-position: -200% 0; }
+    }
+
+    .loading-caption {
+      font-size: 13.5px;
+      color: var(--text-secondary);
+      font-weight: 500;
+      margin-top: 4px;
     }
 
     .closed-icon {
-      width: 64px;
-      height: 64px;
+      width: 56px;
+      height: 56px;
       border-radius: 50%;
-      background: rgba(239, 68, 68, 0.15);
-      border: 2px solid var(--accent-red);
-      color: #fca5a5;
+      background: var(--semantic-danger-soft);
+      color: var(--semantic-danger);
       display: flex;
       align-items: center;
       justify-content: center;
-      font-size: 30px;
     }
 
     .closed-title {
       margin: 0;
-      font-size: 21px;
-      font-weight: 800;
-      color: #fecaca;
+      font-size: 19px;
+      font-weight: 700;
+      letter-spacing: -0.015em;
+      color: var(--text-primary);
     }
 
     .closed-desc {
       margin: 0;
-      font-size: 14.5px;
+      font-size: 14px;
       color: var(--text-secondary);
+      line-height: 1.5;
     }
 
-    /* ===== PIN PAD ===== */
+    /* ===== PIN PAD & IOS SEGMENTED CONTROL ===== */
+    .pin-mode-tabs {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 2px;
+      width: 100%;
+      max-width: 280px;
+      padding: 3px;
+      border-radius: 10px;
+      background: var(--bg-segment);
+    }
+
+    .pin-mode-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      height: 32px;
+      border: none;
+      border-radius: 8px;
+      background: transparent;
+      color: var(--text-secondary);
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background-color 0.16s ease, color 0.16s ease, box-shadow 0.16s ease;
+    }
+
+    .pin-mode-btn.active {
+      background: var(--bg-surface);
+      color: var(--text-primary);
+      box-shadow: 0 1px 3px rgba(0, 0, 0, 0.08), 0 1px 1px rgba(0, 0, 0, 0.04);
+    }
+
+    .pin-mode-btn.admin-active {
+      background: var(--bg-surface);
+      color: var(--semantic-admin);
+      box-shadow: 0 1px 3px rgba(0, 0, 0, 0.08), 0 1px 1px rgba(0, 0, 0, 0.04);
+    }
+
     .pin-title {
-      margin: 0;
-      font-size: 20px;
-      font-weight: 800;
+      margin: 2px 0 0;
+      font-size: 19px;
+      font-weight: 700;
+      letter-spacing: -0.015em;
+      color: var(--text-primary);
     }
 
     .pin-subtitle {
       margin: 0;
-      font-size: 14px;
+      font-size: 13.5px;
       color: var(--text-secondary);
     }
 
     .pin-dots {
       display: flex;
-      gap: 14px;
-      margin: 6px 0;
+      align-items: center;
+      justify-content: center;
+      gap: 16px;
+      margin: 6px 0 2px;
+      height: 22px;
     }
 
     .pin-dot {
-      width: 48px;
-      height: 56px;
-      border-radius: 12px;
-      border: 2px solid var(--border-subtle);
-      background: var(--bg-primary);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 26px;
-      font-weight: 800;
-      color: var(--accent-blue);
-      transition: border-color 0.15s ease, transform 0.15s ease;
+      width: 14px;
+      height: 14px;
+      border-radius: 50%;
+      border: 1.5px solid rgba(29, 29, 31, 0.25);
+      background: transparent;
+      transition: background-color 0.14s ease, border-color 0.14s ease, transform 0.14s ease;
     }
 
     .pin-dot.filled {
-      border-color: var(--accent-blue);
-      transform: translateY(-1px);
+      border-color: var(--accent);
+      background: var(--accent);
+      transform: scale(1.14);
     }
 
     .pin-error {
       min-height: 20px;
-      font-size: 14px;
-      font-weight: 700;
-      color: #fca5a5;
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--semantic-danger);
+      line-height: 1.4;
     }
 
     .keypad {
       display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 10px;
-      width: 100%;
-      max-width: 300px;
+      grid-template-columns: repeat(3, 66px);
+      gap: 12px 18px;
+      justify-content: center;
+      margin-top: 2px;
     }
 
     .key-btn {
-      height: 56px;
-      border-radius: 14px;
-      border: 1px solid var(--border-subtle);
-      background: var(--bg-elevated);
+      width: 66px;
+      height: 66px;
+      border-radius: 50%;
+      border: 1px solid rgba(15, 23, 42, 0.05);
+      background: var(--bg-subtle);
       color: var(--text-primary);
-      font-size: 22px;
-      font-weight: 800;
+      font-size: 24px;
+      font-weight: 500;
       cursor: pointer;
       display: flex;
       align-items: center;
       justify-content: center;
       user-select: none;
+      transition: background-color 0.12s ease, transform 0.1s ease;
     }
 
     .key-btn:active {
-      background: var(--accent-blue-strong);
-      border-color: var(--accent-blue);
+      background: #E2E4E9;
+      transform: scale(0.95);
     }
 
     .key-btn.key-muted {
-      font-size: 15px;
-      font-weight: 700;
+      font-size: 14px;
+      font-weight: 600;
       color: var(--text-secondary);
-      background: var(--bg-primary);
+      background: transparent;
+      border-color: transparent;
+    }
+
+    .key-btn.key-muted:active {
+      background: rgba(15, 23, 42, 0.05);
     }
 
     .primary-btn {
       height: 44px;
-      padding: 0 16px;
-      border-radius: 10px;
+      padding: 0 18px;
+      border-radius: 12px;
       border: none;
-      background: var(--accent-blue-strong);
-      color: #ffffff;
+      background: var(--accent);
+      color: #FFFFFF;
       font-size: 15px;
-      font-weight: 800;
+      font-weight: 600;
       cursor: pointer;
       flex-shrink: 0;
+      transition: background-color 0.15s ease, opacity 0.15s ease;
+    }
+
+    .primary-btn:hover {
+      background: var(--accent-hover);
     }
 
     .primary-btn:active {
       opacity: 0.88;
     }
 
-    .pin-mode-tabs {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 6px;
-      width: 100%;
-      max-width: 310px;
-      padding: 4px;
-      border-radius: 12px;
-      background: var(--bg-primary);
-      border: 1px solid var(--border-subtle);
-    }
-
-    .pin-mode-btn {
-      height: 36px;
-      border: none;
-      border-radius: 9px;
-      background: transparent;
-      color: var(--text-muted);
-      font-size: 13px;
-      font-weight: 700;
-      cursor: pointer;
-      transition: background-color 0.15s ease, color 0.15s ease;
-    }
-
-    .pin-mode-btn.active {
-      background: var(--bg-elevated);
-      color: #ffffff;
-    }
-
-    .pin-mode-btn.admin-active {
-      background: rgba(245, 158, 11, 0.22);
-      color: #fcd34d;
-    }
-
     .admin-login-box {
       width: 100%;
-      max-width: 310px;
+      max-width: 300px;
       display: flex;
       flex-direction: column;
       gap: 10px;
@@ -405,110 +517,55 @@
 
     .admin-pass-input {
       width: 100%;
-      height: 48px;
+      height: 46px;
       padding: 0 44px 0 14px;
       border-radius: 12px;
-      border: 2px solid var(--border-subtle);
-      background: var(--bg-primary);
-      color: #ffffff;
+      border: 1px solid var(--border-hairline);
+      background: var(--bg-subtle);
+      color: var(--text-primary);
       font-size: 16px;
       outline: none;
+      transition: border-color 0.15s ease, background-color 0.15s ease, box-shadow 0.15s ease;
     }
 
     .admin-pass-input:focus {
-      border-color: var(--accent-amber);
+      background: var(--bg-surface);
+      border-color: var(--accent);
+      box-shadow: 0 0 0 3px rgba(0, 102, 204, 0.12);
     }
 
     .admin-eye-btn {
       position: absolute;
-      right: 8px;
+      right: 7px;
       width: 32px;
       height: 32px;
       border: none;
       border-radius: 8px;
-      background: var(--bg-elevated);
+      background: transparent;
       color: var(--text-secondary);
       cursor: pointer;
-      font-size: 14px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
     }
 
-    .admin-submit-btn {
-      background: #d97706;
+    .admin-eye-btn:hover {
+      background: rgba(15, 23, 42, 0.05);
+      color: var(--text-primary);
     }
 
-    /* ===== MAIN WORKSPACE ===== */
+    /* ===== MAIN WORKSPACE & IOS SPOTLIGHT SEARCH ===== */
     .main-view {
       flex: 1;
       display: flex;
       flex-direction: column;
-      gap: 10px;
+      gap: 12px;
     }
 
-    .step-banner {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 8px;
-      padding: 8px 12px;
-      background: var(--bg-surface);
-      border: 1px solid var(--border-subtle);
-      border-radius: var(--radius-md);
-      font-size: 13px;
-      font-weight: 700;
-      color: var(--accent-blue);
-    }
-
-    .step-banner.step-2 {
-      border-color: var(--accent-amber);
-      color: #fcd34d;
-    }
-
-    .step-banner.step-3 {
-      border-color: var(--accent-green);
-      color: #6ee7b7;
-    }
-
-    .step-left {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      min-width: 0;
-      flex: 1;
-    }
-
-    .speed-chip {
-      font-size: 11px;
-      font-weight: 700;
-      padding: 1px 6px;
-      border-radius: 999px;
-      background: rgba(16, 185, 129, 0.14);
-      color: #6ee7b7;
-      white-space: nowrap;
-      flex-shrink: 0;
-    }
-
-    .reset-btn {
-      height: 30px;
-      padding: 0 10px;
-      border-radius: 8px;
-      border: 1px solid var(--border-subtle);
-      background: var(--bg-elevated);
-      color: var(--text-primary);
-      font-size: 12px;
-      font-weight: 700;
-      cursor: pointer;
-      flex-shrink: 0;
-    }
-
-    /* ===== SEARCH PANEL + LIVE AUTOCOMPLETE + QUICK BUTTONS ===== */
-    .text-controls-panel {
+    .search-section {
       display: flex;
       flex-direction: column;
-      gap: 8px;
-      padding: 10px;
-      background: var(--bg-surface);
-      border: 1px solid var(--border-subtle);
-      border-radius: var(--radius-md);
+      gap: 10px;
     }
 
     .manual-bar {
@@ -518,116 +575,132 @@
     }
 
     .input-wrap {
-      position: relative;
       flex: 1;
       min-width: 0;
+      height: 46px;
+      padding: 0 6px 0 12px;
+      border-radius: var(--radius-lg);
+      border: 1px solid var(--border-hairline);
+      background: var(--bg-surface);
+      box-shadow: var(--shadow-card);
       display: flex;
       align-items: center;
+      gap: 8px;
+      transition: border-color 0.15s ease, box-shadow 0.15s ease;
+    }
+
+    .input-wrap:focus-within {
+      border-color: var(--accent);
+      box-shadow: 0 0 0 3px rgba(0, 102, 204, 0.12);
+    }
+
+    .search-icon-lead {
+      color: var(--text-muted);
+      display: flex;
+      align-items: center;
+      flex-shrink: 0;
     }
 
     .manual-input {
-      width: 100%;
-      height: 44px;
-      padding: 0 36px 0 12px;
-      border-radius: 10px;
-      border: 1px solid var(--border-subtle);
-      background: var(--bg-primary);
-      color: #ffffff;
+      flex: 1;
+      min-width: 0;
+      height: 100%;
+      padding: 0;
+      border: none;
+      background: transparent;
+      color: var(--text-primary);
       font-size: 16px;
       outline: none;
     }
 
-    .manual-input:focus {
-      border-color: var(--accent-blue);
-    }
-
     .manual-input::placeholder {
       color: var(--text-muted);
-      font-size: 13.5px;
+      font-size: 14.5px;
     }
 
-    .clear-input-btn {
-      position: absolute;
-      right: 6px;
-      width: 28px;
-      height: 28px;
-      border-radius: 50%;
-      border: none;
-      background: var(--bg-elevated);
-      color: var(--text-secondary);
-      font-size: 13px;
-      font-weight: 800;
-      cursor: pointer;
+    .input-inner-actions {
       display: flex;
       align-items: center;
-      justify-content: center;
-    }
-
-    .kbd-mic-row {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-    }
-
-    .kbd-mic-btn {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 5px;
-      height: 32px;
-      padding: 0 11px;
-      border-radius: 8px;
-      border: 1px solid rgba(56, 189, 248, 0.4);
-      background: rgba(56, 189, 248, 0.12);
-      color: #bae6fd;
-      font-size: 12.5px;
-      font-weight: 700;
-      cursor: pointer;
+      gap: 2px;
       flex-shrink: 0;
     }
 
-    .kbd-mic-btn:active {
-      transform: scale(0.97);
+    .inner-icon-btn {
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      border: none;
+      background: transparent;
+      color: var(--text-secondary);
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: background-color 0.12s ease, color 0.12s ease;
     }
 
-    .kbd-mic-tip {
-      font-size: 11.5px;
-      color: var(--text-muted);
-      line-height: 1.3;
+    .inner-icon-btn:hover {
+      background: var(--bg-subtle);
+      color: var(--text-primary);
+    }
+
+    .inner-icon-btn.clear-btn {
+      width: 24px;
+      height: 24px;
+      background: rgba(118, 118, 128, 0.18);
+      color: var(--text-primary);
+      margin-right: 2px;
+    }
+
+    .search-submit-btn {
+      height: 46px;
+      padding: 0 16px;
+      border-radius: var(--radius-lg);
+      font-size: 14.5px;
     }
 
     /* LIVE AUTOCOMPLETE DROPDOWN */
     .live-suggest-box {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-hairline);
+      border-radius: var(--radius-lg);
+      box-shadow: var(--shadow-elevated);
+      overflow: hidden;
       display: flex;
       flex-direction: column;
-      gap: 6px;
-      padding-top: 2px;
     }
 
     .live-suggest-header {
-      font-size: 11.5px;
-      font-weight: 700;
-      color: var(--accent-blue);
-      padding: 0 2px;
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--text-secondary);
+      padding: 9px 14px 7px;
+      border-bottom: 1px solid var(--divider-row);
+      background: #FAFAFC;
     }
 
     .suggest-item {
       width: 100%;
       text-align: left;
-      padding: 9px 11px;
-      border-radius: 10px;
-      border: 1px solid var(--border-subtle);
-      background: var(--bg-primary);
+      padding: 10px 14px;
+      border: none;
+      border-bottom: 1px solid var(--divider-row);
+      background: var(--bg-surface);
       color: var(--text-primary);
       cursor: pointer;
       display: flex;
       flex-direction: column;
       gap: 2px;
+      transition: background-color 0.12s ease;
     }
 
+    .suggest-item:last-child {
+      border-bottom: none;
+    }
+
+    .suggest-item:hover,
     .suggest-item:active {
-      border-color: var(--accent-blue);
-      background: rgba(56, 189, 248, 0.14);
+      background: var(--accent-soft);
     }
 
     .suggest-top {
@@ -639,36 +712,37 @@
 
     .suggest-name {
       font-size: 15px;
-      font-weight: 800;
-      color: #ffffff;
+      font-weight: 600;
+      color: var(--text-primary);
     }
 
     .match-tag {
-      font-size: 10.5px;
-      font-weight: 800;
-      padding: 1px 6px;
+      font-size: 11px;
+      font-weight: 600;
+      padding: 2px 7px;
       border-radius: 999px;
       flex-shrink: 0;
     }
 
     .match-tag.phonetic {
-      background: rgba(245, 158, 11, 0.18);
-      color: #fcd34d;
+      background: var(--semantic-admin-soft);
+      color: var(--semantic-admin);
     }
 
     .match-tag.fuzzy {
-      background: rgba(56, 189, 248, 0.18);
-      color: #7dd3fc;
+      background: var(--accent-soft);
+      color: var(--accent);
     }
 
     .suggest-meta {
       font-size: 12.5px;
-      color: var(--text-muted);
+      color: var(--text-secondary);
       white-space: nowrap;
       overflow: hidden;
       text-overflow: ellipsis;
     }
 
+    /* QUICK FIELD CHIPS (CHỈ HIỆN KHI ĐÃ CHỌN 1 GIẢNG VIÊN) */
     .quick-fields-grid {
       display: grid;
       grid-template-columns: repeat(3, 1fr);
@@ -677,49 +751,47 @@
 
     .quick-chip-btn {
       height: 36px;
-      padding: 0 6px;
-      border-radius: 9px;
-      border: 1px solid var(--border-subtle);
-      background: var(--bg-elevated);
+      padding: 0 8px;
+      border-radius: var(--radius-md);
+      border: 1px solid var(--border-hairline);
+      background: var(--bg-surface);
       color: var(--text-primary);
       font-size: 12.5px;
-      font-weight: 700;
+      font-weight: 600;
+      box-shadow: var(--shadow-card);
       cursor: pointer;
       white-space: nowrap;
       overflow: hidden;
       text-overflow: ellipsis;
-      transition: transform 0.1s ease, background-color 0.15s ease, border-color 0.15s ease, opacity 0.15s ease;
+      transition: transform 0.1s ease, background-color 0.14s ease, border-color 0.14s ease, color 0.14s ease;
     }
 
     .quick-chip-btn:active {
-      transform: scale(0.96);
-    }
-
-    .quick-chip-btn.disabled-hint {
-      opacity: 0.45;
+      transform: scale(0.97);
     }
 
     .quick-chip-btn.active {
-      background: rgba(16, 185, 129, 0.22);
-      border-color: var(--accent-green);
-      color: #6ee7b7;
+      background: var(--accent-soft);
+      border-color: rgba(0, 102, 204, 0.35);
+      color: var(--accent);
     }
 
     /* ===== RECENT HISTORY CHIPS ===== */
     .recent-bar {
       display: flex;
       flex-direction: column;
-      gap: 6px;
-      padding: 8px 10px;
+      gap: 8px;
+      padding: 12px 14px;
       background: var(--bg-surface);
-      border: 1px solid var(--border-subtle);
-      border-radius: var(--radius-md);
+      border: 1px solid var(--border-hairline);
+      border-radius: var(--radius-lg);
+      box-shadow: var(--shadow-card);
     }
 
     .recent-title {
-      font-size: 11.5px;
-      font-weight: 700;
-      color: var(--text-muted);
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--text-secondary);
     }
 
     .recent-chips {
@@ -729,139 +801,194 @@
     }
 
     .recent-chip {
-      height: 30px;
-      padding: 0 10px;
+      height: 32px;
+      padding: 0 12px;
       border-radius: 999px;
-      border: 1px solid var(--border-subtle);
-      background: var(--bg-primary);
-      color: var(--text-secondary);
-      font-size: 12.5px;
-      font-weight: 700;
+      border: 1px solid var(--border-hairline);
+      background: var(--bg-subtle);
+      color: var(--text-primary);
+      font-size: 13px;
+      font-weight: 500;
       cursor: pointer;
+      transition: background-color 0.12s ease, color 0.12s ease;
     }
 
+    .recent-chip:hover,
     .recent-chip:active {
-      border-color: var(--accent-blue);
-      color: #ffffff;
+      background: var(--accent-soft);
+      color: var(--accent);
     }
 
-    /* ===== SPEAKING BAR & NOTICE BOX ===== */
+    /* ===== SPEAKING BAR, RESET ROW & NOTICE ===== */
     .speaking-bar {
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 8px;
-      padding: 7px 11px;
-      border-radius: 10px;
-      border: 1px solid var(--accent-green);
-      background: rgba(16, 185, 129, 0.15);
-      color: #6ee7b7;
-      font-size: 12.5px;
-      font-weight: 700;
+      gap: 10px;
+      padding: 9px 12px;
+      border-radius: 12px;
+      border: 1px solid rgba(0, 102, 204, 0.18);
+      background: var(--accent-soft);
+      color: var(--accent);
+      font-size: 13px;
+      font-weight: 600;
+    }
+
+    .speaking-left {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      min-width: 0;
     }
 
     .stop-speak-btn {
-      height: 26px;
-      padding: 0 10px;
-      border-radius: 7px;
-      border: 1px solid var(--accent-green);
+      height: 28px;
+      padding: 0 11px;
+      border-radius: 8px;
+      border: 1px solid rgba(0, 102, 204, 0.25);
       background: var(--bg-surface);
-      color: #ffffff;
-      font-size: 12px;
-      font-weight: 700;
+      color: var(--accent);
+      font-size: 12.5px;
+      font-weight: 600;
       cursor: pointer;
       flex-shrink: 0;
     }
 
     .status-notice {
-      padding: 10px 12px;
+      padding: 10px 14px;
       background: var(--bg-surface);
-      border: 1px solid var(--border-subtle);
-      border-radius: var(--radius-md);
+      border: 1px solid var(--border-hairline);
+      border-radius: 12px;
+      box-shadow: var(--shadow-card);
       font-size: 13.5px;
-      font-weight: 600;
+      font-weight: 500;
       color: var(--text-secondary);
+      line-height: 1.45;
     }
 
     .status-notice.is-phonetic {
-      border-color: rgba(245, 158, 11, 0.5);
-      background: rgba(245, 158, 11, 0.1);
-      color: #fde68a;
+      border-color: rgba(146, 64, 14, 0.18);
+      background: var(--semantic-admin-soft);
+      color: var(--semantic-admin);
     }
 
-    /* ===== ANSWER SPOTLIGHT (PHÍA TRÊN THẺ KHI HỎI TRƯỜNG RIÊNG) ===== */
+    .session-reset-row {
+      display: flex;
+      align-items: center;
+      justify-content: flex-end;
+    }
+
+    .reset-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      height: 30px;
+      padding: 0 11px;
+      border-radius: 999px;
+      border: 1px solid var(--border-hairline);
+      background: var(--bg-surface);
+      color: var(--text-secondary);
+      font-size: 12.5px;
+      font-weight: 600;
+      box-shadow: var(--shadow-card);
+      cursor: pointer;
+    }
+
+    .reset-btn:hover {
+      color: var(--accent);
+      border-color: rgba(0, 102, 204, 0.25);
+    }
+
+    /* ===== ANSWER SPOTLIGHT (THẺ TRẮNG VIỀN TRÁI NHẤN XANH CÔNG VỤ) ===== */
     .answer-spotlight {
-      background: linear-gradient(135deg, rgba(16, 185, 129, 0.2), rgba(14, 165, 233, 0.14));
-      border: 2px solid var(--accent-green);
-      border-radius: var(--radius-md);
+      background: var(--bg-surface);
+      border: 1px solid var(--border-hairline);
+      border-left: 3px solid var(--accent);
+      border-radius: var(--radius-lg);
+      box-shadow: var(--shadow-card);
       padding: 12px 14px;
       display: flex;
       flex-direction: column;
-      gap: 8px;
+      gap: 6px;
     }
 
     .answer-spotlight-label {
-      font-size: 12px;
-      font-weight: 800;
+      font-size: 11.5px;
+      font-weight: 600;
       text-transform: uppercase;
       letter-spacing: 0.04em;
-      color: #6ee7b7;
+      color: var(--accent);
     }
 
     .answer-spotlight-value {
       font-size: 20px;
-      font-weight: 900;
-      color: #ffffff;
+      font-weight: 700;
+      color: var(--text-primary);
       word-break: break-word;
+      line-height: 1.3;
     }
 
     .answer-spotlight-actions {
       display: flex;
       gap: 8px;
       flex-wrap: wrap;
+      margin-top: 2px;
     }
 
-    /* ===== CANDIDATE LIST (STEP 2: >= 2 NGƯỜI HOẶC GỢI Ý GẦN ĐÚNG) ===== */
+    /* ===== CANDIDATE LIST (TRÙNG TÊN / GỢI Ý GẦN ĐÚNG) ===== */
     .candidate-list {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-hairline);
+      border-radius: var(--radius-lg);
+      box-shadow: var(--shadow-card);
+      overflow: hidden;
       display: flex;
       flex-direction: column;
-      gap: 8px;
     }
 
     .candidate-header-note {
-      font-size: 13px;
-      font-weight: 700;
-      color: #fcd34d;
-      padding: 0 2px;
+      font-size: 12.5px;
+      font-weight: 600;
+      color: var(--text-secondary);
+      padding: 10px 14px;
+      border-bottom: 1px solid var(--divider-row);
+      background: #FAFAFC;
     }
 
     .candidate-item {
       display: flex;
       flex-direction: column;
-      gap: 4px;
+      gap: 3px;
       padding: 12px 14px;
-      border-radius: 12px;
-      border: 1px solid var(--accent-amber);
-      background: rgba(245, 158, 11, 0.1);
-      color: #ffffff;
+      border: none;
+      border-bottom: 1px solid var(--divider-row);
+      background: var(--bg-surface);
+      color: var(--text-primary);
       cursor: pointer;
       text-align: left;
       width: 100%;
+      transition: background-color 0.12s ease;
     }
 
+    .candidate-item:last-child {
+      border-bottom: none;
+    }
+
+    .candidate-item:hover,
     .candidate-item:active {
-      background: rgba(245, 158, 11, 0.22);
+      background: var(--accent-soft);
     }
 
     .candidate-line {
       font-size: 15.5px;
-      font-weight: 800;
-      color: #ffffff;
-      line-height: 1.4;
+      font-weight: 600;
+      color: var(--text-primary);
+      line-height: 1.35;
     }
 
     .candidate-line .cand-year {
-      color: #fcd34d;
+      color: var(--accent);
+      font-weight: 600;
     }
 
     .candidate-sub {
@@ -869,95 +996,148 @@
       color: var(--text-secondary);
     }
 
-    /* ===== RESULT DETAIL CARD (XẾP DỌC 2 TẦNG CHỐNG VỠ CHỮ) ===== */
+    /* ===== RESULT DETAIL CARD (IOS CONTACTS + INSET GROUPED LIST) ===== */
     .result-card {
-      background: var(--bg-surface);
-      border: 2px solid var(--accent-blue);
-      border-radius: var(--radius-lg);
-      padding: 14px;
       display: flex;
       flex-direction: column;
       gap: 12px;
     }
 
-    .result-header {
+    .result-header-card {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-hairline);
+      border-radius: var(--radius-lg);
+      box-shadow: var(--shadow-card);
+      padding: 16px 14px;
       display: flex;
       flex-direction: column;
-      gap: 8px;
-      padding-bottom: 10px;
-      border-bottom: 1px solid var(--border-subtle);
+      gap: 14px;
+    }
+
+    .result-identity-row {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      min-width: 0;
+    }
+
+    .contact-avatar {
+      width: 50px;
+      height: 50px;
+      border-radius: 50%;
+      background: #E8F1FB;
+      color: var(--accent);
+      font-size: 18px;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      user-select: none;
+    }
+
+    .result-identity-text {
+      min-width: 0;
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
     }
 
     .result-name {
       margin: 0;
       font-size: 21px;
-      font-weight: 900;
-      color: #ffffff;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      color: var(--text-primary);
       line-height: 1.25;
+      word-break: break-word;
     }
 
     .result-sub-meta {
       font-size: 13.5px;
-      font-weight: 700;
-      color: var(--accent-blue);
+      font-weight: 500;
+      color: var(--text-secondary);
       line-height: 1.35;
     }
 
     .card-toolbar {
       display: flex;
       gap: 8px;
-      flex-wrap: wrap;
     }
 
-    .card-tool-btn {
+    .card-action-btn {
+      flex: 1;
+      min-width: 0;
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      gap: 5px;
-      height: 34px;
-      padding: 0 12px;
-      border-radius: 9px;
-      border: 1px solid var(--border-subtle);
-      background: var(--bg-elevated);
+      gap: 6px;
+      height: 38px;
+      padding: 0 10px;
+      border-radius: var(--radius-md);
+      border: 1px solid var(--border-hairline);
+      background: var(--bg-subtle);
       color: var(--text-primary);
-      font-size: 12.5px;
-      font-weight: 700;
+      font-size: 13px;
+      font-weight: 600;
+      text-decoration: none;
       cursor: pointer;
+      white-space: nowrap;
+      transition: background-color 0.14s ease, color 0.14s ease, transform 0.1s ease;
     }
 
-    .card-tool-btn.copied {
-      background: var(--accent-green);
-      border-color: var(--accent-green);
-      color: #060a13;
+    .card-action-btn:active {
+      transform: scale(0.97);
     }
 
+    .card-action-btn.call-primary {
+      background: var(--semantic-call-soft);
+      border-color: rgba(21, 128, 61, 0.2);
+      color: var(--semantic-call);
+    }
+
+    .card-action-btn.copied {
+      background: var(--accent-soft);
+      border-color: rgba(0, 102, 204, 0.28);
+      color: var(--accent);
+    }
+
+    /* INSET GROUPED LIST: 1 KHỐI THẺ TRẮNG NGĂN ĐƯỜNG KẺ MỜ */
     .field-list {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-hairline);
+      border-radius: var(--radius-lg);
+      box-shadow: var(--shadow-card);
+      overflow: hidden;
       display: flex;
       flex-direction: column;
-      gap: 8px;
     }
 
-    /* Bố cục xếp dọc 2 tầng: nhãn nhỏ phía trên, giá trị 100% chiều ngang bên dưới */
     .field-item {
       display: flex;
       flex-direction: column;
-      gap: 5px;
-      padding: 10px 12px;
-      border-radius: 11px;
-      background: var(--bg-card-row);
-      border: 1px solid var(--border-subtle);
+      gap: 4px;
+      padding: 11px 14px 11px 11px;
+      border-bottom: 1px solid var(--divider-row);
+      border-left: 3px solid transparent;
+      background: var(--bg-surface);
       cursor: pointer;
-      transition: border-color 0.15s ease, background-color 0.15s ease;
+      transition: background-color 0.14s ease, border-left-color 0.14s ease;
     }
 
-    .field-item.priority-b4 {
-      border-color: rgba(56, 189, 248, 0.5);
+    .field-item:last-child {
+      border-bottom: none;
+    }
+
+    .field-item:active {
+      background: rgba(15, 23, 42, 0.03);
     }
 
     .field-item.highlighted {
-      border-color: var(--accent-green);
-      border-width: 2px;
-      background: rgba(16, 185, 129, 0.14);
+      border-left-color: var(--accent);
+      background: rgba(0, 102, 204, 0.06);
     }
 
     .field-label-row {
@@ -969,38 +1149,37 @@
 
     .field-label {
       font-size: 12px;
-      font-weight: 700;
-      color: var(--text-muted);
+      font-weight: 500;
+      color: var(--text-secondary);
       line-height: 1.3;
-    }
-
-    .field-priority-tag {
-      display: inline-block;
-      padding: 1px 6px;
-      border-radius: 999px;
-      background: rgba(56, 189, 248, 0.16);
-      color: var(--accent-blue);
-      font-size: 10px;
-      font-weight: 800;
-      flex-shrink: 0;
-    }
-
-    .field-secret-tag {
-      display: inline-block;
-      padding: 1px 6px;
-      border-radius: 999px;
-      background: rgba(239, 68, 68, 0.2);
-      border: 1px solid rgba(239, 68, 68, 0.45);
-      color: #fca5a5;
-      font-size: 10px;
-      font-weight: 800;
-      flex-shrink: 0;
     }
 
     .field-tags-group {
       display: inline-flex;
       align-items: center;
-      gap: 4px;
+      gap: 5px;
+      flex-shrink: 0;
+    }
+
+    .field-priority-tag {
+      display: inline-block;
+      padding: 1px 7px;
+      border-radius: 999px;
+      background: var(--accent-soft);
+      color: var(--accent);
+      font-size: 10.5px;
+      font-weight: 600;
+      flex-shrink: 0;
+    }
+
+    .field-secret-tag {
+      display: inline-block;
+      padding: 1px 7px;
+      border-radius: 999px;
+      background: var(--semantic-danger-soft);
+      color: var(--semantic-danger);
+      font-size: 10.5px;
+      font-weight: 700;
       flex-shrink: 0;
     }
 
@@ -1013,8 +1192,8 @@
     }
 
     .field-value {
-      font-size: 16.5px;
-      font-weight: 800;
+      font-size: 15.5px;
+      font-weight: 600;
       color: var(--text-primary);
       text-align: left;
       word-break: break-word;
@@ -1025,14 +1204,13 @@
 
     .field-value.is-placeholder {
       color: var(--text-muted);
-      font-weight: 600;
-      font-style: italic;
+      font-weight: 400;
       font-size: 14.5px;
     }
 
     .field-actions-row {
       display: flex;
-      gap: 7px;
+      gap: 6px;
       flex-shrink: 0;
     }
 
@@ -1041,41 +1219,43 @@
       align-items: center;
       justify-content: center;
       gap: 4px;
-      height: 34px;
-      padding: 0 12px;
+      height: 30px;
+      padding: 0 10px;
       border-radius: 8px;
-      border: 1px solid var(--border-subtle);
-      background: var(--bg-elevated);
-      color: #ffffff;
-      font-size: 12.5px;
-      font-weight: 800;
+      border: 1px solid var(--border-hairline);
+      background: var(--bg-subtle);
+      color: var(--text-primary);
+      font-size: 12px;
+      font-weight: 600;
       text-decoration: none;
       cursor: pointer;
     }
 
     .action-mini-btn.call-btn {
-      background: rgba(16, 185, 129, 0.22);
-      border-color: var(--accent-green);
-      color: #6ee7b7;
+      background: var(--semantic-call-soft);
+      border-color: rgba(21, 128, 61, 0.2);
+      color: var(--semantic-call);
     }
 
     .action-mini-btn.copy-btn {
-      background: rgba(56, 189, 248, 0.16);
-      border-color: var(--accent-blue);
-      color: #bae6fd;
+      background: var(--accent-soft);
+      border-color: rgba(0, 102, 204, 0.18);
+      color: var(--accent);
     }
 
     .action-mini-btn.copied {
-      background: var(--accent-green);
-      border-color: var(--accent-green);
-      color: #060a13;
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #FFFFFF;
     }
 
     /* ===== PWA INSTALL MODAL ===== */
     .modal-backdrop {
       position: fixed;
       inset: 0;
-      background: rgba(0, 0, 0, 0.75);
+      background: rgba(15, 23, 42, 0.35);
+      backdrop-filter: blur(4px);
+      -webkit-backdrop-filter: blur(4px);
       display: flex;
       align-items: flex-end;
       justify-content: center;
@@ -1085,10 +1265,11 @@
 
     .modal-sheet {
       width: 100%;
-      max-width: 500px;
+      max-width: 480px;
       background: var(--bg-surface);
-      border: 1px solid var(--border-subtle);
-      border-radius: var(--radius-lg);
+      border: 1px solid var(--border-hairline);
+      border-radius: var(--radius-xl);
+      box-shadow: var(--shadow-elevated);
       padding: 20px;
       display: flex;
       flex-direction: column;
@@ -1097,13 +1278,16 @@
 
     .modal-sheet h3 {
       margin: 0;
-      font-size: 18px;
+      font-size: 17px;
+      font-weight: 700;
+      color: var(--text-primary);
     }
 
     .modal-sheet p {
       margin: 0;
       font-size: 14px;
       color: var(--text-secondary);
+      line-height: 1.5;
     }
 
     .shake {
@@ -1118,9 +1302,9 @@
   </style>
 </head>
 <body>
-  <div class="app-shell">
-    <!-- TOP BAR (TỰ XẾP 2 HÀNG GỌN TRÊN ĐIỆN THOẠI, KHÔNG ĐÈ CHỮ) -->
-    <header class="top-bar">
+  <!-- TOP BAR 1 HÀNG DÍNH TRÊN CÙNG -->
+  <header class="top-bar">
+    <div class="top-bar-inner">
       <div class="brand">
         <div class="brand-title">Tra Cứu GV</div>
         <div class="brand-badges">
@@ -1129,35 +1313,62 @@
         </div>
       </div>
       <div class="top-actions">
-        <button id="btnInstallPwa" class="icon-pill-btn icon-only hidden" type="button" title="Cài ra màn hình chính" aria-label="Cài ứng dụng">
-          <span>📲</span>
+        <button id="btnInstallPwa" class="icon-btn hidden" type="button" title="Cài ra màn hình chính" aria-label="Cài ứng dụng ra màn hình chính">
+          <svg class="ui-icon" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M12 3v12" />
+            <path d="m7 10 5 5 5-5" />
+            <path d="M5 21h14" />
+          </svg>
         </button>
-        <button id="btnSpeaker" class="icon-pill-btn speaker-on" type="button" aria-label="Bật hoặc tắt loa đọc">
-          <span id="speakerIcon">🔊</span>
-          <span id="speakerLabel">Loa BẬT</span>
+        <button id="btnSpeaker" class="icon-btn speaker-on" type="button" title="Bật loa đọc" aria-label="Bật hoặc tắt loa đọc">
+          <span id="speakerIcon" aria-hidden="true"></span>
+          <span id="speakerLabel" class="sr-only">Loa BẬT</span>
         </button>
-        <button id="btnSync" class="icon-pill-btn icon-only hidden" type="button" title="Đồng bộ dữ liệu mới nhất" aria-label="Đồng bộ lại">
-          <span>↻</span>
+        <button id="btnSync" class="icon-btn hidden" type="button" title="Đồng bộ dữ liệu mới nhất" aria-label="Đồng bộ lại">
+          <svg class="ui-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M21 12a9 9 0 1 1-2.64-6.36" />
+            <path d="M21 3v6h-6" />
+          </svg>
         </button>
-        <button id="btnLockApp" class="icon-pill-btn icon-only hidden" type="button" title="Khóa phiên tra cứu" aria-label="Khóa phiên">
-          <span>🔒</span>
+        <button id="btnLockApp" class="icon-btn danger-tint hidden" type="button" title="Khóa phiên tra cứu" aria-label="Khóa phiên">
+          <svg class="ui-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <rect x="4" y="11" width="16" height="10" rx="2" />
+            <path d="M8 11V7a4 4 0 0 1 8 0v4" />
+          </svg>
         </button>
       </div>
-    </header>
+    </div>
+  </header>
 
-    <!-- LOADING SCREEN -->
+  <div class="app-shell">
+    <!-- LOADING SCREEN (SKELETON SHIMMER SÁNG DỊU) -->
     <section id="screenLoading" class="center-screen">
       <div class="state-card">
-        <div class="spinner"></div>
-        <div style="font-size: 17px; font-weight: 800;">Đang tải danh bạ...</div>
-        <div style="font-size: 14px; color: var(--text-muted);">Đang kiểm tra bảo mật &amp; nạp dữ liệu từ máy chủ API</div>
+        <div class="skeleton-wrap" aria-hidden="true">
+          <div class="skeleton-row">
+            <div class="skeleton-block skeleton-circle"></div>
+            <div style="flex: 1; display: flex; flex-direction: column; gap: 8px;">
+              <div class="skeleton-block" style="height: 16px; width: 65%;"></div>
+              <div class="skeleton-block" style="height: 12px; width: 45%;"></div>
+            </div>
+          </div>
+          <div class="skeleton-block" style="height: 44px; width: 100%; border-radius: 12px;"></div>
+          <div class="skeleton-block" style="height: 14px; width: 88%;"></div>
+          <div class="skeleton-block" style="height: 14px; width: 72%;"></div>
+        </div>
+        <div class="loading-caption">Đang kiểm tra bảo mật &amp; nạp dữ liệu...</div>
       </div>
     </section>
 
     <!-- CLOSED SCREEN -->
     <section id="screenClosed" class="center-screen hidden">
       <div class="state-card">
-        <div class="closed-icon">🔒</div>
+        <div class="closed-icon" aria-hidden="true">
+          <svg class="ui-icon" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="4" y="11" width="16" height="10" rx="2" />
+            <path d="M8 11V7a4 4 0 0 1 8 0v4" />
+          </svg>
+        </div>
         <h2 id="closedMessage" class="closed-title">Hệ thống tra cứu đang tạm đóng</h2>
         <p class="closed-desc">Vui lòng liên hệ quản trị viên để mở lại quyền truy cập trên bảng tính.</p>
         <button id="btnRetryClosed" class="primary-btn" type="button">Kiểm tra lại</button>
@@ -1168,8 +1379,19 @@
     <section id="screenPin" class="center-screen hidden">
       <div class="state-card" id="pinCard">
         <div class="pin-mode-tabs" role="tablist" aria-label="Chọn chế độ đăng nhập">
-          <button id="tabModeUser" class="pin-mode-btn active" type="button">👤 Tra cứu</button>
-          <button id="tabModeAdmin" class="pin-mode-btn" type="button">🛡️ Quản trị</button>
+          <button id="tabModeUser" class="pin-mode-btn active" type="button">
+            <svg class="ui-icon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2" />
+              <circle cx="12" cy="7" r="4" />
+            </svg>
+            <span>Tra cứu</span>
+          </button>
+          <button id="tabModeAdmin" class="pin-mode-btn" type="button">
+            <svg class="ui-icon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" />
+            </svg>
+            <span>Quản trị</span>
+          </button>
         </div>
         <h2 id="pinTitle" class="pin-title">Nhập mã PIN bảo vệ</h2>
         <p id="pinSubtitle" class="pin-subtitle">Nhập 4 chữ số để mở danh bạ giảng viên</p>
@@ -1192,7 +1414,13 @@
           <button class="key-btn" type="button" data-key="9">9</button>
           <button class="key-btn key-muted" type="button" data-key="clear">Xóa</button>
           <button class="key-btn" type="button" data-key="0">0</button>
-          <button class="key-btn key-muted" type="button" data-key="back">⌫</button>
+          <button class="key-btn key-muted" type="button" data-key="back" aria-label="Xóa một số">
+            <svg class="ui-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M21 4H8l-7 8 7 8h13a2 2 0 0 0 2-2V6a2 2 0 0 0-2-2z" />
+              <line x1="18" y1="9" x2="12" y2="15" />
+              <line x1="12" y1="9" x2="18" y2="15" />
+            </svg>
+          </button>
         </div>
         <form id="adminLoginForm" class="admin-login-box hidden" autocomplete="off">
           <div class="admin-input-wrap">
@@ -1203,27 +1431,25 @@
               placeholder="Nhập mã Quản trị viên..."
               aria-label="Mã Quản trị viên"
             />
-            <button id="btnToggleAdminEye" class="admin-eye-btn" type="button" aria-label="Hiện hoặc ẩn mã">👁️</button>
+            <button id="btnToggleAdminEye" class="admin-eye-btn" type="button" aria-label="Hiện hoặc ẩn mã"></button>
           </div>
-          <button class="primary-btn admin-submit-btn" type="submit">Mở chế độ Quản trị</button>
+          <button class="primary-btn" type="submit">Mở chế độ Quản trị</button>
         </form>
       </div>
     </section>
 
     <!-- MAIN APP SCREEN -->
     <main id="screenMain" class="main-view hidden">
-      <div id="stepBanner" class="step-banner">
-        <div class="step-left">
-          <span id="stepText">Bước 1: Nhập tên, 4 số SĐT hoặc đơn vị</span>
-          <span id="speedBadge" class="speed-chip hidden"></span>
-        </div>
-        <button id="btnResetSession" class="reset-btn hidden" type="button">Tìm mới</button>
-      </div>
-
-      <!-- BỘ TÌM KIẾM TỨC THÌ + MICRO BÀN PHÍM + 6 NÚT NHANH -->
-      <section class="text-controls-panel" aria-label="Điều khiển tra cứu thông minh">
+      <!-- BỘ TÌM KIẾM IOS SPOTLIGHT + MICRO GỌN BÊN TRONG + 6 NÚT NHANH (ẨN KHI CHƯA CHỌN AI) -->
+      <section class="search-section" aria-label="Tìm kiếm giảng viên">
         <form id="manualForm" class="manual-bar" autocomplete="off">
           <div class="input-wrap">
+            <span class="search-icon-lead" aria-hidden="true">
+              <svg class="ui-icon" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="11" cy="11" r="8" />
+                <line x1="21" y1="21" x2="16.65" y2="16.65" />
+              </svg>
+            </span>
             <input
               id="manualInput"
               class="manual-input"
@@ -1232,64 +1458,113 @@
               placeholder="Tìm tên, 4 số SĐT, đơn vị..."
               aria-label="Ô tìm kiếm thông minh"
             />
-            <button id="btnClearInput" class="clear-input-btn hidden" type="button" aria-label="Xóa chữ">✕</button>
+            <div class="input-inner-actions">
+              <button id="btnClearInput" class="inner-icon-btn clear-btn hidden" type="button" aria-label="Xóa nội dung tìm kiếm">
+                <svg class="ui-icon" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <line x1="18" y1="6" x2="6" y2="18" />
+                  <line x1="6" y1="6" x2="18" y2="18" />
+                </svg>
+              </button>
+              <button id="btnKbdMic" class="inner-icon-btn" type="button" title="Nhập bằng giọng nói bàn phím" aria-label="Gợi ý nhập bằng micro bàn phím">
+                <svg class="ui-icon" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <rect x="9" y="2" width="6" height="11" rx="3" />
+                  <path d="M19 10v1a7 7 0 0 1-14 0v-1" />
+                  <line x1="12" y1="18" x2="12" y2="22" />
+                  <line x1="8" y1="22" x2="16" y2="22" />
+                </svg>
+              </button>
+            </div>
           </div>
-          <button class="primary-btn" type="submit">Tìm</button>
+          <button class="primary-btn search-submit-btn" type="submit">Tìm</button>
         </form>
-
-        <div class="kbd-mic-row">
-          <button id="btnKbdMic" class="kbd-mic-btn" type="button">🎤 Micro bàn phím</button>
-          <span class="kbd-mic-tip">Chạm để nói bằng Micro bàn phím (hỗ trợ đồng âm)</span>
-        </div>
 
         <!-- LIVE AUTOCOMPLETE (HIỆN TỨC THÌ KHI GÕ / NÓI VÀO Ô) -->
         <div id="liveSuggestBox" class="live-suggest-box hidden"></div>
 
-        <div id="quickFieldBar" class="quick-fields-grid" aria-label="Nút bấm nhanh trường ưu tiên">
-          <button class="quick-chip-btn disabled-hint" type="button" data-quick-field="Số điện thoại">Điện thoại</button>
-          <button class="quick-chip-btn disabled-hint" type="button" data-quick-field="STK">STK</button>
-          <button class="quick-chip-btn disabled-hint" type="button" data-quick-field="Đơn vị">Đơn vị</button>
-          <button class="quick-chip-btn disabled-hint" type="button" data-quick-field="Chức vụ">Chức vụ</button>
-          <button class="quick-chip-btn disabled-hint" type="button" data-quick-field="Trình độ">Trình độ</button>
-          <button class="quick-chip-btn disabled-hint" type="button" data-quick-field="Ngày sinh">Ngày sinh</button>
+        <!-- 6 NÚT TRƯỜNG NHANH (CHỈ HIỆN SAU KHI CHỌN 1 GIẢNG VIÊN) -->
+        <div id="quickFieldBar" class="quick-fields-grid hidden" aria-label="Nút bấm nhanh trường ưu tiên">
+          <button class="quick-chip-btn" type="button" data-quick-field="Số điện thoại">Điện thoại</button>
+          <button class="quick-chip-btn" type="button" data-quick-field="STK">STK</button>
+          <button class="quick-chip-btn" type="button" data-quick-field="Đơn vị">Đơn vị</button>
+          <button class="quick-chip-btn" type="button" data-quick-field="Chức vụ">Chức vụ</button>
+          <button class="quick-chip-btn" type="button" data-quick-field="Trình độ">Trình độ</button>
+          <button class="quick-chip-btn" type="button" data-quick-field="Ngày sinh">Ngày sinh</button>
         </div>
       </section>
 
-      <!-- LỊCH SỬ TRA CỨU GẦN ĐÂY -->
+      <!-- LỊCH SỬ TRA CỨU GẦN ĐÂY (SESSIONSTORAGE) -->
       <section id="recentBar" class="recent-bar hidden">
-        <div class="recent-title">Tra cứu gần đây:</div>
+        <div class="recent-title">Tra cứu gần đây</div>
         <div id="recentChips" class="recent-chips"></div>
       </section>
 
       <!-- THANH TRẠNG THÁI ĐANG ĐỌC LOA -->
       <div id="speakingBar" class="speaking-bar hidden">
-        <span>🔊 Đang đọc bằng giọng nói thông minh...</span>
+        <span class="speaking-left">
+          <svg class="ui-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5" />
+            <path d="M15.54 8.46a5 5 0 0 1 0 7.07" />
+            <path d="M19.07 4.93a10 10 0 0 1 0 14.14" />
+          </svg>
+          <span>Đang đọc bằng giọng nói...</span>
+        </span>
         <button id="btnStopSpeak" class="stop-speak-btn" type="button">Dừng</button>
       </div>
 
-      <!-- THÔNG BÁO NGẮN (CHỈ HIỆN KHI CẦN THIẾT) -->
+      <!-- THÔNG BÁO NGẮN -->
       <div id="statusNotice" class="status-notice hidden"></div>
 
-      <!-- KHUNG TIÊU ĐIỂM (CHỈ HIỆN KHI HỎI / BẤM 1 TRƯỜNG CỤ THỂ) -->
+      <!-- NÚT TÌM MỚI TINH GỌN KHI ĐANG CHỌN / XEM HỒ SƠ -->
+      <div id="sessionResetRow" class="session-reset-row hidden">
+        <button id="btnResetSession" class="reset-btn" type="button">
+          <svg class="ui-icon" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <polyline points="15 18 9 12 15 6" />
+          </svg>
+          <span>Tìm mới</span>
+        </button>
+      </div>
+
+      <!-- KHUNG TIÊU ĐIỂM (KHI HỎI / CHỌN 1 TRƯỜNG CỤ THỂ) -->
       <div id="answerSpotlight" class="answer-spotlight hidden" aria-live="polite">
         <div id="answerSpotlightLabel" class="answer-spotlight-label"></div>
         <div id="answerSpotlightValue" class="answer-spotlight-value"></div>
         <div id="answerSpotlightActions" class="answer-spotlight-actions"></div>
       </div>
 
-      <!-- STEP 2: DANH SÁCH CHỌN NHANH (>= 2 NGƯỜI HOẶC GỢI Ý GẦN ĐÚNG) -->
+      <!-- DANH SÁCH CHỌN NHANH (>= 2 NGƯỜI HOẶC GỢI Ý GẦN ĐÚNG) -->
       <div id="candidateList" class="candidate-list hidden"></div>
 
-      <!-- STEP 3: THẺ HỒ SƠ CHI TIẾT CHUẨN MOBILE (XẾP DỌC 2 TẦNG) -->
+      <!-- THẺ HỒ SƠ CHI TIẾT KIỂU IOS CONTACTS -->
       <section id="resultCard" class="result-card hidden">
-        <div class="result-header">
-          <div>
-            <h2 id="resultName" class="result-name"></h2>
-            <div id="resultSubMeta" class="result-sub-meta hidden"></div>
+        <div class="result-header-card">
+          <div class="result-identity-row">
+            <div id="resultAvatar" class="contact-avatar" aria-hidden="true"></div>
+            <div class="result-identity-text">
+              <h2 id="resultName" class="result-name"></h2>
+              <div id="resultSubMeta" class="result-sub-meta hidden"></div>
+            </div>
           </div>
           <div class="card-toolbar">
-            <button id="btnReplaySpeech" class="card-tool-btn" type="button">🔊 Đọc lại</button>
-            <button id="btnCopyProfile" class="card-tool-btn" type="button">📋 Copy hồ sơ</button>
+            <a id="btnPrimaryCall" class="card-action-btn call-primary hidden" href="#">
+              <svg class="ui-icon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z" />
+              </svg>
+              <span>Gọi điện</span>
+            </a>
+            <button id="btnCopyProfile" class="card-action-btn" type="button">
+              <svg class="ui-icon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <rect x="9" y="9" width="13" height="13" rx="2" ry="2" />
+                <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1" />
+              </svg>
+              <span>Sao chép</span>
+            </button>
+            <button id="btnReplaySpeech" class="card-action-btn" type="button">
+              <svg class="ui-icon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5" />
+                <path d="M15.54 8.46a5 5 0 0 1 0 7.07" />
+              </svg>
+              <span>Đọc loa</span>
+            </button>
           </div>
         </div>
         <div id="fieldList" class="field-list"></div>
@@ -1314,14 +1589,32 @@
       var API_URL = 'https://script.google.com/macros/s/AKfycbx4YfMZDQx6Kfbly4mD-PyuR_hWoSWcdIHbt-sL0l9WHQ_GA32NV18fYisbWXmc_wy2zQ/exec';
 
       var STORAGE_PIN_TOKEN_KEY = 'gv_lookup_pin_token_v2';
-      var STORAGE_DIR_CACHE_KEY = 'gv_lookup_dir_cache_v2';
-      var STORAGE_SPEAKER_KEY = 'gv_lookup_speaker_enabled_v1';
       var STORAGE_RECENT_KEY = 'gv_lookup_recent_names_v1';
+      var STORAGE_SPEAKER_KEY = 'gv_lookup_speaker_enabled_v1';
+      var LEGACY_DIR_CACHE_KEY = 'gv_lookup_dir_cache_v2';
+      var IDLE_LOCK_TIMEOUT_MS = 15 * 60 * 1000;
 
       var STEPS = {
         SEARCH_NAME: 1,
         CONFIRM_BIRTH_YEAR: 2,
         QUERY_FIELD: 3
+      };
+
+      var SVG_ICONS = {
+        speakerOn:
+          '<svg class="ui-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14"/></svg>',
+        speakerOff:
+          '<svg class="ui-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><line x1="23" y1="9" x2="17" y2="15"/><line x1="17" y1="9" x2="23" y2="15"/></svg>',
+        eyeOpen:
+          '<svg class="ui-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>',
+        eyeOff:
+          '<svg class="ui-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M17.94 17.94A10.07 10.07 0 0 1 12 20c-7 0-11-8-11-8a18.45 18.45 0 0 1 5.06-5.94"/><path d="M9.9 4.24A9.12 9.12 0 0 1 12 4c7 0 11 8 11 8a18.5 18.5 0 0 1-2.16 3.19"/><line x1="1" y1="1" x2="23" y2="23"/></svg>',
+        phone:
+          '<svg class="ui-icon" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>',
+        copy:
+          '<svg class="ui-icon" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>',
+        check:
+          '<svg class="ui-icon" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>'
       };
 
       var state = {
@@ -1333,6 +1626,8 @@
         pinVerifying: false,
         pinLockUntilMs: 0,
         pinLockTimer: null,
+        idleLockTimer: null,
+        lastActivityAt: 0,
         headers: [],
         defaultColumns: [],
         customAbbreviations: [],
@@ -1381,15 +1676,13 @@
         btnToggleAdminEye: document.getElementById('btnToggleAdminEye'),
         recordCountLabel: document.getElementById('recordCountLabel'),
         adminBadge: document.getElementById('adminBadge'),
-        speedBadge: document.getElementById('speedBadge'),
         btnSpeaker: document.getElementById('btnSpeaker'),
         speakerIcon: document.getElementById('speakerIcon'),
         speakerLabel: document.getElementById('speakerLabel'),
         btnSync: document.getElementById('btnSync'),
         btnLockApp: document.getElementById('btnLockApp'),
         btnInstallPwa: document.getElementById('btnInstallPwa'),
-        stepBanner: document.getElementById('stepBanner'),
-        stepText: document.getElementById('stepText'),
+        sessionResetRow: document.getElementById('sessionResetRow'),
         btnResetSession: document.getElementById('btnResetSession'),
         manualForm: document.getElementById('manualForm'),
         manualInput: document.getElementById('manualInput'),
@@ -1408,8 +1701,10 @@
         answerSpotlightActions: document.getElementById('answerSpotlightActions'),
         candidateList: document.getElementById('candidateList'),
         resultCard: document.getElementById('resultCard'),
+        resultAvatar: document.getElementById('resultAvatar'),
         resultName: document.getElementById('resultName'),
         resultSubMeta: document.getElementById('resultSubMeta'),
+        btnPrimaryCall: document.getElementById('btnPrimaryCall'),
         btnReplaySpeech: document.getElementById('btnReplaySpeech'),
         btnCopyProfile: document.getElementById('btnCopyProfile'),
         fieldList: document.getElementById('fieldList'),
@@ -1419,15 +1714,72 @@
       };
 
       /* =====================================================================
-       * 1. PWA SETUP
+       * 0. BỌC THÉP BỘ NHỚ TRÌNH DUYỆT (SESSIONSTORAGE & DỌN DỮ LIỆU MẬT CŨ)
+       * ===================================================================== */
+      function getSessionItem(key) {
+        try {
+          return window.sessionStorage.getItem(key) || '';
+        } catch (e) {
+          return '';
+        }
+      }
+
+      function setSessionItem(key, value) {
+        try {
+          window.sessionStorage.setItem(key, String(value));
+        } catch (e) {}
+      }
+
+      function removeSessionItem(key) {
+        try {
+          window.sessionStorage.removeItem(key);
+        } catch (e) {}
+      }
+
+      function purgeLegacyLocalStorage() {
+        try {
+          localStorage.removeItem(LEGACY_DIR_CACHE_KEY);
+          localStorage.removeItem(STORAGE_PIN_TOKEN_KEY);
+          localStorage.removeItem(STORAGE_RECENT_KEY);
+        } catch (e) {}
+      }
+
+      function clearIdleAutoLock() {
+        if (state.idleLockTimer) {
+          clearTimeout(state.idleLockTimer);
+          state.idleLockTimer = null;
+        }
+      }
+
+      function scheduleIdleAutoLock() {
+        clearIdleAutoLock();
+        if (els.screenMain.classList.contains('hidden')) return;
+        state.idleLockTimer = setTimeout(function () {
+          if (!els.screenMain.classList.contains('hidden')) {
+            lockSessionNow('Phiên đã tự khóa sau 15 phút không thao tác để bảo vệ dữ liệu mật.');
+          }
+        }, IDLE_LOCK_TIMEOUT_MS);
+      }
+
+      function onMainActivity() {
+        if (els.screenMain.classList.contains('hidden')) return;
+        var now = Date.now();
+        if (now - state.lastActivityAt < 1000) return;
+        state.lastActivityAt = now;
+        scheduleIdleAutoLock();
+      }
+
+      /* =====================================================================
+       * 1. PWA SETUP (ĐỒNG BỘ TÔNG SÁNG APPLE HIG)
        * ===================================================================== */
       function setupPwaAssets() {
         try {
           var svgIcon =
             '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">' +
-            '<rect width="512" height="512" rx="112" fill="#060a13"/>' +
-            '<circle cx="256" cy="256" r="196" fill="#0284c7"/>' +
-            '<path fill="#ffffff" d="M210 130h92c30 0 54 24 54 54v144c0 30-24 54-54 54h-92c-30 0-54-24-54-54V184c0-30 24-54 54-54zm26 62v26h80v-26h-80zm0 52v26h80v-26h-80zm0 52v26h56v-26h-56z"/>' +
+            '<rect width="512" height="512" rx="112" fill="#F5F5F7"/>' +
+            '<rect x="32" y="32" width="448" height="448" rx="92" fill="#FFFFFF" stroke="#E5E7EB" stroke-width="8"/>' +
+            '<circle cx="256" cy="256" r="168" fill="#0066CC"/>' +
+            '<path fill="#FFFFFF" d="M210 156h92c24 0 44 20 44 44v112c0 24-20 44-44 44h-92c-24 0-44-20-44-44V200c0-24 20-44 44-44zm24 54v22h68v-22h-68zm0 44v22h68v-22h-68zm0 44v22h48v-22h-48z"/>' +
             '</svg>';
           var iconDataUrl = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(svgIcon);
 
@@ -1444,11 +1796,11 @@
           var manifestObj = {
             name: 'Tra Cứu Giảng Viên',
             short_name: 'Tra Cứu GV',
-            description: 'Tra cứu danh bạ giảng viên siêu tốc & đọc thông minh',
+            description: 'Tra cứu danh bạ giảng viên chuẩn xác & bảo mật',
             start_url: window.location.href,
             display: 'standalone',
-            background_color: '#060a13',
-            theme_color: '#060a13',
+            background_color: '#F5F5F7',
+            theme_color: '#F5F5F7',
             lang: 'vi',
             icons: [
               { src: iconDataUrl, sizes: '192x192', type: 'image/svg+xml', purpose: 'any' },
@@ -1494,7 +1846,7 @@
         var isIOS = /iPad|iPhone|iPod/.test(navigator.userAgent);
         els.pwaGuideText.textContent = isIOS
           ? 'Trên iPhone/iPad (Safari): Chạm vào biểu tượng Chia sẻ ở thanh dưới cùng, sau đó chọn "Thêm vào MH chính" (Add to Home Screen).'
-          : 'Trên Android (Chrome): Chạm vào menu 3 chấm (⋮) ở góc trên bên phải và chọn "Thêm vào màn hình chính" hoặc "Cài đặt ứng dụng".';
+          : 'Trên Android (Chrome): Chạm vào menu 3 chấm ở góc trên bên phải và chọn "Thêm vào màn hình chính" hoặc "Cài đặt ứng dụng".';
         els.pwaModal.classList.remove('hidden');
       });
 
@@ -1514,7 +1866,13 @@
         if (name === 'loading') els.screenLoading.classList.remove('hidden');
         if (name === 'closed') els.screenClosed.classList.remove('hidden');
         if (name === 'pin') els.screenPin.classList.remove('hidden');
-        if (name === 'main') els.screenMain.classList.remove('hidden');
+        if (name === 'main') {
+          els.screenMain.classList.remove('hidden');
+          state.lastActivityAt = Date.now();
+          scheduleIdleAutoLock();
+        } else {
+          clearIdleAutoLock();
+        }
       }
 
       function clearPinLockCountdown() {
@@ -1567,13 +1925,26 @@
         state.highlightedHeader = '';
         els.adminBadge.classList.add('hidden');
         els.candidateList.innerHTML = '';
+        els.candidateList.classList.add('hidden');
         els.fieldList.innerHTML = '';
         els.recentChips.innerHTML = '';
+        els.recentBar.classList.add('hidden');
         els.liveSuggestBox.innerHTML = '';
+        els.liveSuggestBox.classList.add('hidden');
+        els.quickFieldBar.classList.add('hidden');
+        els.sessionResetRow.classList.add('hidden');
+        els.resultCard.classList.add('hidden');
+        els.resultAvatar.textContent = '';
         els.resultName.textContent = '';
         els.resultSubMeta.textContent = '';
+        els.btnPrimaryCall.classList.add('hidden');
+        els.btnPrimaryCall.setAttribute('href', '#');
         hideAnswerSpotlight();
         showStatusNotice('', false);
+      }
+
+      function setAdminEyeIcon(isVisible) {
+        els.btnToggleAdminEye.innerHTML = isVisible ? SVG_ICONS.eyeOff : SVG_ICONS.eyeOpen;
       }
 
       function setAuthMode(mode) {
@@ -1591,6 +1962,8 @@
           els.keypad.classList.add('hidden');
           els.adminLoginForm.classList.remove('hidden');
           els.adminPinInput.value = '';
+          els.adminPinInput.type = 'password';
+          setAdminEyeIcon(false);
           setTimeout(function () {
             try { els.adminPinInput.focus(); } catch (e) {}
           }, 40);
@@ -1605,82 +1978,15 @@
         }
       }
 
-      function clearLocalDirectoryCache() {
-        try {
-          localStorage.removeItem(STORAGE_DIR_CACHE_KEY);
-        } catch (e) {}
-      }
-
-      function saveLocalUserDirectoryCache(res) {
-        // Tuyệt đối không lưu dữ liệu chứa cột mật của phiên Quản trị vào localStorage
-        if (!res || res.isAdmin || res.role === 'ADMIN') {
-          clearLocalDirectoryCache();
-          return;
-        }
-        try {
-          var bundle = {
-            role: 'USER',
-            isAdmin: false,
-            tokenExpiresAt: Number(res.tokenExpiresAt) || 0,
-            dataHash: String(res.dataHash || ''),
-            defaultColumns: Array.isArray(res.defaultColumns) ? res.defaultColumns : [],
-            abbreviations: Array.isArray(res.abbreviations) ? res.abbreviations : [],
-            headers: Array.isArray(res.headers) ? res.headers : [],
-            secretHeaders: [],
-            records: Array.isArray(res.records) ? res.records : [],
-            savedAt: Date.now()
-          };
-          localStorage.setItem(STORAGE_DIR_CACHE_KEY, JSON.stringify(bundle));
-        } catch (e) {}
-      }
-
-      function updateLocalCacheTokenMeta(res) {
-        try {
-          var raw = localStorage.getItem(STORAGE_DIR_CACHE_KEY);
-          if (!raw) return;
-          var parsed = JSON.parse(raw);
-          if (!parsed || parsed.isAdmin || parsed.role === 'ADMIN') {
-            clearLocalDirectoryCache();
-            return;
-          }
-          if (res && res.tokenExpiresAt) {
-            parsed.tokenExpiresAt = Number(res.tokenExpiresAt) || parsed.tokenExpiresAt;
-            localStorage.setItem(STORAGE_DIR_CACHE_KEY, JSON.stringify(parsed));
-          }
-        } catch (e) {}
-      }
-
-      function readLocalUserDirectoryCache() {
-        try {
-          var raw = localStorage.getItem(STORAGE_DIR_CACHE_KEY);
-          if (!raw) return null;
-          var parsed = JSON.parse(raw);
-          if (!parsed || parsed.isAdmin || parsed.role === 'ADMIN') {
-            clearLocalDirectoryCache();
-            return null;
-          }
-          if (!Array.isArray(parsed.headers) || !Array.isArray(parsed.records)) {
-            return null;
-          }
-          if (parsed.tokenExpiresAt && Date.now() > Number(parsed.tokenExpiresAt)) {
-            clearLocalDirectoryCache();
-            return null;
-          }
-          return parsed;
-        } catch (e) {
-          return null;
-        }
-      }
-
-      function lockSessionNow() {
-        try {
-          localStorage.removeItem(STORAGE_PIN_TOKEN_KEY);
-        } catch (e) {}
-        clearLocalDirectoryCache();
+      function lockSessionNow(reasonMessage) {
+        clearIdleAutoLock();
+        removeSessionItem(STORAGE_PIN_TOKEN_KEY);
+        removeSessionItem(STORAGE_RECENT_KEY);
+        purgeLegacyLocalStorage();
         clearSensitiveMemoryState();
         clearPinLockCountdown();
         setAuthMode('USER');
-        els.pinError.textContent = 'Đã khóa phiên tra cứu.';
+        els.pinError.textContent = reasonMessage || 'Đã khóa phiên tra cứu.';
         els.recordCountLabel.textContent = 'Đã khóa';
         els.btnSync.classList.add('hidden');
         els.btnLockApp.classList.add('hidden');
@@ -1738,78 +2044,49 @@
       }
 
       function initFromServer(forceRefresh) {
+        purgeLegacyLocalStorage();
         var endpoint = String(API_URL || '').trim();
         if (!endpoint || endpoint.indexOf('https://script.google.com/') !== 0) {
-          clearLocalDirectoryCache();
           callBackendApi({ action: 'initApp' })
             .then(handleServerAuthResponse)
             .catch(handleServerError);
           return;
         }
 
-        var savedToken = '';
-        try {
-          savedToken = localStorage.getItem(STORAGE_PIN_TOKEN_KEY) || '';
-        } catch (e) {}
+        var savedToken = getSessionItem(STORAGE_PIN_TOKEN_KEY);
 
-        if (!forceRefresh) {
-          if (savedToken) {
-            var localCache = readLocalUserDirectoryCache();
-            if (localCache) {
-              // Mở tức thì giao diện chính từ dữ liệu USER thường đã cắt sạch cột mật, rồi đồng bộ ngầm với máy chủ
-              loadDirectoryIntoMemory(localCache);
-              showScreen('main');
-              els.btnSync.classList.remove('hidden');
-              els.btnLockApp.classList.remove('hidden');
-              resetConversation();
-              els.recordCountLabel.textContent = state.records.length + ' GV • Đang cập nhật';
+        if (!forceRefresh && !savedToken) {
+          // Chưa có token phiên trong tab hiện tại -> hiện ngay màn hình PIN tức thì và kiểm tra MỞ/ĐÓNG ngầm
+          clearPinLockCountdown();
+          setAuthMode('USER');
+          els.recordCountLabel.textContent = 'Đang kết nối';
+          els.btnSync.classList.add('hidden');
+          els.btnLockApp.classList.add('hidden');
+          showScreen('pin');
 
-              callBackendApi({
-                action: 'initApp',
-                pinToken: savedToken,
-                forceRefresh: false,
-                clientDataHash: localCache.dataHash || ''
-              })
-                .then(function (res) {
-                  handleServerAuthResponse(res, { isBackgroundSync: true });
-                })
-                .catch(function (err) {
-                  handleServerError(err, { isBackgroundSync: true });
-                });
-              return;
-            }
-          } else {
-            // Chưa có phiên đăng nhập -> mở ngay bàn phím PIN tức thì thay vì bắt chờ màn hình loading
-            clearLocalDirectoryCache();
-            clearPinLockCountdown();
-            setAuthMode('USER');
-            els.recordCountLabel.textContent = 'Đang kết nối';
-            els.btnSync.classList.add('hidden');
-            els.btnLockApp.classList.add('hidden');
-            showScreen('pin');
-
-            callBackendApi({
-              action: 'initApp',
-              pinToken: '',
-              forceRefresh: false
+          callBackendApi({
+            action: 'initApp',
+            pinToken: '',
+            forceRefresh: false
+          })
+            .then(function (res) {
+              handleServerAuthResponse(res, { isBgEmptyTokenCheck: true });
             })
-              .then(function (res) {
-                handleServerAuthResponse(res, { isBgEmptyTokenCheck: true });
-              })
-              .catch(function (err) {
-                handleServerError(err, { isBgEmptyTokenCheck: true });
-              });
-            return;
-          }
+            .catch(function (err) {
+              handleServerError(err, { isBgEmptyTokenCheck: true });
+            });
+          return;
         }
 
+        // Chỉ gửi clientDataHash khi RAM đang có dữ liệu danh bạ hợp lệ
+        var canSendHash = Boolean(!forceRefresh && !state.isAdmin && state.records.length > 0 && state.currentDataHash);
         showScreen('loading');
         els.recordCountLabel.textContent = forceRefresh ? 'Đang đồng bộ' : 'Đang kết nối';
         callBackendApi({
           action: 'initApp',
           pinToken: savedToken,
           forceRefresh: Boolean(forceRefresh),
-          clientDataHash: !forceRefresh && !state.isAdmin ? state.currentDataHash || '' : ''
+          clientDataHash: canSendHash ? state.currentDataHash : ''
         })
           .then(function (res) {
             handleServerAuthResponse(res, { fromManualSync: Boolean(forceRefresh) });
@@ -1824,7 +2101,8 @@
         state.pinVerifying = false;
 
         if (!res || res.status === 'ERROR' || res.status === 'CONFIG_ERROR' || res.status === 'NO_API_URL') {
-          clearLocalDirectoryCache();
+          removeSessionItem(STORAGE_PIN_TOKEN_KEY);
+          removeSessionItem(STORAGE_RECENT_KEY);
           clearSensitiveMemoryState();
           els.closedMessage.textContent = (res && res.message) || 'Đã xảy ra lỗi kết nối.';
           els.recordCountLabel.textContent =
@@ -1840,7 +2118,8 @@
         }
 
         if (res.status === 'CLOSED') {
-          clearLocalDirectoryCache();
+          removeSessionItem(STORAGE_PIN_TOKEN_KEY);
+          removeSessionItem(STORAGE_RECENT_KEY);
           clearSensitiveMemoryState();
           els.closedMessage.textContent = res.message || 'Hệ thống tra cứu đang tạm đóng';
           els.recordCountLabel.textContent = 'Tạm đóng';
@@ -1858,10 +2137,8 @@
             els.recordCountLabel.textContent = 'Cần PIN';
             return;
           }
-          clearLocalDirectoryCache();
-          try {
-            localStorage.removeItem(STORAGE_PIN_TOKEN_KEY);
-          } catch (e) {}
+          removeSessionItem(STORAGE_PIN_TOKEN_KEY);
+          removeSessionItem(STORAGE_RECENT_KEY);
           clearSensitiveMemoryState();
           clearPinLockCountdown();
           setAuthMode('USER');
@@ -1907,17 +2184,10 @@
 
         if (res.status === 'NOT_MODIFIED') {
           clearPinLockCountdown();
-          try {
-            if (res.pinToken) {
-              localStorage.setItem(STORAGE_PIN_TOKEN_KEY, res.pinToken);
-            }
-          } catch (e) {}
-          if (res.isAdmin || res.role === 'ADMIN') {
-            clearLocalDirectoryCache();
-          } else {
-            updateLocalCacheTokenMeta(res);
+          if (res.pinToken) {
+            setSessionItem(STORAGE_PIN_TOKEN_KEY, res.pinToken);
           }
-          els.recordCountLabel.textContent = state.records.length + ' GV';
+          els.recordCountLabel.textContent = state.records.length + ' hồ sơ';
           els.btnSync.classList.remove('hidden');
           els.btnLockApp.classList.remove('hidden');
           if (els.screenMain.classList.contains('hidden')) {
@@ -1931,45 +2201,20 @@
 
         if (res.status === 'OK') {
           clearPinLockCountdown();
-          try {
-            if (res.pinToken) {
-              localStorage.setItem(STORAGE_PIN_TOKEN_KEY, res.pinToken);
-            }
-          } catch (e) {}
-
-          if (res.isAdmin || res.role === 'ADMIN') {
-            clearLocalDirectoryCache();
-          } else {
-            saveLocalUserDirectoryCache(res);
+          if (res.pinToken) {
+            setSessionItem(STORAGE_PIN_TOKEN_KEY, res.pinToken);
           }
-
-          var userAlreadyInteracting =
-            flowOpts.isBackgroundSync &&
-            !els.screenMain.classList.contains('hidden') &&
-            (state.step !== STEPS.SEARCH_NAME ||
-              Boolean(state.selectedEntry) ||
-              String(els.manualInput.value || '').trim() !== '');
-
           loadDirectoryIntoMemory(res);
           showScreen('main');
           els.btnSync.classList.remove('hidden');
           els.btnLockApp.classList.remove('hidden');
-
-          if (userAlreadyInteracting) {
-            showStatusNotice('Đã đồng bộ ngầm dữ liệu mới nhất từ Google Sheets.', false);
-          } else {
-            resetConversation();
-          }
+          resetConversation();
         }
       }
 
       function handleServerError(err, opts) {
         var flowOpts = opts || {};
         state.pinVerifying = false;
-        if (flowOpts.isBackgroundSync && !els.screenMain.classList.contains('hidden') && state.records.length > 0) {
-          els.recordCountLabel.textContent = state.records.length + ' GV';
-          return;
-        }
         if (flowOpts.isBgEmptyTokenCheck && !els.screenPin.classList.contains('hidden')) {
           els.recordCountLabel.textContent = 'Cần PIN';
           return;
@@ -1987,10 +2232,8 @@
         var dots = els.pinDots.children;
         for (var i = 0; i < dots.length; i++) {
           if (i < state.pinInput.length) {
-            dots[i].textContent = '•';
             dots[i].classList.add('filled');
           } else {
-            dots[i].textContent = '';
             dots[i].classList.remove('filled');
           }
         }
@@ -2195,6 +2438,16 @@
       function isMeaningfulValue(val) {
         var s = String(val || '').trim();
         return s !== '' && normalizeVietnamese(s) !== 'chua cap nhat';
+      }
+
+      function computeInitials(fullName) {
+        var clean = String(fullName || '').replace(/\s+/g, ' ').trim();
+        if (!clean) return 'GV';
+        var parts = clean.split(' ').filter(Boolean);
+        if (parts.length === 1) {
+          return parts[0].charAt(0).toUpperCase();
+        }
+        return (parts[0].charAt(0) + parts[parts.length - 1].charAt(0)).toUpperCase();
       }
 
       function loadDirectoryIntoMemory(payload) {
@@ -2471,7 +2724,7 @@
           text = replaceTokenWithBoundary(text, caseSensitivePairs[j][0], caseSensitivePairs[j][1], false);
         }
 
-        // Tách dấu & (VD: "HTĐT&KNDN" nếu chưa có trong từ điển) và dấu / để đọc mượt
+        // Tách dấu & và dấu / để đọc mượt
         text = text.replace(/\s*&\s*/g, ' và ');
         text = text.replace(/\s*\/\s*/g, ', ');
 
@@ -2569,13 +2822,17 @@
         if (state.speakerEnabled) {
           els.btnSpeaker.classList.add('speaker-on');
           els.btnSpeaker.classList.remove('speaker-off');
-          els.speakerIcon.textContent = '🔊';
+          els.speakerIcon.innerHTML = SVG_ICONS.speakerOn;
           els.speakerLabel.textContent = 'Loa BẬT';
+          els.btnSpeaker.setAttribute('title', 'Loa đọc đang bật (chạm để tắt)');
+          els.btnSpeaker.setAttribute('aria-label', 'Loa đọc đang bật, chạm để tắt');
         } else {
           els.btnSpeaker.classList.remove('speaker-on');
           els.btnSpeaker.classList.add('speaker-off');
-          els.speakerIcon.textContent = '🔇';
+          els.speakerIcon.innerHTML = SVG_ICONS.speakerOff;
           els.speakerLabel.textContent = 'Loa TẮT';
+          els.btnSpeaker.setAttribute('title', 'Loa đọc đang tắt (chạm để bật)');
+          els.btnSpeaker.setAttribute('aria-label', 'Loa đọc đang tắt, chạm để bật');
         }
       }
 
@@ -2636,7 +2893,7 @@
         if (!('speechSynthesis' in window) || typeof SpeechSynthesisUtterance === 'undefined') {
           stopSpeaking();
           showStatusNotice(
-            'Trình duyệt hiện tại không hỗ trợ đọc giọng nói. Hãy bấm dấu ⋮ góc trên phải → Mở bằng trình duyệt (Chrome/Safari).',
+            'Trình duyệt hiện tại không hỗ trợ đọc giọng nói. Hãy bấm dấu 3 chấm góc trên phải rồi chọn Mở bằng trình duyệt (Chrome/Safari).',
             true
           );
           return;
@@ -2695,7 +2952,7 @@
           onFinishSpeech();
           if (isRestrictedInAppWebView()) {
             showStatusNotice(
-              'Trình duyệt trong Zalo đang chặn âm thanh đọc. Hãy bấm dấu ⋮ góc trên phải → Mở bằng trình duyệt (Chrome/Safari) để nghe loa đọc.',
+              'Trình duyệt trong Zalo đang chặn âm thanh đọc. Hãy bấm dấu 3 chấm góc trên phải rồi chọn Mở bằng trình duyệt (Chrome/Safari).',
               true
             );
           }
@@ -2721,7 +2978,7 @@
           onFinishSpeech();
           if (isRestrictedInAppWebView()) {
             showStatusNotice(
-              'Zalo đang chặn loa đọc giọng nói. Chạm dấu ⋮ góc trên phải → Mở bằng trình duyệt (Chrome/Safari) để nghe đọc tự động.',
+              'Zalo đang chặn loa đọc giọng nói. Chạm dấu 3 chấm góc trên phải rồi chọn Mở bằng trình duyệt (Chrome/Safari).',
               true
             );
           }
@@ -2737,7 +2994,7 @@
       }
 
       /* =====================================================================
-       * 7. TIỆN ÍCH COPY 1 CHẠM, GỌI & LỊCH SỬ GẦN ĐÂY
+       * 7. TIỆN ÍCH COPY 1 CHẠM, GỌI & LỊCH SỬ GẦN ĐÂY (SESSIONSTORAGE)
        * ===================================================================== */
       function copyToClipboard(text, btnEl) {
         var value = String(text || '').trim();
@@ -2745,12 +3002,21 @@
 
         function markCopied() {
           if (!btnEl) return;
-          var oldText = btnEl.textContent;
-          btnEl.textContent = 'Đã chép ✓';
+          if (!btnEl.getAttribute('data-orig-html')) {
+            btnEl.setAttribute('data-orig-html', btnEl.innerHTML);
+          }
+          if (btnEl._copyResetTimer) {
+            clearTimeout(btnEl._copyResetTimer);
+          }
+          btnEl.innerHTML = SVG_ICONS.check + '<span>Đã chép</span>';
           btnEl.classList.add('copied');
-          setTimeout(function () {
-            btnEl.textContent = oldText;
+          btnEl._copyResetTimer = setTimeout(function () {
+            var orig = btnEl.getAttribute('data-orig-html');
+            if (orig !== null) {
+              btnEl.innerHTML = orig;
+            }
             btnEl.classList.remove('copied');
+            btnEl._copyResetTimer = null;
           }, 1400);
         }
 
@@ -2792,7 +3058,7 @@
             var callLink = document.createElement('a');
             callLink.className = 'action-mini-btn call-btn';
             callLink.href = 'tel:' + dialDigits;
-            callLink.textContent = '📞 Gọi';
+            callLink.innerHTML = SVG_ICONS.phone + '<span>Gọi</span>';
             callLink.addEventListener('click', function (e) {
               e.stopPropagation();
             });
@@ -2802,7 +3068,7 @@
           var copyPhoneBtn = document.createElement('button');
           copyPhoneBtn.type = 'button';
           copyPhoneBtn.className = 'action-mini-btn copy-btn';
-          copyPhoneBtn.textContent = '📋 Copy';
+          copyPhoneBtn.innerHTML = SVG_ICONS.copy + '<span>Copy</span>';
           copyPhoneBtn.addEventListener('click', function (e) {
             e.stopPropagation();
             copyToClipboard(rawValue, copyPhoneBtn);
@@ -2815,7 +3081,7 @@
           var copyStkBtn = document.createElement('button');
           copyStkBtn.type = 'button';
           copyStkBtn.className = 'action-mini-btn copy-btn';
-          copyStkBtn.textContent = '📋 Copy';
+          copyStkBtn.innerHTML = SVG_ICONS.copy + '<span>Copy</span>';
           copyStkBtn.addEventListener('click', function (e) {
             e.stopPropagation();
             copyToClipboard(rawValue, copyStkBtn);
@@ -2828,7 +3094,7 @@
 
       function loadRecentHistory() {
         try {
-          var raw = localStorage.getItem(STORAGE_RECENT_KEY);
+          var raw = getSessionItem(STORAGE_RECENT_KEY);
           var list = raw ? JSON.parse(raw) : [];
           return Array.isArray(list) ? list : [];
         } catch (e) {
@@ -2844,7 +3110,7 @@
           });
           list.unshift(nameDisplay);
           if (list.length > 5) list = list.slice(0, 5);
-          localStorage.setItem(STORAGE_RECENT_KEY, JSON.stringify(list));
+          setSessionItem(STORAGE_RECENT_KEY, JSON.stringify(list));
         } catch (e) {}
       }
 
@@ -2905,15 +3171,12 @@
       }
 
       function computeBestFuzzyScore(entry, qPhonetic, qPhoneticWords) {
-        // 1. So toàn bộ chuỗi ngữ âm
         var fullSim = computeWordSimilarity(entry.namePhonetic, qPhonetic);
 
-        // 2. So phần đuôi cùng số từ (VD tìm "Việt Cường" trong "Vũ Việt Kường")
         var tailWords = entry.namePhoneticWords.slice(-qPhoneticWords.length);
         var tailStr = tailWords.join(' ');
         var tailSim = tailWords.length === qPhoneticWords.length ? computeWordSimilarity(tailStr, qPhonetic) : 0;
 
-        // 3. Điểm trung bình từng từ khớp tốt nhất
         var wordScoreSum = 0;
         for (var q = 0; q < qPhoneticWords.length; q++) {
           var bestW = 0;
@@ -2928,13 +3191,6 @@
         return Math.max(fullSim, tailSim, avgWordSim * 0.96);
       }
 
-      /**
-       * Tìm kiếm đa tầng (Omni-search + Đồng âm + Fuzzy):
-       * - Tier 1: Khớp chính xác có dấu
-       * - Tier 2: Khớp không dấu (hoặc khớp SĐT/STK/Đơn vị/Chức vụ nếu omni=true)
-       * - Tier 3: Khớp ngữ âm đồng âm tiếng Việt (Vũ Việt Cường <-> Vũ Việt Kường)
-       * - Tier 4: Khớp gần đúng Damerau-Levenshtein (chịu sai 1-2 ký tự do nghe nhầm)
-       */
       function runSmartSearch(rawQuery, options) {
         var opts = options || {};
         var includeOmni = Boolean(opts.includeOmni);
@@ -2963,7 +3219,7 @@
           return { tier: 1, query: clean, results: tier1 };
         }
 
-        // Tầng 2: Khớp không dấu trên tên (toàn chuỗi hoặc đủ tất cả các từ)
+        // Tầng 2: Khớp không dấu trên tên
         var tier2 = [];
         var seenIds = {};
         for (var k1 = 0; k1 < tier1.length; k1++) {
@@ -3005,7 +3261,7 @@
           return { tier: 3, query: clean, results: tier3 };
         }
 
-        // Tìm theo SĐT / STK / Đơn vị / Chức vụ (khi Live Search hoặc khi tìm tên không thấy)
+        // Tìm theo SĐT / STK / Đơn vị / Chức vụ
         var omniMatches = [];
         for (var io = 0; io < state.searchIndex.length; io++) {
           var itemO = state.searchIndex[io];
@@ -3044,7 +3300,7 @@
           return { tier: 3, query: clean, results: omniMatches };
         }
 
-        // Tầng 4: Fuzzy gần đúng (sai lệch 1-2 ký tự do nghe nhầm qua giọng nói)
+        // Tầng 4: Fuzzy gần đúng
         if (!opts.skipFuzzy && qPhonetic.length >= 3) {
           var fuzzyCandidates = [];
           for (var i4 = 0; i4 < state.searchIndex.length; i4++) {
@@ -3072,7 +3328,7 @@
       }
 
       /* =====================================================================
-       * 9. HỘI THOẠI & HIỂN THỊ KẾT QUẢ TỐI ƯU MOBILE
+       * 9. HỘI THOẠI & HIỂN THỊ KẾT QUẢ CHUẨN IOS CONTACTS
        * ===================================================================== */
       function showStatusNotice(text, isPhoneticStyle) {
         if (!text) {
@@ -3091,8 +3347,13 @@
       }
 
       function updateQuickFieldButtons() {
-        var btns = els.quickFieldBar.querySelectorAll('[data-quick-field]');
         var hasLecturer = Boolean(state.selectedEntry);
+        if (!hasLecturer) {
+          els.quickFieldBar.classList.add('hidden');
+          return;
+        }
+
+        var btns = els.quickFieldBar.querySelectorAll('[data-quick-field]');
         var activeNorm = state.highlightedHeader ? normalizeVietnamese(state.highlightedHeader) : '';
         var visibleCount = 0;
 
@@ -3111,16 +3372,10 @@
           btn.classList.remove('hidden');
           visibleCount++;
 
-          if (!hasLecturer) {
-            btn.classList.add('disabled-hint');
-            btn.classList.remove('active');
+          if (normalizeVietnamese(mappedHeader) === activeNorm) {
+            btn.classList.add('active');
           } else {
-            btn.classList.remove('disabled-hint');
-            if (normalizeVietnamese(mappedHeader) === activeNorm) {
-              btn.classList.add('active');
-            } else {
-              btn.classList.remove('active');
-            }
+            btn.classList.remove('active');
           }
         }
 
@@ -3163,16 +3418,12 @@
           return;
         }
 
-        // Nếu đang ở Bước 3 và gõ từ khóa tên cột rõ ràng -> không cần bung gợi ý tên người
         if (state.step === STEPS.QUERY_FIELD && matchHeaderFromQuery(q)) {
           hideLiveSuggestions();
           return;
         }
 
-        var t0 = performance.now();
         var searchRes = runSmartSearch(q, { includeOmni: true, skipFuzzy: q.length < 3 });
-        var elapsedMs = Math.max(0.05, performance.now() - t0);
-        showSpeedBadge(elapsedMs);
 
         if (searchRes.results.length === 0) {
           hideLiveSuggestions();
@@ -3184,7 +3435,7 @@
 
         var hdr = document.createElement('div');
         hdr.className = 'live-suggest-header';
-        hdr.textContent = 'Gợi ý nhanh (' + searchRes.results.length + ' kết quả) — chạm để mở ngay:';
+        hdr.textContent = 'Gợi ý nhanh (' + searchRes.results.length + ' kết quả) — chạm để mở';
         els.liveSuggestBox.appendChild(hdr);
 
         for (var i = 0; i < topItems.length; i++) {
@@ -3254,14 +3505,12 @@
         els.candidateList.innerHTML = '';
         els.resultCard.classList.add('hidden');
         els.fieldList.innerHTML = '';
-        els.btnResetSession.classList.add('hidden');
-        els.speedBadge.classList.add('hidden');
+        els.sessionResetRow.classList.add('hidden');
+        els.btnPrimaryCall.classList.add('hidden');
+        els.btnPrimaryCall.setAttribute('href', '#');
         hideAnswerSpotlight();
         hideLiveSuggestions();
         showStatusNotice('', false);
-
-        els.stepBanner.className = 'step-banner';
-        els.stepText.textContent = 'Bước 1: Nhập tên, 4 số SĐT hoặc đơn vị';
 
         updateQuickFieldButtons();
         updateSpeakingUI();
@@ -3431,10 +3680,6 @@
         return bestScore > 0 ? bestHeader : '';
       }
 
-      /**
-       * Sắp xếp trường theo mức độ ưu tiên hành động:
-       * Số điện thoại & STK lên ngay đầu thẻ để gọi/copy nhanh nhất.
-       */
       function getOrderedDisplayHeaders() {
         var priorityOrder = [
           state.phoneCol,
@@ -3492,12 +3737,9 @@
         els.recentBar.classList.add('hidden');
         els.candidateList.classList.add('hidden');
         els.candidateList.innerHTML = '';
-        els.btnResetSession.classList.remove('hidden');
+        els.sessionResetRow.classList.remove('hidden');
         hideAnswerSpotlight();
         hideLiveSuggestions();
-
-        els.stepBanner.className = 'step-banner step-3';
-        els.stepText.textContent = 'Bước 3: Bấm nút trên hoặc chạm dòng để nghe riêng';
 
         if (customNotice) {
           showStatusNotice(customNotice, true);
@@ -3523,6 +3765,7 @@
         var rec = state.selectedEntry.raw;
         var defaultCols = resolveDefaultHeaders();
 
+        els.resultAvatar.textContent = computeInitials(state.selectedEntry.nameDisplay);
         els.resultName.textContent = state.selectedEntry.nameDisplay || '(Chưa có tên)';
 
         var subParts = [];
@@ -3537,6 +3780,17 @@
           els.resultSubMeta.classList.remove('hidden');
         } else {
           els.resultSubMeta.classList.add('hidden');
+        }
+
+        // Nút Gọi điện chính ở đầu thẻ (ẩn nếu giảng viên chưa có SĐT hợp lệ)
+        var rawPhone = state.phoneCol ? String(rec[state.phoneCol] || '').trim() : '';
+        var dialDigits = isMeaningfulValue(rawPhone) ? rawPhone.replace(/[^\d+]/g, '') : '';
+        if (dialDigits) {
+          els.btnPrimaryCall.setAttribute('href', 'tel:' + dialDigits);
+          els.btnPrimaryCall.classList.remove('hidden');
+        } else {
+          els.btnPrimaryCall.setAttribute('href', '#');
+          els.btnPrimaryCall.classList.add('hidden');
         }
 
         els.fieldList.innerHTML = '';
@@ -3557,7 +3811,6 @@
             (state.highlightedHeader === header ? ' highlighted' : '');
           rowEl.setAttribute('data-header', header);
 
-          // Tầng 1: Nhãn cột + tag Ưu tiên / Mật (nếu là Quản trị viên)
           var labelRow = document.createElement('div');
           labelRow.className = 'field-label-row';
 
@@ -3584,7 +3837,6 @@
             labelRow.appendChild(tagsGroup);
           }
 
-          // Tầng 2: Giá trị 100% chiều ngang + nút Gọi / Copy nếu có
           var valueRow = document.createElement('div');
           valueRow.className = 'field-value-row';
 
@@ -3637,7 +3889,7 @@
             totalCount +
             ' kết quả đầu — nhập thêm tên đệm, đơn vị hoặc 4 số SĐT để thu hẹp:';
         } else {
-          noteEl.textContent = headingNote || 'Chạm trực tiếp vào đúng người bên dưới hoặc nhập năm sinh:';
+          noteEl.textContent = headingNote || 'Chạm vào đúng giảng viên bên dưới hoặc nhập năm sinh:';
         }
         els.candidateList.appendChild(noteEl);
 
@@ -3716,7 +3968,6 @@
 
         showAnswerSpotlight(headerName, displayVal);
 
-        // Nếu là dãy số (SĐT/STK/CCCD) -> tách nhịp đọc từng con số cực mượt
         var spokenSentence = isSpokenNumericField(displayVal, headerName)
           ? speechLabel + ' là, ' + speechVal
           : speechVal;
@@ -3728,7 +3979,6 @@
       }
 
       function runStep1NameSearch(rawInput) {
-        var t0 = performance.now();
         var cleanQuery = stripSearchCommandPrefix(rawInput);
 
         if (!cleanQuery) {
@@ -3739,8 +3989,6 @@
 
         hideLiveSuggestions();
         var searchRes = runSmartSearch(cleanQuery, { includeOmni: false });
-        var elapsedMs = Math.max(0.05, performance.now() - t0);
-        showSpeedBadge(elapsedMs);
 
         // 0 kết quả
         if (searchRes.results.length === 0) {
@@ -3750,18 +3998,16 @@
           state.highlightedHeader = '';
           els.candidateList.classList.add('hidden');
           els.resultCard.classList.add('hidden');
-          els.btnResetSession.classList.add('hidden');
+          els.sessionResetRow.classList.add('hidden');
           hideAnswerSpotlight();
           updateQuickFieldButtons();
           renderRecentHistoryBar();
-          els.stepBanner.className = 'step-banner';
-          els.stepText.textContent = 'Bước 1: Nhập tên, 4 số SĐT hoặc đơn vị';
           showStatusNotice('Không tìm thấy hồ sơ nào khớp với "' + cleanQuery + '".', false);
           speakText('Không tìm thấy', false);
           return;
         }
 
-        // Tầng 4 (Fuzzy gần giống) -> luôn hiện danh sách gợi ý để người dùng xác nhận
+        // Tầng 4 (Fuzzy gần giống)
         if (searchRes.tier === 4) {
           state.step = STEPS.CONFIRM_BIRTH_YEAR;
           state.pendingMatches = searchRes.results.map(function (r) {
@@ -3775,9 +4021,7 @@
           els.resultCard.classList.add('hidden');
           hideAnswerSpotlight();
           updateQuickFieldButtons();
-          els.btnResetSession.classList.remove('hidden');
-          els.stepBanner.className = 'step-banner step-2';
-          els.stepText.textContent = 'Gợi ý tên gần giống (' + searchRes.results.length + ' người)';
+          els.sessionResetRow.classList.remove('hidden');
           showStatusNotice(
             'Không có tên chính xác "' + cleanQuery + '", gợi ý các tên đọc gần giống:',
             true
@@ -3787,18 +4031,18 @@
           return;
         }
 
-        // Đúng 1 kết quả (tầng 1, 2 hoặc đồng âm tầng 3) -> Chốt ngay!
+        // Đúng 1 kết quả
         if (searchRes.results.length === 1) {
           var singleRes = searchRes.results[0];
           var noticeText =
             singleRes.matchType === 'phonetic'
-              ? 'Đã khớp đồng âm từ "' + cleanQuery + '" → ' + singleRes.entry.nameDisplay
+              ? 'Đã khớp đồng âm từ "' + cleanQuery + '" -> ' + singleRes.entry.nameDisplay
               : '';
           selectSingleLecturer(singleRes.entry, noticeText);
           return;
         }
 
-        // >= 2 kết quả trùng tên -> Hiện danh sách chọn nhanh & hỏi năm sinh
+        // >= 2 kết quả trùng tên
         state.step = STEPS.CONFIRM_BIRTH_YEAR;
         state.pendingMatches = searchRes.results.map(function (r) {
           return r.entry;
@@ -3811,24 +4055,20 @@
         els.resultCard.classList.add('hidden');
         hideAnswerSpotlight();
         updateQuickFieldButtons();
-        els.btnResetSession.classList.remove('hidden');
-        els.stepBanner.className = 'step-banner step-2';
-        els.stepText.textContent = 'Bước 2: Chọn người bên dưới hoặc nhập năm sinh (' + searchRes.results.length + ')';
+        els.sessionResetRow.classList.remove('hidden');
 
         var askYearMsg =
-          'Có ' + searchRes.results.length + ' người tên ' + cleanQuery + ', xin cho biết năm sinh?';
+          'Có ' + searchRes.results.length + ' người tên ' + cleanQuery + ', xin cho biết năm sinh hoặc chạm chọn bên dưới:';
         showStatusNotice(askYearMsg, searchRes.tier === 3);
         renderCandidates(searchRes.results);
         var speechAsk =
           searchRes.results.length > 20
             ? 'Có ' + searchRes.results.length + ' kết quả, vui lòng chọn trên màn hình hoặc nhập thêm thông tin'
-            : askYearMsg;
+            : 'Có ' + searchRes.results.length + ' người tên ' + cleanQuery + ', xin cho biết năm sinh?';
         speakText(speechAsk, false);
       }
 
       function runStep2BirthYearFilter(rawInput) {
-        var t0 = performance.now();
-
         if (/^(hủy|huỷ|thôi|quay lại|tìm lại|tìm mới)$/i.test(rawInput.trim())) {
           resetConversation();
           return;
@@ -3854,7 +4094,6 @@
             return;
           }
 
-          // Nếu gõ tên người hoàn toàn mới không liên quan nhóm trùng -> chạy tìm mới
           runStep1NameSearch(rawInput);
           return;
         }
@@ -3862,9 +4101,6 @@
         var yearMatches = state.pendingMatches.filter(function (item) {
           return item.birthYear4 === year || item.birthDisplay.indexOf(year) !== -1;
         });
-
-        var elapsedMs = Math.max(0.05, performance.now() - t0);
-        showSpeedBadge(elapsedMs);
 
         if (yearMatches.length === 1) {
           selectSingleLecturer(yearMatches[0]);
@@ -3889,8 +4125,6 @@
       }
 
       function runStep3FieldQuery(rawInput) {
-        var t0 = performance.now();
-
         if (/^(tìm mới|tìm người khác|quay lại|reset)$/i.test(rawInput.trim())) {
           resetConversation();
           return;
@@ -3902,11 +4136,7 @@
           return;
         }
 
-        var elapsedMs = Math.max(0.05, performance.now() - t0);
-        showSpeedBadge(elapsedMs);
-
         if (!matchedHeader) {
-          // Chuyển thẳng sang tìm giảng viên mới (kể cả đồng âm Kường/Cường!)
           runStep1NameSearch(rawInput);
           return;
         }
@@ -3925,11 +4155,6 @@
         } else if (state.step === STEPS.QUERY_FIELD) {
           runStep3FieldQuery(text);
         }
-      }
-
-      function showSpeedBadge(ms) {
-        els.speedBadge.textContent = '⚡ ' + ms.toFixed(2) + ' ms';
-        els.speedBadge.classList.remove('hidden');
       }
 
       /* =====================================================================
@@ -3967,7 +4192,7 @@
 
       els.btnKbdMic.addEventListener('click', function () {
         els.manualInput.focus();
-        showStatusNotice('Đã bật ô nhập: hãy bấm biểu tượng Micro (🎤) trên bàn phím điện thoại để nói tên.', false);
+        showStatusNotice('Đã bật ô tìm kiếm: hãy chạm biểu tượng Micro trên bàn phím điện thoại để đọc tên.', false);
       });
 
       els.manualForm.addEventListener('submit', function (e) {
@@ -3996,8 +4221,6 @@
         var fieldQuery = btn.getAttribute('data-quick-field');
 
         if (!state.selectedEntry) {
-          showStatusNotice('Hãy tìm và chọn 1 giảng viên trước khi bấm xem "' + fieldQuery + '".', false);
-          els.manualInput.focus();
           return;
         }
 
@@ -4050,7 +4273,7 @@
       els.btnToggleAdminEye.addEventListener('click', function () {
         var isPass = els.adminPinInput.type === 'password';
         els.adminPinInput.type = isPass ? 'text' : 'password';
-        els.btnToggleAdminEye.textContent = isPass ? '🙈' : '👁️';
+        setAdminEyeIcon(isPass);
       });
 
       els.adminLoginForm.addEventListener('submit', function (e) {
@@ -4070,8 +4293,18 @@
       els.btnSync.addEventListener('click', function () {
         initFromServer(true);
       });
-      els.btnLockApp.addEventListener('click', lockSessionNow);
+      els.btnLockApp.addEventListener('click', function () {
+        lockSessionNow();
+      });
 
+      // Theo dõi hoạt động để tự động khóa phiên sau 15 phút rảnh
+      var activityEvents = ['click', 'keydown', 'touchstart', 'input'];
+      for (var ae = 0; ae < activityEvents.length; ae++) {
+        document.addEventListener(activityEvents[ae], onMainActivity, { passive: true });
+      }
+
+      purgeLegacyLocalStorage();
+      setAdminEyeIcon(false);
       setupPwaAssets();
       loadSpeakerPreference();
       initFromServer(false);
