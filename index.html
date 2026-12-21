@@ -6,6 +6,9 @@
   <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate" />
   <meta http-equiv="Pragma" content="no-cache" />
   <meta http-equiv="Expires" content="0" />
+  <meta name="color-scheme" content="light only" />
+  <meta name="supported-color-schemes" content="light" />
+  <meta name="darkreader-lock" />
   <meta name="theme-color" content="#F5F5F7" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="mobile-web-app-capable" content="yes" />
@@ -14,6 +17,8 @@
   <title>Tra Cứu Giảng Viên</title>
   <style>
     :root {
+      color-scheme: only light;
+      forced-color-adjust: none;
       --bg-primary: #F5F5F7;
       --bg-surface: #FFFFFF;
       --bg-subtle: #F2F2F7;
@@ -21,7 +26,7 @@
       --border-hairline: rgba(15, 23, 42, 0.08);
       --divider-row: rgba(15, 23, 42, 0.06);
       --shadow-card: 0 1px 2px rgba(15, 23, 42, 0.04);
-      --shadow-elevated: 0 2px 8px rgba(15, 23, 42, 0.06);
+      --shadow-elevated: 0 4px 14px rgba(15, 23, 42, 0.06);
       --text-primary: #1D1D1F;
       --text-secondary: #6E6E73;
       --text-muted: #86868B;
@@ -65,8 +70,8 @@
       padding: 0;
       width: 100%;
       min-height: 100dvh;
-      background-color: var(--bg-primary);
-      color: var(--text-primary);
+      background-color: #F5F5F7;
+      color: #1D1D1F;
       font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "SF Pro Display", "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
       font-size: 15px;
       line-height: 1.45;
@@ -96,41 +101,41 @@
       vertical-align: middle;
     }
 
-    /* ===== STICKY TOP BAR (1 HÀNG GỌN CHUẨN IOS FROSTED GLASS) ===== */
+    /* ===== STICKY TOP BAR (1 HÀNG GỌN CHUẨN APPLE HIG) ===== */
     .top-bar {
       position: sticky;
       top: 0;
       z-index: 30;
       width: 100%;
-      background: rgba(245, 245, 247, 0.86);
+      background: rgba(245, 245, 247, 0.9);
       backdrop-filter: blur(14px);
       -webkit-backdrop-filter: blur(14px);
       border-bottom: 1px solid var(--border-hairline);
     }
 
     .top-bar-inner {
-      max-width: 560px;
+      max-width: 1040px;
       margin: 0 auto;
       padding: calc(8px + var(--safe-top)) 14px 8px;
       display: flex;
       align-items: center;
       justify-content: space-between;
       gap: 8px;
-      min-height: calc(50px + var(--safe-top));
+      min-height: calc(52px + var(--safe-top));
     }
 
     .brand {
       display: flex;
       align-items: center;
-      gap: 6px;
+      gap: 8px;
       min-width: 0;
       flex: 1;
     }
 
     .brand-title {
-      font-size: 15.5px;
+      font-size: 16px;
       font-weight: 700;
-      letter-spacing: -0.015em;
+      letter-spacing: -0.02em;
       color: var(--text-primary);
       white-space: nowrap;
       flex-shrink: 0;
@@ -139,7 +144,7 @@
     .brand-badges {
       display: inline-flex;
       align-items: center;
-      gap: 5px;
+      gap: 6px;
       min-width: 0;
     }
 
@@ -154,7 +159,7 @@
       font-size: 11.5px;
       font-weight: 600;
       white-space: nowrap;
-      max-width: 132px;
+      max-width: 140px;
       overflow: hidden;
       text-overflow: ellipsis;
     }
@@ -163,7 +168,7 @@
       display: inline-flex;
       align-items: center;
       height: 22px;
-      padding: 0 7px;
+      padding: 0 8px;
       border-radius: 999px;
       background: var(--semantic-admin-soft);
       color: var(--semantic-admin);
@@ -217,7 +222,7 @@
 
     .icon-btn.danger-tint:hover {
       color: var(--semantic-danger);
-      border-color: rgba(185, 28, 28, 0.2);
+      border-color: rgba(185, 28, 28, 0.22);
     }
 
     @media (max-width: 400px) {
@@ -251,14 +256,24 @@
     }
 
     .app-shell {
-      max-width: 560px;
+      max-width: 1040px;
       width: 100%;
       min-height: calc(100dvh - 54px);
       margin: 0 auto;
-      padding: 14px 14px calc(28px + var(--safe-bottom));
+      padding: 14px 14px calc(32px + var(--safe-bottom));
       display: flex;
       flex-direction: column;
-      gap: 12px;
+      gap: 14px;
+    }
+
+    @media (min-width: 860px) {
+      .top-bar-inner {
+        padding-left: 24px;
+        padding-right: 24px;
+      }
+      .app-shell {
+        padding: 22px 24px 48px;
+      }
     }
 
     /* ===== FULLSCREEN STATES & SKELETON SHIMMER ===== */
@@ -274,12 +289,12 @@
 
     .state-card {
       width: 100%;
-      max-width: 420px;
+      max-width: 410px;
       background: var(--bg-surface);
       border: 1px solid var(--border-hairline);
       border-radius: var(--radius-xl);
       box-shadow: var(--shadow-card);
-      padding: 26px 20px;
+      padding: 28px 22px;
       display: flex;
       flex-direction: column;
       align-items: center;
@@ -554,7 +569,7 @@
       color: var(--text-primary);
     }
 
-    /* ===== MAIN WORKSPACE & IOS SPOTLIGHT SEARCH ===== */
+    /* ===== MAIN WORKSPACE (MOBILE 1 CỘT -> DESKTOP 2 CỘT CHUẨN SAAS/APPLE) ===== */
     .main-view {
       flex: 1;
       display: flex;
@@ -562,6 +577,69 @@
       gap: 12px;
     }
 
+    .left-pane,
+    .right-pane {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      min-width: 0;
+    }
+
+    .desktop-empty-state {
+      display: none;
+    }
+
+    @media (min-width: 860px) {
+      .main-view {
+        display: grid;
+        grid-template-columns: 356px minmax(0, 1fr);
+        gap: 22px;
+        align-items: start;
+      }
+      .left-pane {
+        position: sticky;
+        top: calc(70px + var(--safe-top));
+      }
+      .desktop-empty-state {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        text-align: center;
+        min-height: 360px;
+        padding: 40px 28px;
+        background: var(--bg-surface);
+        border: 1px solid var(--border-hairline);
+        border-radius: var(--radius-xl);
+        box-shadow: var(--shadow-card);
+        gap: 12px;
+      }
+      .desktop-empty-icon {
+        width: 56px;
+        height: 56px;
+        border-radius: 16px;
+        background: var(--accent-soft);
+        color: var(--accent);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+      }
+      .desktop-empty-title {
+        margin: 0;
+        font-size: 18px;
+        font-weight: 700;
+        color: var(--text-primary);
+      }
+      .desktop-empty-desc {
+        margin: 0;
+        max-width: 340px;
+        font-size: 14px;
+        color: var(--text-secondary);
+        line-height: 1.5;
+      }
+    }
+
+    /* ===== IOS SPOTLIGHT SEARCH ===== */
     .search-section {
       display: flex;
       flex-direction: column;
@@ -615,7 +693,7 @@
 
     .manual-input::placeholder {
       color: var(--text-muted);
-      font-size: 14.5px;
+      font-size: 14px;
     }
 
     .input-inner-actions {
@@ -711,7 +789,7 @@
     }
 
     .suggest-name {
-      font-size: 15px;
+      font-size: 14.5px;
       font-weight: 600;
       color: var(--text-primary);
     }
@@ -740,40 +818,6 @@
       white-space: nowrap;
       overflow: hidden;
       text-overflow: ellipsis;
-    }
-
-    /* QUICK FIELD CHIPS (CHỈ HIỆN KHI ĐÃ CHỌN 1 GIẢNG VIÊN) */
-    .quick-fields-grid {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 6px;
-    }
-
-    .quick-chip-btn {
-      height: 36px;
-      padding: 0 8px;
-      border-radius: var(--radius-md);
-      border: 1px solid var(--border-hairline);
-      background: var(--bg-surface);
-      color: var(--text-primary);
-      font-size: 12.5px;
-      font-weight: 600;
-      box-shadow: var(--shadow-card);
-      cursor: pointer;
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
-      transition: transform 0.1s ease, background-color 0.14s ease, border-color 0.14s ease, color 0.14s ease;
-    }
-
-    .quick-chip-btn:active {
-      transform: scale(0.97);
-    }
-
-    .quick-chip-btn.active {
-      background: var(--accent-soft);
-      border-color: rgba(0, 102, 204, 0.35);
-      color: var(--accent);
     }
 
     /* ===== RECENT HISTORY CHIPS ===== */
@@ -841,6 +885,12 @@
       min-width: 0;
     }
 
+    .speaking-left span {
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
     .stop-speak-btn {
       height: 28px;
       padding: 0 11px;
@@ -875,7 +925,7 @@
     .session-reset-row {
       display: flex;
       align-items: center;
-      justify-content: flex-end;
+      justify-content: flex-start;
     }
 
     .reset-btn {
@@ -897,42 +947,6 @@
     .reset-btn:hover {
       color: var(--accent);
       border-color: rgba(0, 102, 204, 0.25);
-    }
-
-    /* ===== ANSWER SPOTLIGHT (THẺ TRẮNG VIỀN TRÁI NHẤN XANH CÔNG VỤ) ===== */
-    .answer-spotlight {
-      background: var(--bg-surface);
-      border: 1px solid var(--border-hairline);
-      border-left: 3px solid var(--accent);
-      border-radius: var(--radius-lg);
-      box-shadow: var(--shadow-card);
-      padding: 12px 14px;
-      display: flex;
-      flex-direction: column;
-      gap: 6px;
-    }
-
-    .answer-spotlight-label {
-      font-size: 11.5px;
-      font-weight: 600;
-      text-transform: uppercase;
-      letter-spacing: 0.04em;
-      color: var(--accent);
-    }
-
-    .answer-spotlight-value {
-      font-size: 20px;
-      font-weight: 700;
-      color: var(--text-primary);
-      word-break: break-word;
-      line-height: 1.3;
-    }
-
-    .answer-spotlight-actions {
-      display: flex;
-      gap: 8px;
-      flex-wrap: wrap;
-      margin-top: 2px;
     }
 
     /* ===== CANDIDATE LIST (TRÙNG TÊN / GỢI Ý GẦN ĐÚNG) ===== */
@@ -959,7 +973,7 @@
       display: flex;
       flex-direction: column;
       gap: 3px;
-      padding: 12px 14px;
+      padding: 11px 14px;
       border: none;
       border-bottom: 1px solid var(--divider-row);
       background: var(--bg-surface);
@@ -980,7 +994,7 @@
     }
 
     .candidate-line {
-      font-size: 15.5px;
+      font-size: 15px;
       font-weight: 600;
       color: var(--text-primary);
       line-height: 1.35;
@@ -992,11 +1006,11 @@
     }
 
     .candidate-sub {
-      font-size: 13px;
+      font-size: 12.5px;
       color: var(--text-secondary);
     }
 
-    /* ===== RESULT DETAIL CARD (IOS CONTACTS + INSET GROUPED LIST) ===== */
+    /* ===== RESULT DETAIL CARD (IOS CONTACTS + 2-COL GRID TRÊN DESKTOP) ===== */
     .result-card {
       display: flex;
       flex-direction: column;
@@ -1008,7 +1022,7 @@
       border: 1px solid var(--border-hairline);
       border-radius: var(--radius-lg);
       box-shadow: var(--shadow-card);
-      padding: 16px 14px;
+      padding: 18px 16px;
       display: flex;
       flex-direction: column;
       gap: 14px;
@@ -1017,17 +1031,17 @@
     .result-identity-row {
       display: flex;
       align-items: center;
-      gap: 12px;
+      gap: 14px;
       min-width: 0;
     }
 
     .contact-avatar {
-      width: 50px;
-      height: 50px;
+      width: 54px;
+      height: 54px;
       border-radius: 50%;
       background: #E8F1FB;
       color: var(--accent);
-      font-size: 18px;
+      font-size: 19px;
       font-weight: 700;
       letter-spacing: -0.02em;
       display: flex;
@@ -1042,7 +1056,7 @@
       flex: 1;
       display: flex;
       flex-direction: column;
-      gap: 2px;
+      gap: 3px;
     }
 
     .result-name {
@@ -1088,14 +1102,22 @@
       transition: background-color 0.14s ease, color 0.14s ease, transform 0.1s ease;
     }
 
+    .card-action-btn:hover {
+      background: #E9E9EF;
+    }
+
     .card-action-btn:active {
       transform: scale(0.97);
     }
 
     .card-action-btn.call-primary {
       background: var(--semantic-call-soft);
-      border-color: rgba(21, 128, 61, 0.2);
+      border-color: rgba(21, 128, 61, 0.22);
       color: var(--semantic-call);
+    }
+
+    .card-action-btn.call-primary:hover {
+      background: rgba(21, 128, 61, 0.14);
     }
 
     .card-action-btn.copied {
@@ -1104,7 +1126,7 @@
       color: var(--accent);
     }
 
-    /* INSET GROUPED LIST: 1 KHỐI THẺ TRẮNG NGĂN ĐƯỜNG KẺ MỜ */
+    /* FIELD LIST: 1 CỘT TRÊN MOBILE, 2 CỘT GỌN SẠCH TRÊN TABLET/DESKTOP */
     .field-list {
       background: var(--bg-surface);
       border: 1px solid var(--border-hairline);
@@ -1118,8 +1140,9 @@
     .field-item {
       display: flex;
       flex-direction: column;
-      gap: 4px;
-      padding: 11px 14px 11px 11px;
+      justify-content: space-between;
+      gap: 5px;
+      padding: 12px 14px 12px 11px;
       border-bottom: 1px solid var(--divider-row);
       border-left: 3px solid transparent;
       background: var(--bg-surface);
@@ -1127,8 +1150,8 @@
       transition: background-color 0.14s ease, border-left-color 0.14s ease;
     }
 
-    .field-item:last-child {
-      border-bottom: none;
+    .field-item:hover {
+      background: #FAFAFC;
     }
 
     .field-item:active {
@@ -1137,7 +1160,28 @@
 
     .field-item.highlighted {
       border-left-color: var(--accent);
-      background: rgba(0, 102, 204, 0.06);
+      background: rgba(0, 102, 204, 0.055);
+    }
+
+    @media (max-width: 639px) {
+      .field-item:last-child {
+        border-bottom: none;
+      }
+    }
+
+    @media (min-width: 640px) {
+      .field-list {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+      .field-item {
+        padding: 14px 16px 14px 13px;
+        border-right: 1px solid var(--divider-row);
+        margin-bottom: -1px;
+      }
+      .field-item:nth-child(2n) {
+        border-right: none;
+      }
     }
 
     .field-label-row {
@@ -1161,15 +1205,20 @@
       flex-shrink: 0;
     }
 
-    .field-priority-tag {
-      display: inline-block;
+    .field-reading-pill {
+      display: none;
+      align-items: center;
+      gap: 3px;
       padding: 1px 7px;
       border-radius: 999px;
       background: var(--accent-soft);
       color: var(--accent);
       font-size: 10.5px;
       font-weight: 600;
-      flex-shrink: 0;
+    }
+
+    .field-item.highlighted .field-reading-pill {
+      display: inline-flex;
     }
 
     .field-secret-tag {
@@ -1181,6 +1230,20 @@
       font-size: 10.5px;
       font-weight: 700;
       flex-shrink: 0;
+    }
+
+    .field-speak-hint {
+      color: var(--text-muted);
+      opacity: 0.65;
+      display: inline-flex;
+      align-items: center;
+      transition: color 0.14s ease, opacity 0.14s ease;
+    }
+
+    .field-item:hover .field-speak-hint,
+    .field-item.highlighted .field-speak-hint {
+      color: var(--accent);
+      opacity: 1;
     }
 
     .field-value-row {
@@ -1199,13 +1262,13 @@
       word-break: break-word;
       line-height: 1.38;
       flex: 1;
-      min-width: 140px;
+      min-width: 120px;
     }
 
     .field-value.is-placeholder {
       color: var(--text-muted);
       font-weight: 400;
-      font-size: 14.5px;
+      font-size: 14px;
     }
 
     .field-actions-row {
@@ -1438,137 +1501,138 @@
       </div>
     </section>
 
-    <!-- MAIN APP SCREEN -->
+    <!-- MAIN APP SCREEN (2 CỘT TRÊN DESKTOP / 1 CỘT GỌN TRÊN MOBILE) -->
     <main id="screenMain" class="main-view hidden">
-      <!-- BỘ TÌM KIẾM IOS SPOTLIGHT + MICRO GỌN BÊN TRONG + 6 NÚT NHANH (ẨN KHI CHƯA CHỌN AI) -->
-      <section class="search-section" aria-label="Tìm kiếm giảng viên">
-        <form id="manualForm" class="manual-bar" autocomplete="off">
-          <div class="input-wrap">
-            <span class="search-icon-lead" aria-hidden="true">
-              <svg class="ui-icon" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
-                <circle cx="11" cy="11" r="8" />
-                <line x1="21" y1="21" x2="16.65" y2="16.65" />
-              </svg>
-            </span>
-            <input
-              id="manualInput"
-              class="manual-input"
-              type="text"
-              enterkeyhint="search"
-              placeholder="Tìm tên, 4 số SĐT, đơn vị..."
-              aria-label="Ô tìm kiếm thông minh"
-            />
-            <div class="input-inner-actions">
-              <button id="btnClearInput" class="inner-icon-btn clear-btn hidden" type="button" aria-label="Xóa nội dung tìm kiếm">
-                <svg class="ui-icon" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                  <line x1="18" y1="6" x2="6" y2="18" />
-                  <line x1="6" y1="6" x2="18" y2="18" />
+      <div class="left-pane">
+        <!-- BỘ TÌM KIẾM IOS SPOTLIGHT -->
+        <section class="search-section" aria-label="Tìm kiếm giảng viên">
+          <form id="manualForm" class="manual-bar" autocomplete="off">
+            <div class="input-wrap">
+              <span class="search-icon-lead" aria-hidden="true">
+                <svg class="ui-icon" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+                  <circle cx="11" cy="11" r="8" />
+                  <line x1="21" y1="21" x2="16.65" y2="16.65" />
                 </svg>
+              </span>
+              <input
+                id="manualInput"
+                class="manual-input"
+                type="text"
+                enterkeyhint="search"
+                placeholder="Tìm tên, 4 số SĐT, đơn vị..."
+                aria-label="Ô tìm kiếm thông minh"
+              />
+              <div class="input-inner-actions">
+                <button id="btnClearInput" class="inner-icon-btn clear-btn hidden" type="button" aria-label="Xóa nội dung tìm kiếm">
+                  <svg class="ui-icon" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <line x1="18" y1="6" x2="6" y2="18" />
+                    <line x1="6" y1="6" x2="18" y2="18" />
+                  </svg>
+                </button>
+                <button id="btnKbdMic" class="inner-icon-btn" type="button" title="Nhập bằng giọng nói bàn phím" aria-label="Gợi ý nhập bằng micro bàn phím">
+                  <svg class="ui-icon" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <rect x="9" y="2" width="6" height="11" rx="3" />
+                    <path d="M19 10v1a7 7 0 0 1-14 0v-1" />
+                    <line x1="12" y1="18" x2="12" y2="22" />
+                    <line x1="8" y1="22" x2="16" y2="22" />
+                  </svg>
+                </button>
+              </div>
+            </div>
+            <button class="primary-btn search-submit-btn" type="submit">Tìm</button>
+          </form>
+
+          <!-- LIVE AUTOCOMPLETE -->
+          <div id="liveSuggestBox" class="live-suggest-box hidden"></div>
+        </section>
+
+        <!-- THANH TRẠNG THÁI ĐANG ĐỌC LOA -->
+        <div id="speakingBar" class="speaking-bar hidden">
+          <span class="speaking-left">
+            <svg class="ui-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5" />
+              <path d="M15.54 8.46a5 5 0 0 1 0 7.07" />
+              <path d="M19.07 4.93a10 10 0 0 1 0 14.14" />
+            </svg>
+            <span id="speakingLabel">Đang đọc...</span>
+          </span>
+          <button id="btnStopSpeak" class="stop-speak-btn" type="button">Dừng</button>
+        </div>
+
+        <!-- THÔNG BÁO NGẮN -->
+        <div id="statusNotice" class="status-notice hidden"></div>
+
+        <!-- NÚT TÌM MỚI TINH GỌN -->
+        <div id="sessionResetRow" class="session-reset-row hidden">
+          <button id="btnResetSession" class="reset-btn" type="button">
+            <svg class="ui-icon" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <polyline points="15 18 9 12 15 6" />
+            </svg>
+            <span>Tìm mới</span>
+          </button>
+        </div>
+
+        <!-- LỊCH SỬ TRA CỨU GẦN ĐÂY (SESSIONSTORAGE) -->
+        <section id="recentBar" class="recent-bar hidden">
+          <div class="recent-title">Tra cứu gần đây</div>
+          <div id="recentChips" class="recent-chips"></div>
+        </section>
+
+        <!-- DANH SÁCH CHỌN NHANH (>= 2 NGƯỜI HOẶC GỢI Ý GẦN ĐÚNG) -->
+        <div id="candidateList" class="candidate-list hidden"></div>
+      </div>
+
+      <div class="right-pane">
+        <!-- TRẠNG THÁI CHỜ CHUYÊN NGHIỆP TRÊN MÀN HÌNH MÁY TÍNH -->
+        <section id="desktopEmptyState" class="desktop-empty-state" aria-live="polite">
+          <div class="desktop-empty-icon" aria-hidden="true">
+            <svg class="ui-icon" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2" />
+              <circle cx="9" cy="7" r="4" />
+              <path d="M22 21v-2a4 4 0 0 0-3-3.87" />
+              <path d="M16 3.13a4 4 0 0 1 0 7.75" />
+            </svg>
+          </div>
+          <h2 class="desktop-empty-title">Chọn giảng viên để xem hồ sơ</h2>
+          <p id="emptyCountHint" class="desktop-empty-desc">Nhập họ tên, 4 số cuối điện thoại hoặc tên đơn vị ở cột bên trái. Chạm vào bất kỳ mục thông tin nào trong hồ sơ để nghe đọc rõ ràng.</p>
+        </section>
+
+        <!-- THẺ HỒ SƠ CHI TIẾT (CHẠM TỪNG DÒNG ĐỂ NGHE, KHÔNG LẶP THỪA) -->
+        <section id="resultCard" class="result-card hidden">
+          <div class="result-header-card">
+            <div class="result-identity-row">
+              <div id="resultAvatar" class="contact-avatar" aria-hidden="true"></div>
+              <div class="result-identity-text">
+                <h2 id="resultName" class="result-name"></h2>
+                <div id="resultSubMeta" class="result-sub-meta hidden"></div>
+              </div>
+            </div>
+            <div class="card-toolbar">
+              <a id="btnPrimaryCall" class="card-action-btn call-primary hidden" href="#">
+                <svg class="ui-icon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z" />
+                </svg>
+                <span>Gọi điện</span>
+              </a>
+              <button id="btnCopyProfile" class="card-action-btn" type="button">
+                <svg class="ui-icon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <rect x="9" y="9" width="13" height="13" rx="2" ry="2" />
+                  <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1" />
+                </svg>
+                <span>Sao chép</span>
               </button>
-              <button id="btnKbdMic" class="inner-icon-btn" type="button" title="Nhập bằng giọng nói bàn phím" aria-label="Gợi ý nhập bằng micro bàn phím">
-                <svg class="ui-icon" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                  <rect x="9" y="2" width="6" height="11" rx="3" />
-                  <path d="M19 10v1a7 7 0 0 1-14 0v-1" />
-                  <line x1="12" y1="18" x2="12" y2="22" />
-                  <line x1="8" y1="22" x2="16" y2="22" />
+              <button id="btnReplaySpeech" class="card-action-btn" type="button">
+                <svg class="ui-icon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5" />
+                  <path d="M15.54 8.46a5 5 0 0 1 0 7.07" />
                 </svg>
+                <span>Đọc loa</span>
               </button>
             </div>
           </div>
-          <button class="primary-btn search-submit-btn" type="submit">Tìm</button>
-        </form>
-
-        <!-- LIVE AUTOCOMPLETE (HIỆN TỨC THÌ KHI GÕ / NÓI VÀO Ô) -->
-        <div id="liveSuggestBox" class="live-suggest-box hidden"></div>
-
-        <!-- 6 NÚT TRƯỜNG NHANH (CHỈ HIỆN SAU KHI CHỌN 1 GIẢNG VIÊN) -->
-        <div id="quickFieldBar" class="quick-fields-grid hidden" aria-label="Nút bấm nhanh trường ưu tiên">
-          <button class="quick-chip-btn" type="button" data-quick-field="Số điện thoại">Điện thoại</button>
-          <button class="quick-chip-btn" type="button" data-quick-field="STK">STK</button>
-          <button class="quick-chip-btn" type="button" data-quick-field="Đơn vị">Đơn vị</button>
-          <button class="quick-chip-btn" type="button" data-quick-field="Chức vụ">Chức vụ</button>
-          <button class="quick-chip-btn" type="button" data-quick-field="Trình độ">Trình độ</button>
-          <button class="quick-chip-btn" type="button" data-quick-field="Ngày sinh">Ngày sinh</button>
-        </div>
-      </section>
-
-      <!-- LỊCH SỬ TRA CỨU GẦN ĐÂY (SESSIONSTORAGE) -->
-      <section id="recentBar" class="recent-bar hidden">
-        <div class="recent-title">Tra cứu gần đây</div>
-        <div id="recentChips" class="recent-chips"></div>
-      </section>
-
-      <!-- THANH TRẠNG THÁI ĐANG ĐỌC LOA -->
-      <div id="speakingBar" class="speaking-bar hidden">
-        <span class="speaking-left">
-          <svg class="ui-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-            <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5" />
-            <path d="M15.54 8.46a5 5 0 0 1 0 7.07" />
-            <path d="M19.07 4.93a10 10 0 0 1 0 14.14" />
-          </svg>
-          <span>Đang đọc bằng giọng nói...</span>
-        </span>
-        <button id="btnStopSpeak" class="stop-speak-btn" type="button">Dừng</button>
+          <div id="fieldList" class="field-list"></div>
+        </section>
       </div>
-
-      <!-- THÔNG BÁO NGẮN -->
-      <div id="statusNotice" class="status-notice hidden"></div>
-
-      <!-- NÚT TÌM MỚI TINH GỌN KHI ĐANG CHỌN / XEM HỒ SƠ -->
-      <div id="sessionResetRow" class="session-reset-row hidden">
-        <button id="btnResetSession" class="reset-btn" type="button">
-          <svg class="ui-icon" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-            <polyline points="15 18 9 12 15 6" />
-          </svg>
-          <span>Tìm mới</span>
-        </button>
-      </div>
-
-      <!-- KHUNG TIÊU ĐIỂM (KHI HỎI / CHỌN 1 TRƯỜNG CỤ THỂ) -->
-      <div id="answerSpotlight" class="answer-spotlight hidden" aria-live="polite">
-        <div id="answerSpotlightLabel" class="answer-spotlight-label"></div>
-        <div id="answerSpotlightValue" class="answer-spotlight-value"></div>
-        <div id="answerSpotlightActions" class="answer-spotlight-actions"></div>
-      </div>
-
-      <!-- DANH SÁCH CHỌN NHANH (>= 2 NGƯỜI HOẶC GỢI Ý GẦN ĐÚNG) -->
-      <div id="candidateList" class="candidate-list hidden"></div>
-
-      <!-- THẺ HỒ SƠ CHI TIẾT KIỂU IOS CONTACTS -->
-      <section id="resultCard" class="result-card hidden">
-        <div class="result-header-card">
-          <div class="result-identity-row">
-            <div id="resultAvatar" class="contact-avatar" aria-hidden="true"></div>
-            <div class="result-identity-text">
-              <h2 id="resultName" class="result-name"></h2>
-              <div id="resultSubMeta" class="result-sub-meta hidden"></div>
-            </div>
-          </div>
-          <div class="card-toolbar">
-            <a id="btnPrimaryCall" class="card-action-btn call-primary hidden" href="#">
-              <svg class="ui-icon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z" />
-              </svg>
-              <span>Gọi điện</span>
-            </a>
-            <button id="btnCopyProfile" class="card-action-btn" type="button">
-              <svg class="ui-icon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                <rect x="9" y="9" width="13" height="13" rx="2" ry="2" />
-                <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1" />
-              </svg>
-              <span>Sao chép</span>
-            </button>
-            <button id="btnReplaySpeech" class="card-action-btn" type="button">
-              <svg class="ui-icon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5" />
-                <path d="M15.54 8.46a5 5 0 0 1 0 7.07" />
-              </svg>
-              <span>Đọc loa</span>
-            </button>
-          </div>
-        </div>
-        <div id="fieldList" class="field-list"></div>
-      </section>
     </main>
   </div>
 
@@ -1605,6 +1669,8 @@
           '<svg class="ui-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14"/></svg>',
         speakerOff:
           '<svg class="ui-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><line x1="23" y1="9" x2="17" y2="15"/><line x1="17" y1="9" x2="23" y2="15"/></svg>',
+        speakerMini:
+          '<svg class="ui-icon" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/></svg>',
         eyeOpen:
           '<svg class="ui-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>',
         eyeOff:
@@ -1651,6 +1717,7 @@
         deferredInstallPrompt: null,
         viVoice: null,
         activeUtterance: null,
+        speechStartTimer: null,
         speechFallbackTimer: null,
         liveSuggestTimer: null,
         manifestObjectUrl: ''
@@ -1689,17 +1756,15 @@
         btnClearInput: document.getElementById('btnClearInput'),
         btnKbdMic: document.getElementById('btnKbdMic'),
         liveSuggestBox: document.getElementById('liveSuggestBox'),
-        quickFieldBar: document.getElementById('quickFieldBar'),
         recentBar: document.getElementById('recentBar'),
         recentChips: document.getElementById('recentChips'),
         speakingBar: document.getElementById('speakingBar'),
+        speakingLabel: document.getElementById('speakingLabel'),
         btnStopSpeak: document.getElementById('btnStopSpeak'),
         statusNotice: document.getElementById('statusNotice'),
-        answerSpotlight: document.getElementById('answerSpotlight'),
-        answerSpotlightLabel: document.getElementById('answerSpotlightLabel'),
-        answerSpotlightValue: document.getElementById('answerSpotlightValue'),
-        answerSpotlightActions: document.getElementById('answerSpotlightActions'),
         candidateList: document.getElementById('candidateList'),
+        desktopEmptyState: document.getElementById('desktopEmptyState'),
+        emptyCountHint: document.getElementById('emptyCountHint'),
         resultCard: document.getElementById('resultCard'),
         resultAvatar: document.getElementById('resultAvatar'),
         resultName: document.getElementById('resultName'),
@@ -1931,15 +1996,14 @@
         els.recentBar.classList.add('hidden');
         els.liveSuggestBox.innerHTML = '';
         els.liveSuggestBox.classList.add('hidden');
-        els.quickFieldBar.classList.add('hidden');
         els.sessionResetRow.classList.add('hidden');
         els.resultCard.classList.add('hidden');
+        els.desktopEmptyState.classList.remove('hidden');
         els.resultAvatar.textContent = '';
         els.resultName.textContent = '';
         els.resultSubMeta.textContent = '';
         els.btnPrimaryCall.classList.add('hidden');
         els.btnPrimaryCall.setAttribute('href', '#');
-        hideAnswerSpotlight();
         showStatusNotice('', false);
       }
 
@@ -2056,7 +2120,6 @@
         var savedToken = getSessionItem(STORAGE_PIN_TOKEN_KEY);
 
         if (!forceRefresh && !savedToken) {
-          // Chưa có token phiên trong tab hiện tại -> hiện ngay màn hình PIN tức thì và kiểm tra MỞ/ĐÓNG ngầm
           clearPinLockCountdown();
           setAuthMode('USER');
           els.recordCountLabel.textContent = 'Đang kết nối';
@@ -2078,7 +2141,6 @@
           return;
         }
 
-        // Chỉ gửi clientDataHash khi RAM đang có dữ liệu danh bạ hợp lệ
         var canSendHash = Boolean(!forceRefresh && !state.isAdmin && state.records.length > 0 && state.currentDataHash);
         showScreen('loading');
         els.recordCountLabel.textContent = forceRefresh ? 'Đang đồng bộ' : 'Đang kết nối';
@@ -2323,12 +2385,6 @@
           .trim();
       }
 
-      /**
-       * Chuyển chuỗi tiếng Việt sang khóa ngữ âm chuẩn hóa để bắt đồng âm khi nói:
-       * - k <-> c (Kường <-> Cường, Kiên <-> Ciên), q(u) -> cu
-       * - tr <-> ch, gi/r <-> d, s <-> x, ngh -> ng, gh -> g, ph -> f, y <-> i
-       * - looseMode=true gộp thêm l <-> n, v <-> d ở đầu từ
-       */
       function toVietnamesePhoneticKey(str, looseMode) {
         var s = normalizeVietnamese(str);
         if (!s) return '';
@@ -2373,9 +2429,6 @@
         return mapped.join(' ');
       }
 
-      /**
-       * Khoảng cách chỉnh sửa Damerau-Levenshtein (chịu sai 1-2 ký tự khi Speech-to-Text nghe nhầm).
-       */
       function damerauLevenshtein(a, b) {
         var la = a.length;
         var lb = b.length;
@@ -2450,6 +2503,20 @@
         return (parts[0].charAt(0) + parts[parts.length - 1].charAt(0)).toUpperCase();
       }
 
+      function formatShortFieldLabel(header) {
+        var raw = String(header || '').trim();
+        var norm = normalizeVietnamese(raw);
+        if (norm.indexOf('chuc vu') === 0 || norm.indexOf('chuc danh') === 0) return 'Chức vụ';
+        if (norm.indexOf('trinh do chuyen mon') === 0 || norm === 'trinh do dao tao') return 'Trình độ chuyên môn';
+        if (norm.indexOf('so dien thoai') !== -1) return 'Số điện thoại';
+        if (norm.indexOf('so tai khoan') !== -1) return 'Số tài khoản';
+        if (raw.length > 28) {
+          var commaCut = raw.split(',')[0].trim();
+          if (commaCut.length >= 6) return commaCut;
+        }
+        return raw;
+      }
+
       function loadDirectoryIntoMemory(payload) {
         state.isAdmin = Boolean(payload.isAdmin);
         state.currentDataHash = String(payload.dataHash || '');
@@ -2462,7 +2529,6 @@
         state.headers = Array.isArray(payload.headers) ? payload.headers : [];
         state.defaultColumns = Array.isArray(payload.defaultColumns) ? payload.defaultColumns : [];
         state.customAbbreviations = Array.isArray(payload.abbreviations) ? payload.abbreviations : [];
-        // Sắp xếp cụm dài trước để thay thế không cắt nhầm cụm con
         state.customAbbreviations.sort(function (a, b) {
           return String(b.token || '').length - String(a.token || '').length;
         });
@@ -2517,10 +2583,14 @@
         });
 
         els.recordCountLabel.textContent = state.records.length + ' hồ sơ';
+        els.emptyCountHint.textContent =
+          'Danh bạ đang sẵn sàng ' +
+          state.records.length +
+          ' hồ sơ. Nhập họ tên, 4 số SĐT hoặc tên đơn vị ở cột bên trái; chạm vào bất kỳ mục thông tin nào để nghe đọc rõ ràng.';
       }
 
       /* =====================================================================
-       * 5. BỘ ĐỌC THÔNG MINH (TỪ ĐIỂN ĐỘNG CAU_HINH, VIẾT TẮT, TÁCH SỐ)
+       * 5. BỘ ĐỌC THÔNG MINH (CHỐNG NUỐT ÂM, CHỮ HÓA NGÀY THÁNG, VIẾT TẮT)
        * ===================================================================== */
       var VIETNAMESE_DIGITS = [
         'không',
@@ -2534,6 +2604,55 @@
         'tám',
         'chín'
       ];
+
+      function dayNumberToVietnameseSpeech(day) {
+        var d = parseInt(day, 10);
+        if (isNaN(d) || d < 1 || d > 31) return String(day);
+        var mungs = [
+          '',
+          'mùng một',
+          'mùng hai',
+          'mùng ba',
+          'mùng bốn',
+          'mùng năm',
+          'mùng sáu',
+          'mùng bảy',
+          'mùng tám',
+          'mùng chín',
+          'mùng mười'
+        ];
+        if (d <= 10) return mungs[d];
+        var units = ['', 'một', 'hai', 'ba', 'bốn', 'lăm', 'sáu', 'bảy', 'tám', 'chín'];
+        if (d < 20) return 'mười ' + units[d - 10];
+        if (d === 20) return 'hai mươi';
+        if (d === 30) return 'ba mươi';
+        var tensWord = d < 30 ? 'hai mươi ' : 'ba mươi ';
+        var ones = d % 10;
+        if (ones === 1) return tensWord + 'mốt';
+        if (ones === 4) return tensWord + 'tư';
+        if (ones === 5) return tensWord + 'lăm';
+        return tensWord + units[ones];
+      }
+
+      function monthNumberToVietnameseSpeech(month) {
+        var m = parseInt(month, 10);
+        var names = [
+          '',
+          'một',
+          'hai',
+          'ba',
+          'tư',
+          'năm',
+          'sáu',
+          'bảy',
+          'tám',
+          'chín',
+          'mười',
+          'mười một',
+          'mười hai'
+        ];
+        return names[m] || String(month);
+      }
 
       function splitDigitGroups(digits) {
         var str = String(digits || '');
@@ -2624,9 +2743,6 @@
         });
       }
 
-      /**
-       * Rút gọn tên cột quá dài thành cụm tự nhiên khi đọc loa.
-       */
       function formatColumnLabelForSpeech(columnName) {
         var label = String(columnName || '').trim();
         var norm = normalizeVietnamese(label);
@@ -2635,7 +2751,7 @@
           return 'Số điện thoại';
         }
         if (norm.indexOf('chuc vu') !== -1 || norm.indexOf('chuc danh') !== -1) return 'Chức vụ';
-        if (norm.indexOf('trinh do') !== -1) return 'Trình độ';
+        if (norm.indexOf('trinh do') !== -1) return 'Trình độ chuyên môn';
         if (norm.indexOf('ngay sinh') !== -1) return 'Ngày sinh';
         if (norm.indexOf('nam sinh') !== -1) return 'Năm sinh';
         if (norm.indexOf('don vi') !== -1) return 'Đơn vị';
@@ -2651,7 +2767,6 @@
         var text = String(rawText || '').trim();
         if (!text) return '';
 
-        // 1. Ưu tiên áp dụng bảng từ điển động đọc từ sheet Cau_Hinh (cột D:E)
         if (Array.isArray(state.customAbbreviations) && state.customAbbreviations.length > 0) {
           for (var c = 0; c < state.customAbbreviations.length; c++) {
             var item = state.customAbbreviations[c];
@@ -2666,7 +2781,6 @@
           }
         }
 
-        // 2. Các cụm ghép chuẩn phổ thông
         text = replaceTokenWithBoundary(text, 'PGS\\.?\\s*TS\\.?', 'Phó giáo sư tiến sĩ', true);
         text = replaceTokenWithBoundary(text, 'GS\\.?\\s*TS\\.?', 'Giáo sư tiến sĩ', true);
         text = replaceTokenWithBoundary(text, 'TP\\.?\\s*HCM', 'Thành phố Hồ Chí Minh', true);
@@ -2724,7 +2838,6 @@
           text = replaceTokenWithBoundary(text, caseSensitivePairs[j][0], caseSensitivePairs[j][1], false);
         }
 
-        // Tách dấu & và dấu / để đọc mượt
         text = text.replace(/\s*&\s*/g, ' và ');
         text = text.replace(/\s*\/\s*/g, ', ');
 
@@ -2732,15 +2845,15 @@
       }
 
       function formatBirthDateForSpeech(text) {
-        var mFull = text.match(/^(\d{1,2})[\/\-](\d{1,2})[\/\-](\d{4})$/);
+        var mFull = String(text || '').trim().match(/^(\d{1,2})[\/\-](\d{1,2})[\/\-](\d{4})$/);
         if (mFull) {
-          var day = parseInt(mFull[1], 10);
-          var month = parseInt(mFull[2], 10);
-          return 'ngày ' + day + ' tháng ' + month + ' năm ' + mFull[3];
+          var daySpeech = dayNumberToVietnameseSpeech(mFull[1]);
+          var monthSpeech = monthNumberToVietnameseSpeech(mFull[2]);
+          return 'ngày ' + daySpeech + ', tháng ' + monthSpeech + ', năm ' + mFull[3];
         }
-        var mMonthYear = text.match(/^(\d{1,2})[\/\-](\d{4})$/);
+        var mMonthYear = String(text || '').trim().match(/^(\d{1,2})[\/\-](\d{4})$/);
         if (mMonthYear) {
-          return 'tháng ' + parseInt(mMonthYear[1], 10) + ' năm ' + mMonthYear[2];
+          return 'tháng ' + monthNumberToVietnameseSpeech(mMonthYear[1]) + ', năm ' + mMonthYear[2];
         }
         return text;
       }
@@ -2777,17 +2890,21 @@
       }
 
       /* =====================================================================
-       * 6. SPEECH SYNTHESIS (CHỌN GIỌNG CHẤT LƯỢNG CAO & NHỊP MƯỢT)
+       * 6. SPEECH SYNTHESIS (ƯU TIÊN GIỌNG NEURAL/GOOGLE & CHỐNG NUỐT ÂM ĐẦU)
        * ===================================================================== */
       function scoreVietnameseVoice(voice) {
         var lang = String(voice.lang || '').toLowerCase();
         if (lang.indexOf('vi') !== 0) return -1;
         var name = String(voice.name || '').toLowerCase();
         var score = 10;
-        if (lang === 'vi-vn' || lang === 'vi_vn') score += 20;
-        if (voice.localService) score += 25;
-        if (/(natural|neural|online|google)/.test(name)) score += 35;
-        if (/(hoaimy|namminh|linh|an)/.test(name)) score += 30;
+        if (lang === 'vi-vn' || lang === 'vi_vn') score += 15;
+        if (/(natural|neural)/.test(name)) score += 120;
+        if (/(hoaimy|namminh)/.test(name)) score += 90;
+        if (name.indexOf('google') !== -1) score += 80;
+        if (name.indexOf('online') !== -1) score += 40;
+        if (name.indexOf('linh') !== -1) score += 30;
+        // Giọng Microsoft An cục bộ cũ nghe cứng và hay nuốt âm -> hạ ưu tiên dưới mọi giọng Google/Natural
+        if (/\ban\b/.test(name) && !/(natural|neural)/.test(name)) score -= 15;
         return score;
       }
 
@@ -2800,10 +2917,10 @@
         if (!('speechSynthesis' in window)) return;
         var voices = window.speechSynthesis.getVoices() || [];
         var bestVoice = null;
-        var bestScore = -1;
+        var bestScore = -100;
         for (var i = 0; i < voices.length; i++) {
           var s = scoreVietnameseVoice(voices[i]);
-          if (s > bestScore) {
+          if (s >= 0 && s > bestScore) {
             bestScore = s;
             bestVoice = voices[i];
           }
@@ -2855,7 +2972,7 @@
         if (!state.speakerEnabled) {
           stopSpeaking();
         } else {
-          speakText('Đã bật loa đọc', true);
+          speakText('Đã bật loa đọc danh bạ', true);
         }
       });
 
@@ -2868,6 +2985,10 @@
       }
 
       function stopSpeaking() {
+        if (state.speechStartTimer) {
+          clearTimeout(state.speechStartTimer);
+          state.speechStartTimer = null;
+        }
         if (state.speechFallbackTimer) {
           clearTimeout(state.speechFallbackTimer);
           state.speechFallbackTimer = null;
@@ -2884,7 +3005,7 @@
         updateSpeakingUI();
       }
 
-      function speakText(text, forceSpeak, retryWithoutVoice) {
+      function speakText(text, forceSpeak, retryWithoutVoice, displayCaption) {
         if ((!state.speakerEnabled && !forceSpeak) || !text) {
           stopSpeaking();
           return;
@@ -2899,13 +3020,19 @@
           return;
         }
 
+        if (state.speechStartTimer) {
+          clearTimeout(state.speechStartTimer);
+          state.speechStartTimer = null;
+        }
         if (state.speechFallbackTimer) {
           clearTimeout(state.speechFallbackTimer);
           state.speechFallbackTimer = null;
         }
 
+        var wasBusy = false;
         try {
-          if (window.speechSynthesis.speaking || window.speechSynthesis.pending) {
+          wasBusy = Boolean(window.speechSynthesis.speaking || window.speechSynthesis.pending);
+          if (wasBusy) {
             window.speechSynthesis.cancel();
           }
         } catch (e) {}
@@ -2914,7 +3041,7 @@
 
         var utterance = new SpeechSynthesisUtterance(text);
         utterance.lang = 'vi-VN';
-        utterance.rate = 0.94;
+        utterance.rate = 0.96;
         utterance.pitch = 1.0;
         if (!retryWithoutVoice && state.viVoice) {
           utterance.voice = state.viVoice;
@@ -2922,6 +3049,7 @@
 
         state.activeUtterance = utterance;
         state.isSpeaking = true;
+        els.speakingLabel.textContent = displayCaption || 'Đang đọc bằng giọng nói...';
         updateSpeakingUI();
 
         var finished = false;
@@ -2930,6 +3058,10 @@
         function onFinishSpeech() {
           if (finished) return;
           finished = true;
+          if (state.speechStartTimer) {
+            clearTimeout(state.speechStartTimer);
+            state.speechStartTimer = null;
+          }
           if (state.speechFallbackTimer) {
             clearTimeout(state.speechFallbackTimer);
             state.speechFallbackTimer = null;
@@ -2946,7 +3078,7 @@
         utterance.onerror = function () {
           if (!didStart && !retryWithoutVoice && state.viVoice) {
             finished = true;
-            speakText(text, forceSpeak, true);
+            speakText(text, forceSpeak, true, displayCaption);
             return;
           }
           onFinishSpeech();
@@ -2958,10 +3090,9 @@
           }
         };
 
-        var estimatedMs = Math.max(2500, Math.min(20000, text.length * 115));
+        var estimatedMs = Math.max(2800, Math.min(22000, text.length * 115));
         state.speechFallbackTimer = setTimeout(onFinishSpeech, estimatedMs);
 
-        // Nếu sau 1300ms trình duyệt hoàn toàn im lặng (thường gặp trong Zalo WebView) -> thử không ép giọng hoặc báo mở trình duyệt ngoài
         setTimeout(function () {
           if (finished || didStart) return;
           try {
@@ -2972,7 +3103,7 @@
           } catch (e) {}
           if (!retryWithoutVoice && state.viVoice) {
             finished = true;
-            speakText(text, forceSpeak, true);
+            speakText(text, forceSpeak, true, displayCaption);
             return;
           }
           onFinishSpeech();
@@ -2982,14 +3113,23 @@
               true
             );
           }
-        }, 1300);
+        }, 1400);
 
-        // Gọi speak() đồng bộ trực tiếp để giữ quyền kích hoạt âm thanh (user gesture) trên iOS/Android
-        try {
-          window.speechSynthesis.resume();
-          window.speechSynthesis.speak(utterance);
-        } catch (err) {
-          onFinishSpeech();
+        function dispatchSpeak() {
+          if (finished) return;
+          try {
+            window.speechSynthesis.resume();
+            window.speechSynthesis.speak(utterance);
+          } catch (err) {
+            onFinishSpeech();
+          }
+        }
+
+        // Nếu vừa gọi cancel() -> chờ 70ms cho audio pipeline giải phóng để tránh nuốt 0.4s đầu tiên
+        if (wasBusy) {
+          state.speechStartTimer = setTimeout(dispatchSpeak, 70);
+        } else {
+          dispatchSpeak();
         }
       }
 
@@ -3208,7 +3348,6 @@
         var qPhoneticLooseWords = qPhoneticLoose.split(' ').filter(Boolean);
         var qDigits = clean.replace(/\D/g, '');
 
-        // Tầng 1: Khớp chính xác có dấu trên tên
         var tier1 = [];
         for (var i = 0; i < state.searchIndex.length; i++) {
           if (state.searchIndex[i].nameLower.indexOf(qLower) !== -1) {
@@ -3219,7 +3358,6 @@
           return { tier: 1, query: clean, results: tier1 };
         }
 
-        // Tầng 2: Khớp không dấu trên tên
         var tier2 = [];
         var seenIds = {};
         for (var k1 = 0; k1 < tier1.length; k1++) {
@@ -3240,7 +3378,6 @@
           return { tier: 2, query: clean, results: tier2 };
         }
 
-        // Tầng 3: Khớp đồng âm tiếng Việt (Vũ Việt Cường <-> Vũ Việt Kường)
         var tier3 = [];
         for (var i3 = 0; i3 < state.searchIndex.length; i3++) {
           var item3 = state.searchIndex[i3];
@@ -3261,7 +3398,6 @@
           return { tier: 3, query: clean, results: tier3 };
         }
 
-        // Tìm theo SĐT / STK / Đơn vị / Chức vụ
         var omniMatches = [];
         for (var io = 0; io < state.searchIndex.length; io++) {
           var itemO = state.searchIndex[io];
@@ -3300,7 +3436,6 @@
           return { tier: 3, query: clean, results: omniMatches };
         }
 
-        // Tầng 4: Fuzzy gần đúng
         if (!opts.skipFuzzy && qPhonetic.length >= 3) {
           var fuzzyCandidates = [];
           for (var i4 = 0; i4 < state.searchIndex.length; i4++) {
@@ -3328,7 +3463,7 @@
       }
 
       /* =====================================================================
-       * 9. HỘI THOẠI & HIỂN THỊ KẾT QUẢ CHUẨN IOS CONTACTS
+       * 9. HỘI THOẠI & HIỂN THỊ KẾT QUẢ THƯƠNG MẠI (KHÔNG LẶP THỪA)
        * ===================================================================== */
       function showStatusNotice(text, isPhoneticStyle) {
         if (!text) {
@@ -3344,66 +3479,6 @@
           els.statusNotice.classList.remove('is-phonetic');
         }
         els.statusNotice.classList.remove('hidden');
-      }
-
-      function updateQuickFieldButtons() {
-        var hasLecturer = Boolean(state.selectedEntry);
-        if (!hasLecturer) {
-          els.quickFieldBar.classList.add('hidden');
-          return;
-        }
-
-        var btns = els.quickFieldBar.querySelectorAll('[data-quick-field]');
-        var activeNorm = state.highlightedHeader ? normalizeVietnamese(state.highlightedHeader) : '';
-        var visibleCount = 0;
-
-        for (var i = 0; i < btns.length; i++) {
-          var btn = btns[i];
-          var fieldAlias = btn.getAttribute('data-quick-field');
-          var mappedHeader = matchHeaderFromQuery(fieldAlias);
-
-          // Ẩn nút nhanh nếu cột tương ứng đã bị cắt bỏ / ẩn tại Backend
-          if (!mappedHeader) {
-            btn.classList.add('hidden');
-            btn.classList.remove('active');
-            continue;
-          }
-
-          btn.classList.remove('hidden');
-          visibleCount++;
-
-          if (normalizeVietnamese(mappedHeader) === activeNorm) {
-            btn.classList.add('active');
-          } else {
-            btn.classList.remove('active');
-          }
-        }
-
-        if (visibleCount === 0) {
-          els.quickFieldBar.classList.add('hidden');
-        } else {
-          els.quickFieldBar.classList.remove('hidden');
-        }
-      }
-
-      function hideAnswerSpotlight() {
-        els.answerSpotlight.classList.add('hidden');
-        els.answerSpotlightLabel.textContent = '';
-        els.answerSpotlightValue.textContent = '';
-        els.answerSpotlightActions.innerHTML = '';
-      }
-
-      function showAnswerSpotlight(headerName, rawValue) {
-        els.answerSpotlightLabel.textContent = headerName;
-        els.answerSpotlightValue.textContent = rawValue || 'Chưa cập nhật';
-        els.answerSpotlightActions.innerHTML = '';
-
-        var actionNodes = createPhoneAndCopyActions(headerName, rawValue);
-        for (var i = 0; i < actionNodes.length; i++) {
-          els.answerSpotlightActions.appendChild(actionNodes[i]);
-        }
-
-        els.answerSpotlight.classList.remove('hidden');
       }
 
       function hideLiveSuggestions() {
@@ -3435,7 +3510,7 @@
 
         var hdr = document.createElement('div');
         hdr.className = 'live-suggest-header';
-        hdr.textContent = 'Gợi ý nhanh (' + searchRes.results.length + ' kết quả) — chạm để mở';
+        hdr.textContent = 'Gợi ý nhanh (' + searchRes.results.length + ' kết quả)';
         els.liveSuggestBox.appendChild(hdr);
 
         for (var i = 0; i < topItems.length; i++) {
@@ -3481,7 +3556,7 @@
               hideLiveSuggestions();
               var note =
                 selectedObj.matchType === 'phonetic' || selectedObj.matchType === 'fuzzy'
-                  ? 'Đã chọn gợi ý (' + selectedObj.reason + '): ' + selectedObj.entry.nameDisplay
+                  ? 'Đã khớp (' + selectedObj.reason + '): ' + selectedObj.entry.nameDisplay
                   : '';
               selectSingleLecturer(selectedObj.entry, note);
             });
@@ -3504,15 +3579,14 @@
         els.candidateList.classList.add('hidden');
         els.candidateList.innerHTML = '';
         els.resultCard.classList.add('hidden');
+        els.desktopEmptyState.classList.remove('hidden');
         els.fieldList.innerHTML = '';
         els.sessionResetRow.classList.add('hidden');
         els.btnPrimaryCall.classList.add('hidden');
         els.btnPrimaryCall.setAttribute('href', '#');
-        hideAnswerSpotlight();
         hideLiveSuggestions();
         showStatusNotice('', false);
 
-        updateQuickFieldButtons();
         updateSpeakingUI();
         renderRecentHistoryBar();
       }
@@ -3709,7 +3783,8 @@
 
       function buildNaturalSummarySpeech(entry) {
         var defaultCols = resolveDefaultHeaders();
-        var spokenParts = [expandAbbreviationsForSpeech(entry.nameDisplay)];
+        // Đệm chữ "Giảng viên " đầu câu để nếu loa mới khởi động không bao giờ nuốt họ/tên
+        var spokenParts = ['Giảng viên ' + expandAbbreviationsForSpeech(entry.nameDisplay)];
 
         for (var i = 0; i < defaultCols.length; i++) {
           var colName = defaultCols[i];
@@ -3717,11 +3792,7 @@
           var spokenColName = formatColumnLabelForSpeech(colName);
           var valForSpeech = rawVal ? formatValueForSpeech(rawVal, colName) : 'Chưa cập nhật';
 
-          if (isSpokenNumericField(rawVal, colName)) {
-            spokenParts.push(spokenColName + ' là, ' + valForSpeech);
-          } else {
-            spokenParts.push(spokenColName + ': ' + valForSpeech);
-          }
+          spokenParts.push(spokenColName + ' là, ' + valForSpeech);
         }
 
         return spokenParts.join('. ');
@@ -3737,8 +3808,8 @@
         els.recentBar.classList.add('hidden');
         els.candidateList.classList.add('hidden');
         els.candidateList.innerHTML = '';
+        els.desktopEmptyState.classList.add('hidden');
         els.sessionResetRow.classList.remove('hidden');
-        hideAnswerSpotlight();
         hideLiveSuggestions();
 
         if (customNotice) {
@@ -3747,11 +3818,10 @@
           showStatusNotice('', false);
         }
 
-        updateQuickFieldButtons();
         renderLecturerCard();
 
         state.lastSpeechText = buildNaturalSummarySpeech(entry);
-        speakText(state.lastSpeechText, false);
+        speakText(state.lastSpeechText, false, false, 'Đang đọc: ' + entry.nameDisplay);
 
         setTimeout(function () {
           try {
@@ -3763,7 +3833,6 @@
       function renderLecturerCard() {
         if (!state.selectedEntry) return;
         var rec = state.selectedEntry.raw;
-        var defaultCols = resolveDefaultHeaders();
 
         els.resultAvatar.textContent = computeInitials(state.selectedEntry.nameDisplay);
         els.resultName.textContent = state.selectedEntry.nameDisplay || '(Chưa có tên)';
@@ -3782,7 +3851,6 @@
           els.resultSubMeta.classList.add('hidden');
         }
 
-        // Nút Gọi điện chính ở đầu thẻ (ẩn nếu giảng viên chưa có SĐT hợp lệ)
         var rawPhone = state.phoneCol ? String(rec[state.phoneCol] || '').trim() : '';
         var dialDigits = isMeaningfulValue(rawPhone) ? rawPhone.replace(/[^\d+]/g, '') : '';
         if (dialDigits) {
@@ -3801,41 +3869,41 @@
           var rawVal = String(rec[header] !== undefined && rec[header] !== null ? rec[header] : '').trim();
           var displayVal = rawVal !== '' ? rawVal : 'Chưa cập nhật';
           var isPlaceholder = !isMeaningfulValue(displayVal);
-          var isPriorityB4 = defaultCols.indexOf(header) !== -1;
           var isSecretCol = state.isAdmin && state.secretHeaders.indexOf(header) !== -1;
+          var shortLabel = formatShortFieldLabel(header);
 
           var rowEl = document.createElement('div');
-          rowEl.className =
-            'field-item' +
-            (isPriorityB4 ? ' priority-b4' : '') +
-            (state.highlightedHeader === header ? ' highlighted' : '');
+          rowEl.className = 'field-item' + (state.highlightedHeader === header ? ' highlighted' : '');
           rowEl.setAttribute('data-header', header);
+          rowEl.setAttribute('title', header + ' (chạm để nghe đọc)');
 
           var labelRow = document.createElement('div');
           labelRow.className = 'field-label-row';
 
           var labelEl = document.createElement('span');
           labelEl.className = 'field-label';
-          labelEl.textContent = header;
+          labelEl.textContent = shortLabel;
           labelRow.appendChild(labelEl);
 
-          if (isPriorityB4 || isSecretCol) {
-            var tagsGroup = document.createElement('span');
-            tagsGroup.className = 'field-tags-group';
-            if (isSecretCol) {
-              var secTag = document.createElement('span');
-              secTag.className = 'field-secret-tag';
-              secTag.textContent = 'Mật';
-              tagsGroup.appendChild(secTag);
-            }
-            if (isPriorityB4) {
-              var tagEl = document.createElement('span');
-              tagEl.className = 'field-priority-tag';
-              tagEl.textContent = 'Ưu tiên';
-              tagsGroup.appendChild(tagEl);
-            }
-            labelRow.appendChild(tagsGroup);
+          var tagsGroup = document.createElement('span');
+          tagsGroup.className = 'field-tags-group';
+          if (isSecretCol) {
+            var secTag = document.createElement('span');
+            secTag.className = 'field-secret-tag';
+            secTag.textContent = 'Mật';
+            tagsGroup.appendChild(secTag);
           }
+          var readingPill = document.createElement('span');
+          readingPill.className = 'field-reading-pill';
+          readingPill.textContent = 'Đang chọn';
+          tagsGroup.appendChild(readingPill);
+
+          var speakHint = document.createElement('span');
+          speakHint.className = 'field-speak-hint';
+          speakHint.innerHTML = SVG_ICONS.speakerMini;
+          tagsGroup.appendChild(speakHint);
+
+          labelRow.appendChild(tagsGroup);
 
           var valueRow = document.createElement('div');
           valueRow.className = 'field-value-row';
@@ -3889,7 +3957,7 @@
             totalCount +
             ' kết quả đầu — nhập thêm tên đệm, đơn vị hoặc 4 số SĐT để thu hẹp:';
         } else {
-          noteEl.textContent = headingNote || 'Chạm vào đúng giảng viên bên dưới hoặc nhập năm sinh:';
+          noteEl.textContent = headingNote || 'Chạm vào đúng giảng viên hoặc nhập năm sinh:';
         }
         els.candidateList.appendChild(noteEl);
 
@@ -3946,18 +4014,20 @@
       function answerSingleField(headerName) {
         if (!state.selectedEntry) return;
         state.highlightedHeader = headerName;
-        updateQuickFieldButtons();
         var fieldRows = els.fieldList.children;
+        var targetRowNode = null;
+
         if (!fieldRows || fieldRows.length === 0) {
           renderLecturerCard();
-        } else {
-          for (var rIdx = 0; rIdx < fieldRows.length; rIdx++) {
-            var rowNode = fieldRows[rIdx];
-            if (rowNode.getAttribute && rowNode.getAttribute('data-header') === headerName) {
-              rowNode.classList.add('highlighted');
-            } else {
-              rowNode.classList.remove('highlighted');
-            }
+          fieldRows = els.fieldList.children;
+        }
+        for (var rIdx = 0; rIdx < fieldRows.length; rIdx++) {
+          var rowNode = fieldRows[rIdx];
+          if (rowNode.getAttribute && rowNode.getAttribute('data-header') === headerName) {
+            rowNode.classList.add('highlighted');
+            targetRowNode = rowNode;
+          } else {
+            rowNode.classList.remove('highlighted');
           }
         }
 
@@ -3966,16 +4036,15 @@
         var speechVal = formatValueForSpeech(displayVal, headerName);
         var speechLabel = formatColumnLabelForSpeech(headerName);
 
-        showAnswerSpotlight(headerName, displayVal);
+        // Luôn đọc kèm tên trường ở đầu ("Ngày sinh là, ngày mùng tám...") để tuyệt đối không nuốt âm nội dung chính
+        var spokenSentence = speechLabel + ' là, ' + speechVal;
+        speakText(spokenSentence, false, false, formatShortFieldLabel(headerName) + ': ' + displayVal);
 
-        var spokenSentence = isSpokenNumericField(displayVal, headerName)
-          ? speechLabel + ' là, ' + speechVal
-          : speechVal;
-        speakText(spokenSentence, false);
-
-        try {
-          els.answerSpotlight.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
-        } catch (e) {}
+        if (targetRowNode) {
+          try {
+            targetRowNode.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+          } catch (e) {}
+        }
       }
 
       function runStep1NameSearch(rawInput) {
@@ -3990,7 +4059,6 @@
         hideLiveSuggestions();
         var searchRes = runSmartSearch(cleanQuery, { includeOmni: false });
 
-        // 0 kết quả
         if (searchRes.results.length === 0) {
           state.step = STEPS.SEARCH_NAME;
           state.pendingMatches = [];
@@ -3998,16 +4066,14 @@
           state.highlightedHeader = '';
           els.candidateList.classList.add('hidden');
           els.resultCard.classList.add('hidden');
+          els.desktopEmptyState.classList.remove('hidden');
           els.sessionResetRow.classList.add('hidden');
-          hideAnswerSpotlight();
-          updateQuickFieldButtons();
           renderRecentHistoryBar();
           showStatusNotice('Không tìm thấy hồ sơ nào khớp với "' + cleanQuery + '".', false);
-          speakText('Không tìm thấy', false);
+          speakText('Không tìm thấy hồ sơ phù hợp', false);
           return;
         }
 
-        // Tầng 4 (Fuzzy gần giống)
         if (searchRes.tier === 4) {
           state.step = STEPS.CONFIRM_BIRTH_YEAR;
           state.pendingMatches = searchRes.results.map(function (r) {
@@ -4019,8 +4085,7 @@
 
           els.recentBar.classList.add('hidden');
           els.resultCard.classList.add('hidden');
-          hideAnswerSpotlight();
-          updateQuickFieldButtons();
+          els.desktopEmptyState.classList.remove('hidden');
           els.sessionResetRow.classList.remove('hidden');
           showStatusNotice(
             'Không có tên chính xác "' + cleanQuery + '", gợi ý các tên đọc gần giống:',
@@ -4031,7 +4096,6 @@
           return;
         }
 
-        // Đúng 1 kết quả
         if (searchRes.results.length === 1) {
           var singleRes = searchRes.results[0];
           var noticeText =
@@ -4042,7 +4106,6 @@
           return;
         }
 
-        // >= 2 kết quả trùng tên
         state.step = STEPS.CONFIRM_BIRTH_YEAR;
         state.pendingMatches = searchRes.results.map(function (r) {
           return r.entry;
@@ -4053,8 +4116,7 @@
 
         els.recentBar.classList.add('hidden');
         els.resultCard.classList.add('hidden');
-        hideAnswerSpotlight();
-        updateQuickFieldButtons();
+        els.desktopEmptyState.classList.remove('hidden');
         els.sessionResetRow.classList.remove('hidden');
 
         var askYearMsg =
@@ -4215,28 +4277,10 @@
         processUserQuery(val);
       });
 
-      els.quickFieldBar.addEventListener('click', function (e) {
-        var btn = e.target.closest('[data-quick-field]');
-        if (!btn) return;
-        var fieldQuery = btn.getAttribute('data-quick-field');
-
-        if (!state.selectedEntry) {
-          return;
-        }
-
-        var matched = matchHeaderFromQuery(fieldQuery);
-        if (!matched) {
-          showStatusNotice('Không tìm thấy cột "' + fieldQuery + '" trong sheet Danh_Ba.', false);
-          return;
-        }
-
-        answerSingleField(matched);
-      });
-
       els.btnReplaySpeech.addEventListener('click', function () {
         if (!state.selectedEntry) return;
         var speech = state.lastSpeechText || buildNaturalSummarySpeech(state.selectedEntry);
-        speakText(speech, true);
+        speakText(speech, true, false, 'Đang đọc: ' + state.selectedEntry.nameDisplay);
       });
 
       els.btnCopyProfile.addEventListener('click', function () {
@@ -4297,7 +4341,6 @@
         lockSessionNow();
       });
 
-      // Theo dõi hoạt động để tự động khóa phiên sau 15 phút rảnh
       var activityEvents = ['click', 'keydown', 'touchstart', 'input'];
       for (var ae = 0; ae < activityEvents.length; ae++) {
         document.addEventListener(activityEvents[ae], onMainActivity, { passive: true });
