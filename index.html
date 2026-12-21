@@ -9,7 +9,7 @@
   <meta name="color-scheme" content="light only" />
   <meta name="supported-color-schemes" content="light" />
   <meta name="darkreader-lock" />
-  <meta name="theme-color" content="#F5F5F7" />
+  <meta name="theme-color" content="#F7F7F8" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="default" />
@@ -19,26 +19,32 @@
     :root {
       color-scheme: only light;
       forced-color-adjust: none;
-      --bg-primary: #F5F5F7;
+      --bg-primary: #F7F7F8;
       --bg-surface: #FFFFFF;
-      --bg-subtle: #F2F2F7;
-      --bg-segment: rgba(118, 118, 128, 0.12);
-      --border-hairline: rgba(15, 23, 42, 0.08);
-      --divider-row: rgba(15, 23, 42, 0.06);
-      --shadow-card: 0 1px 2px rgba(15, 23, 42, 0.04);
-      --shadow-elevated: 0 4px 14px rgba(15, 23, 42, 0.06);
-      --text-primary: #1D1D1F;
-      --text-secondary: #6E6E73;
-      --text-muted: #86868B;
+      --bg-subtle: #F4F4F5;
+      --bg-hover: #E4E4E7;
+      --border-default: #E4E4E7;
+      --border-strong: #D4D4D8;
+      --divider-row: #F1F5F9;
+      --shadow-card: 0 10px 30px -12px rgba(9, 9, 11, 0.08), 0 1px 3px rgba(9, 9, 11, 0.05);
+      --shadow-sm: 0 1px 2px rgba(9, 9, 11, 0.05);
+      --shadow-elevated: 0 12px 32px -8px rgba(9, 9, 11, 0.12), 0 2px 6px rgba(9, 9, 11, 0.05);
+      --text-primary: #09090B;
+      --text-secondary: #52525B;
+      --text-muted: #71717A;
+      --brand-dark: #18181B;
+      --brand-dark-hover: #27272A;
       --accent: #0066CC;
-      --accent-hover: #0052A3;
-      --accent-soft: rgba(0, 102, 204, 0.08);
+      --accent-soft: #F0F7FF;
       --semantic-call: #15803D;
-      --semantic-call-soft: rgba(21, 128, 61, 0.09);
+      --semantic-call-soft: #ECFDF5;
+      --semantic-call-border: #A7F3D0;
       --semantic-admin: #92400E;
       --semantic-admin-soft: #FEF3C7;
+      --semantic-admin-border: #FDE68A;
       --semantic-danger: #B91C1C;
-      --semantic-danger-soft: #FEE2E2;
+      --semantic-danger-soft: #FEF2F2;
+      --semantic-danger-border: #FECACA;
       --radius-xl: 20px;
       --radius-lg: 14px;
       --radius-md: 10px;
@@ -70,8 +76,12 @@
       padding: 0;
       width: 100%;
       min-height: 100dvh;
-      background-color: #F5F5F7;
-      color: #1D1D1F;
+      background-color: #F7F7F8;
+      background-image:
+        radial-gradient(at 50% 0%, rgba(255, 255, 255, 0.95) 0%, rgba(247, 247, 248, 0) 65%),
+        radial-gradient(#E4E4E7 0.8px, transparent 0.8px);
+      background-size: 100% 100%, 22px 22px;
+      color: #09090B;
       font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "SF Pro Display", "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
       font-size: 15px;
       line-height: 1.45;
@@ -83,57 +93,58 @@
       display: none !important;
     }
 
-    .sr-only {
-      position: absolute;
-      width: 1px;
-      height: 1px;
-      padding: 0;
-      margin: -1px;
-      overflow: hidden;
-      clip: rect(0, 0, 0, 0);
-      white-space: nowrap;
-      border: 0;
-    }
-
     svg.ui-icon {
       display: inline-block;
       flex-shrink: 0;
       vertical-align: middle;
     }
 
-    /* ===== STICKY TOP BAR (1 HÀNG GỌN CHUẨN APPLE HIG) ===== */
+    /* ===== TOP BAR CHUẨN NOTION / APPLE ID ===== */
     .top-bar {
       position: sticky;
       top: 0;
       z-index: 30;
       width: 100%;
-      background: rgba(245, 245, 247, 0.9);
+      background: rgba(255, 255, 255, 0.9);
       backdrop-filter: blur(14px);
       -webkit-backdrop-filter: blur(14px);
-      border-bottom: 1px solid var(--border-hairline);
+      border-bottom: 1px solid var(--border-default);
     }
 
     .top-bar-inner {
-      max-width: 1040px;
+      max-width: 1080px;
       margin: 0 auto;
-      padding: calc(8px + var(--safe-top)) 14px 8px;
+      padding: calc(9px + var(--safe-top)) 14px 9px;
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 8px;
-      min-height: calc(52px + var(--safe-top));
+      gap: 10px;
+      min-height: calc(54px + var(--safe-top));
     }
 
     .brand {
       display: flex;
       align-items: center;
-      gap: 8px;
+      gap: 9px;
       min-width: 0;
       flex: 1;
     }
 
+    .brand-mark {
+      width: 28px;
+      height: 28px;
+      border-radius: 8px;
+      background: var(--brand-dark);
+      color: #FFFFFF;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      box-shadow: var(--shadow-sm);
+    }
+
     .brand-title {
-      font-size: 16px;
+      font-size: 15.5px;
       font-weight: 700;
       letter-spacing: -0.02em;
       color: var(--text-primary);
@@ -151,28 +162,53 @@
     .count-pill {
       display: inline-flex;
       align-items: center;
-      height: 22px;
-      padding: 0 8px;
+      gap: 6px;
+      height: 24px;
+      padding: 0 9px;
       border-radius: 999px;
-      background: var(--accent-soft);
-      color: var(--accent);
-      font-size: 11.5px;
+      background: var(--bg-subtle);
+      border: 1px solid var(--border-default);
+      color: var(--text-secondary);
+      font-size: 12px;
       font-weight: 600;
       white-space: nowrap;
-      max-width: 140px;
+      max-width: 155px;
       overflow: hidden;
       text-overflow: ellipsis;
+    }
+
+    .count-pill::before {
+      content: "";
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: #D97706;
+      flex-shrink: 0;
+    }
+
+    .count-pill.is-ready {
+      background: #F4F4F5;
+      color: var(--text-primary);
+    }
+
+    .count-pill.is-ready::before {
+      background: #10B981;
+    }
+
+    .count-pill.is-error::before {
+      background: var(--semantic-danger);
     }
 
     .admin-pill {
       display: inline-flex;
       align-items: center;
-      height: 22px;
+      height: 24px;
       padding: 0 8px;
       border-radius: 999px;
       background: var(--semantic-admin-soft);
+      border: 1px solid var(--semantic-admin-border);
       color: var(--semantic-admin);
-      font-size: 11px;
+      font-size: 11.5px;
       font-weight: 700;
       white-space: nowrap;
       flex-shrink: 0;
@@ -181,48 +217,67 @@
     .top-actions {
       display: flex;
       align-items: center;
-      gap: 6px;
+      gap: 7px;
       flex-shrink: 0;
     }
 
-    .icon-btn {
+    .top-btn {
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      width: 34px;
+      gap: 6px;
       height: 34px;
-      padding: 0;
-      border-radius: 999px;
-      border: 1px solid var(--border-hairline);
+      padding: 0 11px;
+      border-radius: 9px;
+      border: 1px solid var(--border-default);
       background: var(--bg-surface);
       color: var(--text-primary);
-      box-shadow: var(--shadow-card);
+      font-size: 12.5px;
+      font-weight: 600;
+      box-shadow: var(--shadow-sm);
       cursor: pointer;
-      transition: transform 0.12s ease, background-color 0.15s ease, color 0.15s ease, border-color 0.15s ease;
+      white-space: nowrap;
+      transition: transform 0.1s ease, background-color 0.14s ease, border-color 0.14s ease, color 0.14s ease;
     }
 
-    .icon-btn:hover {
-      background: #FAFAFC;
+    .top-btn:hover {
+      background: var(--bg-subtle);
+      border-color: var(--border-strong);
     }
 
-    .icon-btn:active {
-      transform: scale(0.94);
+    .top-btn:active {
+      transform: translateY(1px);
     }
 
-    .icon-btn.speaker-on {
+    .top-btn.speaker-on {
       background: var(--accent-soft);
-      border-color: rgba(0, 102, 204, 0.22);
+      border-color: #BFDBFE;
       color: var(--accent);
     }
 
-    .icon-btn.speaker-off {
-      background: var(--bg-surface);
+    .top-btn.speaker-on:hover {
+      background: #E0EFFE;
+    }
+
+    .top-btn.speaker-off {
       color: var(--text-muted);
     }
 
-    .icon-btn.danger-tint:hover {
+    .top-btn.danger-tint:hover {
       color: var(--semantic-danger);
-      border-color: rgba(185, 28, 28, 0.22);
+      background: var(--semantic-danger-soft);
+      border-color: var(--semantic-danger-border);
+    }
+
+    @media (max-width: 639px) {
+      .top-btn-label {
+        display: none;
+      }
+      .top-btn {
+        width: 34px;
+        padding: 0;
+        border-radius: 999px;
+      }
     }
 
     @media (max-width: 400px) {
@@ -232,35 +287,41 @@
         gap: 6px;
       }
       .brand {
-        gap: 5px;
+        gap: 6px;
+      }
+      .brand-mark {
+        width: 26px;
+        height: 26px;
       }
       .brand-title {
         font-size: 14.5px;
       }
       .count-pill {
         font-size: 11px;
-        padding: 0 6px;
-        max-width: 96px;
+        padding: 0 7px;
+        height: 22px;
+        max-width: 110px;
       }
       .admin-pill {
         font-size: 10.5px;
         padding: 0 6px;
+        height: 22px;
       }
       .top-actions {
         gap: 4px;
       }
-      .icon-btn {
+      .top-btn {
         width: 32px;
         height: 32px;
       }
     }
 
     .app-shell {
-      max-width: 1040px;
+      max-width: 1080px;
       width: 100%;
-      min-height: calc(100dvh - 54px);
+      min-height: calc(100dvh - 56px);
       margin: 0 auto;
-      padding: 14px 14px calc(32px + var(--safe-bottom));
+      padding: 16px 14px calc(32px + var(--safe-bottom));
       display: flex;
       flex-direction: column;
       gap: 14px;
@@ -272,33 +333,53 @@
         padding-right: 24px;
       }
       .app-shell {
-        padding: 22px 24px 48px;
+        padding: 26px 24px 48px;
       }
     }
 
     /* ===== FULLSCREEN STATES & SKELETON SHIMMER ===== */
     .center-screen {
       flex: 1;
+      width: 100%;
       display: flex;
       flex-direction: column;
       align-items: center;
       justify-content: center;
       text-align: center;
-      padding: 16px 0;
+      padding: 12px 0 28px;
     }
 
     .state-card {
       width: 100%;
-      max-width: 410px;
+      max-width: 420px;
       background: var(--bg-surface);
-      border: 1px solid var(--border-hairline);
+      border: 1px solid var(--border-default);
       border-radius: var(--radius-xl);
       box-shadow: var(--shadow-card);
-      padding: 28px 22px;
+      padding: 30px 24px 24px;
       display: flex;
       flex-direction: column;
       align-items: center;
       gap: 14px;
+    }
+
+    @media (max-width: 420px) {
+      .state-card {
+        padding: 24px 18px 20px;
+      }
+    }
+
+    .auth-brand-badge {
+      width: 48px;
+      height: 48px;
+      border-radius: 13px;
+      background: var(--brand-dark);
+      color: #FFFFFF;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 6px 14px -4px rgba(24, 24, 27, 0.35);
+      margin-bottom: 2px;
     }
 
     .skeleton-wrap {
@@ -315,9 +396,9 @@
     }
 
     .skeleton-block {
-      background: linear-gradient(90deg, #EBEBED 25%, #F5F5F7 50%, #EBEBED 75%);
+      background: linear-gradient(90deg, #E4E4E7 25%, #F4F4F5 50%, #E4E4E7 75%);
       background-size: 200% 100%;
-      animation: shimmer 1.4s ease-in-out infinite;
+      animation: shimmer 1.35s ease-in-out infinite;
       border-radius: 8px;
     }
 
@@ -337,14 +418,15 @@
       font-size: 13.5px;
       color: var(--text-secondary);
       font-weight: 500;
-      margin-top: 4px;
+      margin-top: 2px;
     }
 
     .closed-icon {
       width: 56px;
       height: 56px;
-      border-radius: 50%;
+      border-radius: 14px;
       background: var(--semantic-danger-soft);
+      border: 1px solid var(--semantic-danger-border);
       color: var(--semantic-danger);
       display: flex;
       align-items: center;
@@ -353,9 +435,9 @@
 
     .closed-title {
       margin: 0;
-      font-size: 19px;
+      font-size: 20px;
       font-weight: 700;
-      letter-spacing: -0.015em;
+      letter-spacing: -0.02em;
       color: var(--text-primary);
     }
 
@@ -366,16 +448,17 @@
       line-height: 1.5;
     }
 
-    /* ===== PIN PAD & IOS SEGMENTED CONTROL ===== */
+    /* ===== PIN PAD KIỂU APPLE ID / OTP NGÂN HÀNG TƯƠNG PHẢN CAO ===== */
     .pin-mode-tabs {
       display: grid;
       grid-template-columns: 1fr 1fr;
-      gap: 2px;
+      gap: 3px;
       width: 100%;
       max-width: 280px;
       padding: 3px;
       border-radius: 10px;
-      background: var(--bg-segment);
+      background: var(--bg-subtle);
+      border: 1px solid var(--border-default);
     }
 
     .pin-mode-btn {
@@ -385,32 +468,38 @@
       gap: 6px;
       height: 32px;
       border: none;
-      border-radius: 8px;
+      border-radius: 7px;
       background: transparent;
       color: var(--text-secondary);
       font-size: 13px;
       font-weight: 600;
       cursor: pointer;
-      transition: background-color 0.16s ease, color 0.16s ease, box-shadow 0.16s ease;
+      transition: background-color 0.15s ease, color 0.15s ease, box-shadow 0.15s ease;
     }
 
     .pin-mode-btn.active {
       background: var(--bg-surface);
       color: var(--text-primary);
-      box-shadow: 0 1px 3px rgba(0, 0, 0, 0.08), 0 1px 1px rgba(0, 0, 0, 0.04);
+      box-shadow: 0 1px 3px rgba(9, 9, 11, 0.1);
     }
 
     .pin-mode-btn.admin-active {
       background: var(--bg-surface);
       color: var(--semantic-admin);
-      box-shadow: 0 1px 3px rgba(0, 0, 0, 0.08), 0 1px 1px rgba(0, 0, 0, 0.04);
+      box-shadow: 0 1px 3px rgba(9, 9, 11, 0.1);
+    }
+
+    .pin-header-copy {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
     }
 
     .pin-title {
-      margin: 2px 0 0;
-      font-size: 19px;
+      margin: 0;
+      font-size: 21px;
       font-weight: 700;
-      letter-spacing: -0.015em;
+      letter-spacing: -0.025em;
       color: var(--text-primary);
     }
 
@@ -424,24 +513,62 @@
       display: flex;
       align-items: center;
       justify-content: center;
-      gap: 16px;
-      margin: 6px 0 2px;
-      height: 22px;
+      gap: 12px;
+      margin: 4px 0 0;
     }
 
     .pin-dot {
-      width: 14px;
-      height: 14px;
-      border-radius: 50%;
-      border: 1.5px solid rgba(29, 29, 31, 0.25);
-      background: transparent;
-      transition: background-color 0.14s ease, border-color 0.14s ease, transform 0.14s ease;
+      width: 50px;
+      height: 56px;
+      border-radius: 12px;
+      border: 1.5px solid var(--border-strong);
+      background: #FAFAFA;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+      transition: border-color 0.14s ease, background-color 0.14s ease, box-shadow 0.14s ease;
+    }
+
+    .pin-dot.active-slot {
+      border-color: var(--accent);
+      background: var(--bg-surface);
+      box-shadow: 0 0 0 3px rgba(0, 102, 204, 0.12);
+    }
+
+    .pin-dot.active-slot::after {
+      content: "";
+      width: 2px;
+      height: 22px;
+      border-radius: 1px;
+      background: var(--accent);
+      animation: pinBlink 1s step-end infinite;
+    }
+
+    @keyframes pinBlink {
+      0%, 100% { opacity: 1; }
+      50% { opacity: 0; }
     }
 
     .pin-dot.filled {
-      border-color: var(--accent);
-      background: var(--accent);
-      transform: scale(1.14);
+      border-color: var(--brand-dark);
+      background: var(--bg-surface);
+      box-shadow: var(--shadow-sm);
+    }
+
+    .pin-dot.filled::after {
+      content: "";
+      width: 12px;
+      height: 12px;
+      border-radius: 50%;
+      background: var(--text-primary);
+      animation: none;
+    }
+
+    .pin-dots.is-error .pin-dot {
+      border-color: var(--semantic-danger);
+      background: var(--semantic-danger-soft);
+      box-shadow: none;
     }
 
     .pin-error {
@@ -452,68 +579,91 @@
       line-height: 1.4;
     }
 
+    /* PHÍM NỔI CHỮ NHẬT BO TRÒN TINH XẢO */
     .keypad {
       display: grid;
-      grid-template-columns: repeat(3, 66px);
-      gap: 12px 18px;
-      justify-content: center;
-      margin-top: 2px;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+      width: 100%;
+      max-width: 296px;
     }
 
     .key-btn {
-      width: 66px;
-      height: 66px;
-      border-radius: 50%;
-      border: 1px solid rgba(15, 23, 42, 0.05);
-      background: var(--bg-subtle);
+      height: 48px;
+      border-radius: 11px;
+      border: 1px solid var(--border-default);
+      background: var(--bg-surface);
       color: var(--text-primary);
-      font-size: 24px;
-      font-weight: 500;
+      font-size: 19px;
+      font-weight: 600;
+      box-shadow: 0 1px 2px rgba(9, 9, 11, 0.05), inset 0 -1px 0 var(--border-default);
       cursor: pointer;
       display: flex;
       align-items: center;
       justify-content: center;
       user-select: none;
-      transition: background-color 0.12s ease, transform 0.1s ease;
+      transition: background-color 0.1s ease, transform 0.08s ease, box-shadow 0.08s ease;
+    }
+
+    .key-btn:hover {
+      background: #FAFAFA;
+      border-color: var(--border-strong);
     }
 
     .key-btn:active {
-      background: #E2E4E9;
-      transform: scale(0.95);
+      background: var(--bg-subtle);
+      transform: translateY(1px);
+      box-shadow: none;
     }
 
     .key-btn.key-muted {
-      font-size: 14px;
+      font-size: 13.5px;
       font-weight: 600;
       color: var(--text-secondary);
-      background: transparent;
-      border-color: transparent;
+      background: var(--bg-subtle);
+      box-shadow: none;
     }
 
-    .key-btn.key-muted:active {
-      background: rgba(15, 23, 42, 0.05);
+    .key-btn.key-muted:hover {
+      background: var(--bg-hover);
+      color: var(--text-primary);
+    }
+
+    .pin-trust-footer {
+      width: 100%;
+      margin-top: 4px;
+      padding-top: 14px;
+      border-top: 1px solid var(--divider-row);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      font-size: 12px;
+      font-weight: 500;
+      color: var(--text-muted);
     }
 
     .primary-btn {
       height: 44px;
       padding: 0 18px;
-      border-radius: 12px;
+      border-radius: 11px;
       border: none;
-      background: var(--accent);
+      background: var(--brand-dark);
       color: #FFFFFF;
-      font-size: 15px;
+      font-size: 14.5px;
       font-weight: 600;
+      box-shadow: 0 1px 2px rgba(9, 9, 11, 0.12);
       cursor: pointer;
       flex-shrink: 0;
-      transition: background-color 0.15s ease, opacity 0.15s ease;
+      transition: background-color 0.14s ease, transform 0.08s ease;
     }
 
     .primary-btn:hover {
-      background: var(--accent-hover);
+      background: var(--brand-dark-hover);
     }
 
     .primary-btn:active {
-      opacity: 0.88;
+      transform: translateY(1px);
     }
 
     .admin-login-box {
@@ -534,9 +684,9 @@
       width: 100%;
       height: 46px;
       padding: 0 44px 0 14px;
-      border-radius: 12px;
-      border: 1px solid var(--border-hairline);
-      background: var(--bg-subtle);
+      border-radius: 11px;
+      border: 1.5px solid var(--border-strong);
+      background: #FAFAFA;
       color: var(--text-primary);
       font-size: 16px;
       outline: none;
@@ -565,11 +715,11 @@
     }
 
     .admin-eye-btn:hover {
-      background: rgba(15, 23, 42, 0.05);
+      background: var(--bg-subtle);
       color: var(--text-primary);
     }
 
-    /* ===== MAIN WORKSPACE (MOBILE 1 CỘT -> DESKTOP 2 CỘT CHUẨN SAAS/APPLE) ===== */
+    /* ===== MAIN WORKSPACE (MOBILE 1 CỘT -> DESKTOP 2 CỘT NOTION/APPLE) ===== */
     .main-view {
       flex: 1;
       display: flex;
@@ -592,13 +742,13 @@
     @media (min-width: 860px) {
       .main-view {
         display: grid;
-        grid-template-columns: 356px minmax(0, 1fr);
-        gap: 22px;
+        grid-template-columns: 360px minmax(0, 1fr);
+        gap: 24px;
         align-items: start;
       }
       .left-pane {
         position: sticky;
-        top: calc(70px + var(--safe-top));
+        top: calc(76px + var(--safe-top));
       }
       .desktop-empty-state {
         display: flex;
@@ -606,10 +756,10 @@
         align-items: center;
         justify-content: center;
         text-align: center;
-        min-height: 360px;
-        padding: 40px 28px;
+        min-height: 390px;
+        padding: 44px 32px;
         background: var(--bg-surface);
-        border: 1px solid var(--border-hairline);
+        border: 1px solid var(--border-default);
         border-radius: var(--radius-xl);
         box-shadow: var(--shadow-card);
         gap: 12px;
@@ -617,29 +767,50 @@
       .desktop-empty-icon {
         width: 56px;
         height: 56px;
-        border-radius: 16px;
-        background: var(--accent-soft);
-        color: var(--accent);
+        border-radius: 14px;
+        background: var(--bg-subtle);
+        border: 1px solid var(--border-default);
+        color: var(--text-primary);
         display: flex;
         align-items: center;
         justify-content: center;
       }
       .desktop-empty-title {
         margin: 0;
-        font-size: 18px;
+        font-size: 19px;
         font-weight: 700;
+        letter-spacing: -0.02em;
         color: var(--text-primary);
       }
       .desktop-empty-desc {
         margin: 0;
-        max-width: 340px;
+        max-width: 360px;
         font-size: 14px;
         color: var(--text-secondary);
-        line-height: 1.5;
+        line-height: 1.55;
+      }
+      .kbd-hints {
+        display: flex;
+        align-items: center;
+        gap: 14px;
+        margin-top: 6px;
+        font-size: 12px;
+        color: var(--text-muted);
+      }
+      .kbd-cap {
+        display: inline-block;
+        padding: 2px 7px;
+        border-radius: 6px;
+        border: 1px solid var(--border-strong);
+        background: var(--bg-subtle);
+        color: var(--text-primary);
+        font-weight: 600;
+        font-size: 11px;
+        margin-right: 4px;
       }
     }
 
-    /* ===== IOS SPOTLIGHT SEARCH ===== */
+    /* ===== SPOTLIGHT SEARCH ===== */
     .search-section {
       display: flex;
       flex-direction: column;
@@ -657,19 +828,19 @@
       min-width: 0;
       height: 46px;
       padding: 0 6px 0 12px;
-      border-radius: var(--radius-lg);
-      border: 1px solid var(--border-hairline);
+      border-radius: 12px;
+      border: 1.5px solid var(--border-strong);
       background: var(--bg-surface);
-      box-shadow: var(--shadow-card);
+      box-shadow: var(--shadow-sm);
       display: flex;
       align-items: center;
       gap: 8px;
-      transition: border-color 0.15s ease, box-shadow 0.15s ease;
+      transition: border-color 0.14s ease, box-shadow 0.14s ease;
     }
 
     .input-wrap:focus-within {
-      border-color: var(--accent);
-      box-shadow: 0 0 0 3px rgba(0, 102, 204, 0.12);
+      border-color: var(--brand-dark);
+      box-shadow: 0 0 0 3px rgba(24, 24, 27, 0.08);
     }
 
     .search-icon-lead {
@@ -706,7 +877,7 @@
     .inner-icon-btn {
       width: 32px;
       height: 32px;
-      border-radius: 50%;
+      border-radius: 8px;
       border: none;
       background: transparent;
       color: var(--text-secondary);
@@ -725,22 +896,23 @@
     .inner-icon-btn.clear-btn {
       width: 24px;
       height: 24px;
-      background: rgba(118, 118, 128, 0.18);
+      border-radius: 50%;
+      background: var(--bg-hover);
       color: var(--text-primary);
       margin-right: 2px;
     }
 
     .search-submit-btn {
       height: 46px;
-      padding: 0 16px;
-      border-radius: var(--radius-lg);
+      padding: 0 18px;
+      border-radius: 12px;
       font-size: 14.5px;
     }
 
     /* LIVE AUTOCOMPLETE DROPDOWN */
     .live-suggest-box {
       background: var(--bg-surface);
-      border: 1px solid var(--border-hairline);
+      border: 1px solid var(--border-default);
       border-radius: var(--radius-lg);
       box-shadow: var(--shadow-elevated);
       overflow: hidden;
@@ -749,12 +921,14 @@
     }
 
     .live-suggest-header {
-      font-size: 12px;
+      font-size: 11.5px;
       font-weight: 600;
-      color: var(--text-secondary);
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--text-muted);
       padding: 9px 14px 7px;
       border-bottom: 1px solid var(--divider-row);
-      background: #FAFAFC;
+      background: #FAFAFA;
     }
 
     .suggest-item {
@@ -820,47 +994,99 @@
       text-overflow: ellipsis;
     }
 
-    /* ===== RECENT HISTORY CHIPS ===== */
+    /* ===== RECENT HISTORY LIST (DẠNG HÀNG CONTACT SANG TRỌNG) ===== */
     .recent-bar {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-default);
+      border-radius: var(--radius-lg);
+      box-shadow: var(--shadow-sm);
+      overflow: hidden;
       display: flex;
       flex-direction: column;
-      gap: 8px;
-      padding: 12px 14px;
-      background: var(--bg-surface);
-      border: 1px solid var(--border-hairline);
-      border-radius: var(--radius-lg);
-      box-shadow: var(--shadow-card);
     }
 
     .recent-title {
-      font-size: 12px;
+      font-size: 11.5px;
       font-weight: 600;
-      color: var(--text-secondary);
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--text-muted);
+      padding: 10px 14px 8px;
+      border-bottom: 1px solid var(--divider-row);
+      background: #FAFAFA;
     }
 
     .recent-chips {
       display: flex;
-      gap: 6px;
-      flex-wrap: wrap;
+      flex-direction: column;
     }
 
     .recent-chip {
-      height: 32px;
-      padding: 0 12px;
-      border-radius: 999px;
-      border: 1px solid var(--border-hairline);
-      background: var(--bg-subtle);
+      width: 100%;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 9px 14px;
+      border: none;
+      border-bottom: 1px solid var(--divider-row);
+      background: var(--bg-surface);
       color: var(--text-primary);
-      font-size: 13px;
-      font-weight: 500;
+      text-align: left;
       cursor: pointer;
-      transition: background-color 0.12s ease, color 0.12s ease;
+      transition: background-color 0.12s ease;
+    }
+
+    .recent-chip:last-child {
+      border-bottom: none;
     }
 
     .recent-chip:hover,
     .recent-chip:active {
-      background: var(--accent-soft);
-      color: var(--accent);
+      background: var(--bg-subtle);
+    }
+
+    .recent-mini-avatar {
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      background: var(--bg-subtle);
+      border: 1px solid var(--border-default);
+      color: var(--text-primary);
+      font-size: 11px;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .recent-chip-info {
+      flex: 1;
+      min-width: 0;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .recent-chip-name {
+      font-size: 13.5px;
+      font-weight: 600;
+      color: var(--text-primary);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .recent-chip-sub {
+      font-size: 12px;
+      color: var(--text-muted);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .recent-chevron {
+      color: var(--text-muted);
+      flex-shrink: 0;
     }
 
     /* ===== SPEAKING BAR, RESET ROW & NOTICE ===== */
@@ -871,11 +1097,12 @@
       gap: 10px;
       padding: 9px 12px;
       border-radius: 12px;
-      border: 1px solid rgba(0, 102, 204, 0.18);
+      border: 1px solid #BFDBFE;
       background: var(--accent-soft);
       color: var(--accent);
       font-size: 13px;
       font-weight: 600;
+      box-shadow: var(--shadow-sm);
     }
 
     .speaking-left {
@@ -894,11 +1121,11 @@
     .stop-speak-btn {
       height: 28px;
       padding: 0 11px;
-      border-radius: 8px;
-      border: 1px solid rgba(0, 102, 204, 0.25);
+      border-radius: 7px;
+      border: 1px solid #BFDBFE;
       background: var(--bg-surface);
       color: var(--accent);
-      font-size: 12.5px;
+      font-size: 12px;
       font-weight: 600;
       cursor: pointer;
       flex-shrink: 0;
@@ -907,9 +1134,9 @@
     .status-notice {
       padding: 10px 14px;
       background: var(--bg-surface);
-      border: 1px solid var(--border-hairline);
+      border: 1px solid var(--border-default);
       border-radius: 12px;
-      box-shadow: var(--shadow-card);
+      box-shadow: var(--shadow-sm);
       font-size: 13.5px;
       font-weight: 500;
       color: var(--text-secondary);
@@ -917,7 +1144,7 @@
     }
 
     .status-notice.is-phonetic {
-      border-color: rgba(146, 64, 14, 0.18);
+      border-color: var(--semantic-admin-border);
       background: var(--semantic-admin-soft);
       color: var(--semantic-admin);
     }
@@ -932,41 +1159,42 @@
       display: inline-flex;
       align-items: center;
       gap: 5px;
-      height: 30px;
-      padding: 0 11px;
-      border-radius: 999px;
-      border: 1px solid var(--border-hairline);
+      height: 32px;
+      padding: 0 12px;
+      border-radius: 9px;
+      border: 1px solid var(--border-default);
       background: var(--bg-surface);
       color: var(--text-secondary);
       font-size: 12.5px;
       font-weight: 600;
-      box-shadow: var(--shadow-card);
+      box-shadow: var(--shadow-sm);
       cursor: pointer;
     }
 
     .reset-btn:hover {
-      color: var(--accent);
-      border-color: rgba(0, 102, 204, 0.25);
+      background: var(--bg-subtle);
+      color: var(--text-primary);
+      border-color: var(--border-strong);
     }
 
-    /* ===== CANDIDATE LIST (TRÙNG TÊN / GỢI Ý GẦN ĐÚNG) ===== */
+    /* ===== CANDIDATE LIST ===== */
     .candidate-list {
       background: var(--bg-surface);
-      border: 1px solid var(--border-hairline);
+      border: 1px solid var(--border-default);
       border-radius: var(--radius-lg);
-      box-shadow: var(--shadow-card);
+      box-shadow: var(--shadow-sm);
       overflow: hidden;
       display: flex;
       flex-direction: column;
     }
 
     .candidate-header-note {
-      font-size: 12.5px;
+      font-size: 12px;
       font-weight: 600;
       color: var(--text-secondary);
       padding: 10px 14px;
       border-bottom: 1px solid var(--divider-row);
-      background: #FAFAFC;
+      background: #FAFAFA;
     }
 
     .candidate-item {
@@ -994,7 +1222,7 @@
     }
 
     .candidate-line {
-      font-size: 15px;
+      font-size: 14.5px;
       font-weight: 600;
       color: var(--text-primary);
       line-height: 1.35;
@@ -1010,22 +1238,22 @@
       color: var(--text-secondary);
     }
 
-    /* ===== RESULT DETAIL CARD (IOS CONTACTS + 2-COL GRID TRÊN DESKTOP) ===== */
+    /* ===== RESULT DETAIL CARD (CHUẨN NOTION / APPLE CONTACTS TƯƠNG PHẢN CAO) ===== */
     .result-card {
       display: flex;
       flex-direction: column;
-      gap: 12px;
+      gap: 14px;
     }
 
     .result-header-card {
       background: var(--bg-surface);
-      border: 1px solid var(--border-hairline);
-      border-radius: var(--radius-lg);
+      border: 1px solid var(--border-default);
+      border-radius: var(--radius-xl);
       box-shadow: var(--shadow-card);
-      padding: 18px 16px;
+      padding: 20px 20px 18px;
       display: flex;
       flex-direction: column;
-      gap: 14px;
+      gap: 16px;
     }
 
     .result-identity-row {
@@ -1036,11 +1264,11 @@
     }
 
     .contact-avatar {
-      width: 54px;
-      height: 54px;
+      width: 56px;
+      height: 56px;
       border-radius: 50%;
-      background: #E8F1FB;
-      color: var(--accent);
+      background: var(--brand-dark);
+      color: #FFFFFF;
       font-size: 19px;
       font-weight: 700;
       letter-spacing: -0.02em;
@@ -1049,6 +1277,7 @@
       justify-content: center;
       flex-shrink: 0;
       user-select: none;
+      box-shadow: 0 4px 10px -2px rgba(24, 24, 27, 0.28);
     }
 
     .result-identity-text {
@@ -1061,9 +1290,9 @@
 
     .result-name {
       margin: 0;
-      font-size: 21px;
+      font-size: 22px;
       font-weight: 700;
-      letter-spacing: -0.02em;
+      letter-spacing: -0.025em;
       color: var(--text-primary);
       line-height: 1.25;
       word-break: break-word;
@@ -1089,48 +1318,49 @@
       justify-content: center;
       gap: 6px;
       height: 38px;
-      padding: 0 10px;
+      padding: 0 12px;
       border-radius: var(--radius-md);
-      border: 1px solid var(--border-hairline);
-      background: var(--bg-subtle);
+      border: 1px solid var(--border-strong);
+      background: var(--bg-surface);
       color: var(--text-primary);
       font-size: 13px;
       font-weight: 600;
       text-decoration: none;
+      box-shadow: var(--shadow-sm);
       cursor: pointer;
       white-space: nowrap;
-      transition: background-color 0.14s ease, color 0.14s ease, transform 0.1s ease;
+      transition: background-color 0.14s ease, border-color 0.14s ease, transform 0.08s ease;
     }
 
     .card-action-btn:hover {
-      background: #E9E9EF;
+      background: var(--bg-subtle);
     }
 
     .card-action-btn:active {
-      transform: scale(0.97);
+      transform: translateY(1px);
     }
 
     .card-action-btn.call-primary {
       background: var(--semantic-call-soft);
-      border-color: rgba(21, 128, 61, 0.22);
+      border-color: var(--semantic-call-border);
       color: var(--semantic-call);
     }
 
     .card-action-btn.call-primary:hover {
-      background: rgba(21, 128, 61, 0.14);
+      background: #D1FAE5;
     }
 
     .card-action-btn.copied {
-      background: var(--accent-soft);
-      border-color: rgba(0, 102, 204, 0.28);
-      color: var(--accent);
+      background: var(--brand-dark);
+      border-color: var(--brand-dark);
+      color: #FFFFFF;
     }
 
-    /* FIELD LIST: 1 CỘT TRÊN MOBILE, 2 CỘT GỌN SẠCH TRÊN TABLET/DESKTOP */
+    /* FIELD LIST: 1 CỘT TRÊN MOBILE, LƯỚI 2 CỘT SẮC NÉT TRÊN DESKTOP */
     .field-list {
       background: var(--bg-surface);
-      border: 1px solid var(--border-hairline);
-      border-radius: var(--radius-lg);
+      border: 1px solid var(--border-default);
+      border-radius: var(--radius-xl);
       box-shadow: var(--shadow-card);
       overflow: hidden;
       display: flex;
@@ -1142,7 +1372,7 @@
       flex-direction: column;
       justify-content: space-between;
       gap: 5px;
-      padding: 12px 14px 12px 11px;
+      padding: 13px 16px 13px 13px;
       border-bottom: 1px solid var(--divider-row);
       border-left: 3px solid transparent;
       background: var(--bg-surface);
@@ -1151,16 +1381,16 @@
     }
 
     .field-item:hover {
-      background: #FAFAFC;
+      background: #FAFAFA;
     }
 
     .field-item:active {
-      background: rgba(15, 23, 42, 0.03);
+      background: var(--bg-subtle);
     }
 
     .field-item.highlighted {
       border-left-color: var(--accent);
-      background: rgba(0, 102, 204, 0.055);
+      background: var(--accent-soft);
     }
 
     @media (max-width: 639px) {
@@ -1175,7 +1405,7 @@
         grid-template-columns: repeat(2, minmax(0, 1fr));
       }
       .field-item {
-        padding: 14px 16px 14px 13px;
+        padding: 15px 18px 15px 15px;
         border-right: 1px solid var(--divider-row);
         margin-bottom: -1px;
       }
@@ -1211,7 +1441,7 @@
       gap: 3px;
       padding: 1px 7px;
       border-radius: 999px;
-      background: var(--accent-soft);
+      background: #DBEAFE;
       color: var(--accent);
       font-size: 10.5px;
       font-weight: 600;
@@ -1226,6 +1456,7 @@
       padding: 1px 7px;
       border-radius: 999px;
       background: var(--semantic-danger-soft);
+      border: 1px solid var(--semantic-danger-border);
       color: var(--semantic-danger);
       font-size: 10.5px;
       font-weight: 700;
@@ -1234,7 +1465,7 @@
 
     .field-speak-hint {
       color: var(--text-muted);
-      opacity: 0.65;
+      opacity: 0.55;
       display: inline-flex;
       align-items: center;
       transition: color 0.14s ease, opacity 0.14s ease;
@@ -1285,30 +1516,31 @@
       height: 30px;
       padding: 0 10px;
       border-radius: 8px;
-      border: 1px solid var(--border-hairline);
-      background: var(--bg-subtle);
+      border: 1px solid var(--border-default);
+      background: var(--bg-surface);
       color: var(--text-primary);
       font-size: 12px;
       font-weight: 600;
       text-decoration: none;
+      box-shadow: var(--shadow-sm);
       cursor: pointer;
     }
 
     .action-mini-btn.call-btn {
       background: var(--semantic-call-soft);
-      border-color: rgba(21, 128, 61, 0.2);
+      border-color: var(--semantic-call-border);
       color: var(--semantic-call);
     }
 
     .action-mini-btn.copy-btn {
-      background: var(--accent-soft);
-      border-color: rgba(0, 102, 204, 0.18);
-      color: var(--accent);
+      background: var(--bg-subtle);
+      border-color: var(--border-strong);
+      color: var(--text-primary);
     }
 
     .action-mini-btn.copied {
-      background: var(--accent);
-      border-color: var(--accent);
+      background: var(--brand-dark);
+      border-color: var(--brand-dark);
       color: #FFFFFF;
     }
 
@@ -1316,7 +1548,7 @@
     .modal-backdrop {
       position: fixed;
       inset: 0;
-      background: rgba(15, 23, 42, 0.35);
+      background: rgba(9, 9, 11, 0.45);
       backdrop-filter: blur(4px);
       -webkit-backdrop-filter: blur(4px);
       display: flex;
@@ -1330,10 +1562,10 @@
       width: 100%;
       max-width: 480px;
       background: var(--bg-surface);
-      border: 1px solid var(--border-hairline);
+      border: 1px solid var(--border-default);
       border-radius: var(--radius-xl);
       box-shadow: var(--shadow-elevated);
-      padding: 20px;
+      padding: 22px;
       display: flex;
       flex-direction: column;
       gap: 12px;
@@ -1365,10 +1597,15 @@
   </style>
 </head>
 <body>
-  <!-- TOP BAR 1 HÀNG DÍNH TRÊN CÙNG -->
+  <!-- TOP BAR TƯƠNG PHẢN CAO CÓ LOGO NHẬN DIỆN -->
   <header class="top-bar">
     <div class="top-bar-inner">
       <div class="brand">
+        <div class="brand-mark" aria-hidden="true">
+          <svg class="ui-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H19a1 1 0 0 1 1 1v18a1 1 0 0 1-1 1H6.5a1 1 0 0 1 0-5H20" />
+          </svg>
+        </div>
         <div class="brand-title">Tra Cứu GV</div>
         <div class="brand-badges">
           <span id="recordCountLabel" class="count-pill">Đang kết nối</span>
@@ -1376,35 +1613,38 @@
         </div>
       </div>
       <div class="top-actions">
-        <button id="btnInstallPwa" class="icon-btn hidden" type="button" title="Cài ra màn hình chính" aria-label="Cài ứng dụng ra màn hình chính">
-          <svg class="ui-icon" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <button id="btnInstallPwa" class="top-btn hidden" type="button" title="Cài ra màn hình chính" aria-label="Cài ứng dụng ra màn hình chính">
+          <svg class="ui-icon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
             <path d="M12 3v12" />
             <path d="m7 10 5 5 5-5" />
             <path d="M5 21h14" />
           </svg>
+          <span class="top-btn-label">Cài app</span>
         </button>
-        <button id="btnSpeaker" class="icon-btn speaker-on" type="button" title="Bật loa đọc" aria-label="Bật hoặc tắt loa đọc">
+        <button id="btnSpeaker" class="top-btn speaker-on" type="button" title="Bật loa đọc" aria-label="Bật hoặc tắt loa đọc">
           <span id="speakerIcon" aria-hidden="true"></span>
-          <span id="speakerLabel" class="sr-only">Loa BẬT</span>
+          <span id="speakerLabel" class="top-btn-label">Loa bật</span>
         </button>
-        <button id="btnSync" class="icon-btn hidden" type="button" title="Đồng bộ dữ liệu mới nhất" aria-label="Đồng bộ lại">
-          <svg class="ui-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <button id="btnSync" class="top-btn hidden" type="button" title="Đồng bộ dữ liệu mới nhất" aria-label="Đồng bộ lại">
+          <svg class="ui-icon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
             <path d="M21 12a9 9 0 1 1-2.64-6.36" />
             <path d="M21 3v6h-6" />
           </svg>
+          <span class="top-btn-label">Đồng bộ</span>
         </button>
-        <button id="btnLockApp" class="icon-btn danger-tint hidden" type="button" title="Khóa phiên tra cứu" aria-label="Khóa phiên">
-          <svg class="ui-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <button id="btnLockApp" class="top-btn danger-tint hidden" type="button" title="Khóa phiên tra cứu" aria-label="Khóa phiên">
+          <svg class="ui-icon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
             <rect x="4" y="11" width="16" height="10" rx="2" />
             <path d="M8 11V7a4 4 0 0 1 8 0v4" />
           </svg>
+          <span class="top-btn-label">Khóa</span>
         </button>
       </div>
     </div>
   </header>
 
   <div class="app-shell">
-    <!-- LOADING SCREEN (SKELETON SHIMMER SÁNG DỊU) -->
+    <!-- LOADING SCREEN (SKELETON SHIMMER SÁNG) -->
     <section id="screenLoading" class="center-screen">
       <div class="state-card">
         <div class="skeleton-wrap" aria-hidden="true">
@@ -1415,11 +1655,11 @@
               <div class="skeleton-block" style="height: 12px; width: 45%;"></div>
             </div>
           </div>
-          <div class="skeleton-block" style="height: 44px; width: 100%; border-radius: 12px;"></div>
+          <div class="skeleton-block" style="height: 44px; width: 100%; border-radius: 11px;"></div>
           <div class="skeleton-block" style="height: 14px; width: 88%;"></div>
           <div class="skeleton-block" style="height: 14px; width: 72%;"></div>
         </div>
-        <div class="loading-caption">Đang kiểm tra bảo mật &amp; nạp dữ liệu...</div>
+        <div class="loading-caption">Đang xác thực bảo mật &amp; nạp dữ liệu...</div>
       </div>
     </section>
 
@@ -1427,7 +1667,7 @@
     <section id="screenClosed" class="center-screen hidden">
       <div class="state-card">
         <div class="closed-icon" aria-hidden="true">
-          <svg class="ui-icon" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+          <svg class="ui-icon" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
             <rect x="4" y="11" width="16" height="10" rx="2" />
             <path d="M8 11V7a4 4 0 0 1 8 0v4" />
           </svg>
@@ -1438,33 +1678,46 @@
       </div>
     </section>
 
-    <!-- PIN SCREEN -->
+    <!-- PIN SCREEN (CHUẨN APPLE ID / OTP NGÂN HÀNG TƯƠNG PHẢN CAO) -->
     <section id="screenPin" class="center-screen hidden">
       <div class="state-card" id="pinCard">
+        <div class="auth-brand-badge" aria-hidden="true">
+          <svg class="ui-icon" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" />
+            <path d="M9 12l2 2 4-4" />
+          </svg>
+        </div>
+
         <div class="pin-mode-tabs" role="tablist" aria-label="Chọn chế độ đăng nhập">
           <button id="tabModeUser" class="pin-mode-btn active" type="button">
-            <svg class="ui-icon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <svg class="ui-icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
               <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2" />
               <circle cx="12" cy="7" r="4" />
             </svg>
             <span>Tra cứu</span>
           </button>
           <button id="tabModeAdmin" class="pin-mode-btn" type="button">
-            <svg class="ui-icon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <svg class="ui-icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
               <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" />
             </svg>
             <span>Quản trị</span>
           </button>
         </div>
-        <h2 id="pinTitle" class="pin-title">Nhập mã PIN bảo vệ</h2>
-        <p id="pinSubtitle" class="pin-subtitle">Nhập 4 chữ số để mở danh bạ giảng viên</p>
+
+        <div class="pin-header-copy">
+          <h2 id="pinTitle" class="pin-title">Mở khóa danh bạ</h2>
+          <p id="pinSubtitle" class="pin-subtitle">Nhập mã PIN 4 chữ số để bắt đầu tra cứu</p>
+        </div>
+
         <div class="pin-dots" id="pinDots">
-          <div class="pin-dot"></div>
+          <div class="pin-dot active-slot"></div>
           <div class="pin-dot"></div>
           <div class="pin-dot"></div>
           <div class="pin-dot"></div>
         </div>
+
         <div id="pinError" class="pin-error"></div>
+
         <div class="keypad" id="keypad">
           <button class="key-btn" type="button" data-key="1">1</button>
           <button class="key-btn" type="button" data-key="2">2</button>
@@ -1475,16 +1728,17 @@
           <button class="key-btn" type="button" data-key="7">7</button>
           <button class="key-btn" type="button" data-key="8">8</button>
           <button class="key-btn" type="button" data-key="9">9</button>
-          <button class="key-btn key-muted" type="button" data-key="clear">Xóa</button>
+          <button class="key-btn key-muted" type="button" data-key="clear">Xóa hết</button>
           <button class="key-btn" type="button" data-key="0">0</button>
           <button class="key-btn key-muted" type="button" data-key="back" aria-label="Xóa một số">
-            <svg class="ui-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <svg class="ui-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
               <path d="M21 4H8l-7 8 7 8h13a2 2 0 0 0 2-2V6a2 2 0 0 0-2-2z" />
               <line x1="18" y1="9" x2="12" y2="15" />
               <line x1="12" y1="9" x2="18" y2="15" />
             </svg>
           </button>
         </div>
+
         <form id="adminLoginForm" class="admin-login-box hidden" autocomplete="off">
           <div class="admin-input-wrap">
             <input
@@ -1498,13 +1752,21 @@
           </div>
           <button class="primary-btn" type="submit">Mở chế độ Quản trị</button>
         </form>
+
+        <div class="pin-trust-footer">
+          <svg class="ui-icon" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <rect x="3" y="11" width="18" height="11" rx="2" ry="2" />
+            <path d="M7 11V7a5 5 0 0 1 10 0v4" />
+          </svg>
+          <span>Không lưu danh bạ trên máy • Tự khóa sau 15 phút</span>
+        </div>
       </div>
     </section>
 
-    <!-- MAIN APP SCREEN (2 CỘT TRÊN DESKTOP / 1 CỘT GỌN TRÊN MOBILE) -->
+    <!-- MAIN APP SCREEN (2 CỘT DESKTOP / 1 CỘT MOBILE) -->
     <main id="screenMain" class="main-view hidden">
       <div class="left-pane">
-        <!-- BỘ TÌM KIẾM IOS SPOTLIGHT -->
+        <!-- BỘ TÌM KIẾM SPOTLIGHT -->
         <section class="search-section" aria-label="Tìm kiếm giảng viên">
           <form id="manualForm" class="manual-bar" autocomplete="off">
             <div class="input-wrap">
@@ -1524,7 +1786,7 @@
               />
               <div class="input-inner-actions">
                 <button id="btnClearInput" class="inner-icon-btn clear-btn hidden" type="button" aria-label="Xóa nội dung tìm kiếm">
-                  <svg class="ui-icon" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <svg class="ui-icon" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                     <line x1="18" y1="6" x2="6" y2="18" />
                     <line x1="6" y1="6" x2="18" y2="18" />
                   </svg>
@@ -1568,7 +1830,7 @@
             <svg class="ui-icon" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
               <polyline points="15 18 9 12 15 6" />
             </svg>
-            <span>Tìm mới</span>
+            <span>Tìm giảng viên khác</span>
           </button>
         </div>
 
@@ -1578,15 +1840,15 @@
           <div id="recentChips" class="recent-chips"></div>
         </section>
 
-        <!-- DANH SÁCH CHỌN NHANH (>= 2 NGƯỜI HOẶC GỢI Ý GẦN ĐÚNG) -->
+        <!-- DANH SÁCH CHỌN NHANH -->
         <div id="candidateList" class="candidate-list hidden"></div>
       </div>
 
       <div class="right-pane">
-        <!-- TRẠNG THÁI CHỜ CHUYÊN NGHIỆP TRÊN MÀN HÌNH MÁY TÍNH -->
+        <!-- TRẠNG THÁI CHỜ CHUYÊN NGHIỆP TRÊN DESKTOP -->
         <section id="desktopEmptyState" class="desktop-empty-state" aria-live="polite">
           <div class="desktop-empty-icon" aria-hidden="true">
-            <svg class="ui-icon" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+            <svg class="ui-icon" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
               <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2" />
               <circle cx="9" cy="7" r="4" />
               <path d="M22 21v-2a4 4 0 0 0-3-3.87" />
@@ -1594,10 +1856,14 @@
             </svg>
           </div>
           <h2 class="desktop-empty-title">Chọn giảng viên để xem hồ sơ</h2>
-          <p id="emptyCountHint" class="desktop-empty-desc">Nhập họ tên, 4 số cuối điện thoại hoặc tên đơn vị ở cột bên trái. Chạm vào bất kỳ mục thông tin nào trong hồ sơ để nghe đọc rõ ràng.</p>
+          <p id="emptyCountHint" class="desktop-empty-desc">Nhập họ tên, 4 số cuối điện thoại hoặc tên đơn vị ở cột bên trái. Chạm vào bất kỳ mục thông tin nào để nghe đọc rõ ràng.</p>
+          <div class="kbd-hints">
+            <span><span class="kbd-cap">Enter</span>Tìm nhanh</span>
+            <span><span class="kbd-cap">Chạm dòng</span>Nghe đọc chi tiết</span>
+          </div>
         </section>
 
-        <!-- THẺ HỒ SƠ CHI TIẾT (CHẠM TỪNG DÒNG ĐỂ NGHE, KHÔNG LẶP THỪA) -->
+        <!-- THẺ HỒ SƠ CHI TIẾT -->
         <section id="resultCard" class="result-card hidden">
           <div class="result-header-card">
             <div class="result-identity-row">
@@ -1666,11 +1932,13 @@
 
       var SVG_ICONS = {
         speakerOn:
-          '<svg class="ui-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14"/></svg>',
+          '<svg class="ui-icon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14"/></svg>',
         speakerOff:
-          '<svg class="ui-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><line x1="23" y1="9" x2="17" y2="15"/><line x1="17" y1="9" x2="23" y2="15"/></svg>',
+          '<svg class="ui-icon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><line x1="23" y1="9" x2="17" y2="15"/><line x1="17" y1="9" x2="23" y2="15"/></svg>',
         speakerMini:
           '<svg class="ui-icon" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/></svg>',
+        chevronRight:
+          '<svg class="ui-icon recent-chevron" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"/></svg>',
         eyeOpen:
           '<svg class="ui-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>',
         eyeOff:
@@ -1834,17 +2102,22 @@
         scheduleIdleAutoLock();
       }
 
+      function setStatusPillState(text, mode) {
+        els.recordCountLabel.textContent = text;
+        els.recordCountLabel.classList.remove('is-ready', 'is-error');
+        if (mode === 'ready') els.recordCountLabel.classList.add('is-ready');
+        if (mode === 'error') els.recordCountLabel.classList.add('is-error');
+      }
+
       /* =====================================================================
-       * 1. PWA SETUP (ĐỒNG BỘ TÔNG SÁNG APPLE HIG)
+       * 1. PWA SETUP (ĐỒNG BỘ TƯƠNG PHẢN CAO)
        * ===================================================================== */
       function setupPwaAssets() {
         try {
           var svgIcon =
             '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">' +
-            '<rect width="512" height="512" rx="112" fill="#F5F5F7"/>' +
-            '<rect x="32" y="32" width="448" height="448" rx="92" fill="#FFFFFF" stroke="#E5E7EB" stroke-width="8"/>' +
-            '<circle cx="256" cy="256" r="168" fill="#0066CC"/>' +
-            '<path fill="#FFFFFF" d="M210 156h92c24 0 44 20 44 44v112c0 24-20 44-44 44h-92c-24 0-44-20-44-44V200c0-24 20-44 44-44zm24 54v22h68v-22h-68zm0 44v22h68v-22h-68zm0 44v22h48v-22h-48z"/>' +
+            '<rect width="512" height="512" rx="112" fill="#18181B"/>' +
+            '<path fill="#FFFFFF" d="M176 128h160c26 0 48 22 48 48v160c0 26-22 48-48 48H176c-26 0-48-22-48-48V176c0-26 22-48 48-48zm32 68v28h96v-28h-96zm0 56v28h96v-28h-96zm0 56v28h64v-28h-64z"/>' +
             '</svg>';
           var iconDataUrl = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(svgIcon);
 
@@ -1864,8 +2137,8 @@
             description: 'Tra cứu danh bạ giảng viên chuẩn xác & bảo mật',
             start_url: window.location.href,
             display: 'standalone',
-            background_color: '#F5F5F7',
-            theme_color: '#F5F5F7',
+            background_color: '#F7F7F8',
+            theme_color: '#F7F7F8',
             lang: 'vi',
             icons: [
               { src: iconDataUrl, sizes: '192x192', type: 'image/svg+xml', purpose: 'any' },
@@ -1957,6 +2230,7 @@
           var rem = Math.ceil((state.pinLockUntilMs - Date.now()) / 1000);
           if (rem <= 0) {
             clearPinLockCountdown();
+            els.pinDots.classList.remove('is-error');
             els.pinError.textContent = 'Đã hết thời gian tạm khóa. Bạn có thể nhập lại mã PIN.';
             return;
           }
@@ -2014,13 +2288,14 @@
       function setAuthMode(mode) {
         state.authMode = mode === 'ADMIN' ? 'ADMIN' : 'USER';
         state.pinInput = '';
+        els.pinDots.classList.remove('is-error');
         renderPinDots();
         els.pinError.textContent = '';
 
         if (state.authMode === 'ADMIN') {
           els.tabModeUser.classList.remove('active');
           els.tabModeAdmin.classList.add('admin-active');
-          els.pinTitle.textContent = 'Đăng nhập Quản trị viên';
+          els.pinTitle.textContent = 'Xác thực Quản trị viên';
           els.pinSubtitle.textContent = 'Nhập mã Quản trị để mở toàn bộ dữ liệu (bao gồm cột mật)';
           els.pinDots.classList.add('hidden');
           els.keypad.classList.add('hidden');
@@ -2034,8 +2309,8 @@
         } else {
           els.tabModeAdmin.classList.remove('admin-active');
           els.tabModeUser.classList.add('active');
-          els.pinTitle.textContent = 'Nhập mã PIN bảo vệ';
-          els.pinSubtitle.textContent = 'Nhập 4 chữ số để mở danh bạ giảng viên';
+          els.pinTitle.textContent = 'Mở khóa danh bạ';
+          els.pinSubtitle.textContent = 'Nhập mã PIN 4 chữ số để bắt đầu tra cứu';
           els.pinDots.classList.remove('hidden');
           els.keypad.classList.remove('hidden');
           els.adminLoginForm.classList.add('hidden');
@@ -2051,7 +2326,7 @@
         clearPinLockCountdown();
         setAuthMode('USER');
         els.pinError.textContent = reasonMessage || 'Đã khóa phiên tra cứu.';
-        els.recordCountLabel.textContent = 'Đã khóa';
+        setStatusPillState('Đang khóa', 'pending');
         els.btnSync.classList.add('hidden');
         els.btnLockApp.classList.add('hidden');
         showScreen('pin');
@@ -2122,7 +2397,7 @@
         if (!forceRefresh && !savedToken) {
           clearPinLockCountdown();
           setAuthMode('USER');
-          els.recordCountLabel.textContent = 'Đang kết nối';
+          setStatusPillState('Phiên bảo mật', 'pending');
           els.btnSync.classList.add('hidden');
           els.btnLockApp.classList.add('hidden');
           showScreen('pin');
@@ -2143,7 +2418,7 @@
 
         var canSendHash = Boolean(!forceRefresh && !state.isAdmin && state.records.length > 0 && state.currentDataHash);
         showScreen('loading');
-        els.recordCountLabel.textContent = forceRefresh ? 'Đang đồng bộ' : 'Đang kết nối';
+        setStatusPillState(forceRefresh ? 'Đang đồng bộ' : 'Đang kết nối', 'pending');
         callBackendApi({
           action: 'initApp',
           pinToken: savedToken,
@@ -2167,12 +2442,14 @@
           removeSessionItem(STORAGE_RECENT_KEY);
           clearSensitiveMemoryState();
           els.closedMessage.textContent = (res && res.message) || 'Đã xảy ra lỗi kết nối.';
-          els.recordCountLabel.textContent =
+          setStatusPillState(
             res && res.status === 'NO_API_URL'
               ? 'Thiếu API_URL'
               : res && res.status === 'CONFIG_ERROR'
                 ? 'Lỗi cấu hình'
-                : 'Lỗi';
+                : 'Lỗi kết nối',
+            'error'
+          );
           els.btnSync.classList.add('hidden');
           els.btnLockApp.classList.add('hidden');
           showScreen('closed');
@@ -2184,7 +2461,7 @@
           removeSessionItem(STORAGE_RECENT_KEY);
           clearSensitiveMemoryState();
           els.closedMessage.textContent = res.message || 'Hệ thống tra cứu đang tạm đóng';
-          els.recordCountLabel.textContent = 'Tạm đóng';
+          setStatusPillState('Tạm đóng', 'error');
           els.btnSync.classList.add('hidden');
           els.btnLockApp.classList.add('hidden');
           showScreen('closed');
@@ -2196,7 +2473,7 @@
             if (!els.screenMain.classList.contains('hidden') || state.pinVerifying) {
               return;
             }
-            els.recordCountLabel.textContent = 'Cần PIN';
+            setStatusPillState('Phiên bảo mật', 'pending');
             return;
           }
           removeSessionItem(STORAGE_PIN_TOKEN_KEY);
@@ -2205,7 +2482,7 @@
           clearPinLockCountdown();
           setAuthMode('USER');
           els.pinError.textContent = res.message || '';
-          els.recordCountLabel.textContent = 'Cần PIN';
+          setStatusPillState('Phiên bảo mật', 'pending');
           els.btnSync.classList.add('hidden');
           els.btnLockApp.classList.add('hidden');
           showScreen('pin');
@@ -2220,8 +2497,9 @@
 
         if (res.status === 'PIN_LOCKED') {
           state.pinInput = '';
+          els.pinDots.classList.add('is-error');
           renderPinDots();
-          els.recordCountLabel.textContent = 'Tạm khóa';
+          setStatusPillState('Tạm khóa', 'error');
           els.btnSync.classList.add('hidden');
           els.btnLockApp.classList.add('hidden');
           startPinLockCountdown(res.retryAfterSeconds, 'Tạm khóa xác thực');
@@ -2235,6 +2513,7 @@
         if (res.status === 'INVALID_PIN') {
           clearPinLockCountdown();
           state.pinInput = '';
+          els.pinDots.classList.add('is-error');
           renderPinDots();
           els.pinError.textContent = res.message || 'Mã xác thực không đúng.';
           els.pinCard.classList.remove('shake');
@@ -2246,10 +2525,11 @@
 
         if (res.status === 'NOT_MODIFIED') {
           clearPinLockCountdown();
+          els.pinDots.classList.remove('is-error');
           if (res.pinToken) {
             setSessionItem(STORAGE_PIN_TOKEN_KEY, res.pinToken);
           }
-          els.recordCountLabel.textContent = state.records.length + ' hồ sơ';
+          setStatusPillState(state.records.length + ' hồ sơ', 'ready');
           els.btnSync.classList.remove('hidden');
           els.btnLockApp.classList.remove('hidden');
           if (els.screenMain.classList.contains('hidden')) {
@@ -2263,6 +2543,7 @@
 
         if (res.status === 'OK') {
           clearPinLockCountdown();
+          els.pinDots.classList.remove('is-error');
           if (res.pinToken) {
             setSessionItem(STORAGE_PIN_TOKEN_KEY, res.pinToken);
           }
@@ -2278,10 +2559,11 @@
         var flowOpts = opts || {};
         state.pinVerifying = false;
         if (flowOpts.isBgEmptyTokenCheck && !els.screenPin.classList.contains('hidden')) {
-          els.recordCountLabel.textContent = 'Cần PIN';
+          setStatusPillState('Phiên bảo mật', 'pending');
           return;
         }
         els.closedMessage.textContent = (err && err.message) || 'Không thể kết nối máy chủ API Apps Script.';
+        setStatusPillState('Mất kết nối', 'error');
         els.btnSync.classList.add('hidden');
         els.btnLockApp.classList.add('hidden');
         showScreen('closed');
@@ -2293,10 +2575,11 @@
       function renderPinDots() {
         var dots = els.pinDots.children;
         for (var i = 0; i < dots.length; i++) {
+          dots[i].classList.remove('filled', 'active-slot');
           if (i < state.pinInput.length) {
             dots[i].classList.add('filled');
-          } else {
-            dots[i].classList.remove('filled');
+          } else if (i === state.pinInput.length && !state.pinVerifying) {
+            dots[i].classList.add('active-slot');
           }
         }
       }
@@ -2304,6 +2587,7 @@
       function verifyCredentials(pinOrPass, mode) {
         if (state.pinVerifying) return;
         state.pinVerifying = true;
+        renderPinDots();
         els.pinError.textContent =
           mode === 'ADMIN' ? 'Đang xác thực quyền Quản trị...' : 'Đang kiểm tra mã PIN...';
 
@@ -2329,6 +2613,7 @@
       function handlePinKey(key) {
         if (state.pinVerifying) return;
         if (state.pinLockUntilMs && Date.now() < state.pinLockUntilMs) return;
+        els.pinDots.classList.remove('is-error');
         els.pinError.textContent = '';
 
         if (key === 'clear') {
@@ -2582,7 +2867,7 @@
           };
         });
 
-        els.recordCountLabel.textContent = state.records.length + ' hồ sơ';
+        setStatusPillState(state.records.length + ' hồ sơ', 'ready');
         els.emptyCountHint.textContent =
           'Danh bạ đang sẵn sàng ' +
           state.records.length +
@@ -2903,7 +3188,6 @@
         if (name.indexOf('google') !== -1) score += 80;
         if (name.indexOf('online') !== -1) score += 40;
         if (name.indexOf('linh') !== -1) score += 30;
-        // Giọng Microsoft An cục bộ cũ nghe cứng và hay nuốt âm -> hạ ưu tiên dưới mọi giọng Google/Natural
         if (/\ban\b/.test(name) && !/(natural|neural)/.test(name)) score -= 15;
         return score;
       }
@@ -2940,14 +3224,14 @@
           els.btnSpeaker.classList.add('speaker-on');
           els.btnSpeaker.classList.remove('speaker-off');
           els.speakerIcon.innerHTML = SVG_ICONS.speakerOn;
-          els.speakerLabel.textContent = 'Loa BẬT';
+          els.speakerLabel.textContent = 'Loa bật';
           els.btnSpeaker.setAttribute('title', 'Loa đọc đang bật (chạm để tắt)');
           els.btnSpeaker.setAttribute('aria-label', 'Loa đọc đang bật, chạm để tắt');
         } else {
           els.btnSpeaker.classList.remove('speaker-on');
           els.btnSpeaker.classList.add('speaker-off');
           els.speakerIcon.innerHTML = SVG_ICONS.speakerOff;
-          els.speakerLabel.textContent = 'Loa TẮT';
+          els.speakerLabel.textContent = 'Loa tắt';
           els.btnSpeaker.setAttribute('title', 'Loa đọc đang tắt (chạm để bật)');
           els.btnSpeaker.setAttribute('aria-label', 'Loa đọc đang tắt, chạm để bật');
         }
@@ -3125,7 +3409,6 @@
           }
         }
 
-        // Nếu vừa gọi cancel() -> chờ 70ms cho audio pipeline giải phóng để tránh nuốt 0.4s đầu tiên
         if (wasBusy) {
           state.speechStartTimer = setTimeout(dispatchSpeak, 70);
         } else {
@@ -3280,7 +3563,30 @@
           var chip = document.createElement('button');
           chip.type = 'button';
           chip.className = 'recent-chip';
-          chip.textContent = entry.nameDisplay;
+
+          var avatarMini = document.createElement('span');
+          avatarMini.className = 'recent-mini-avatar';
+          avatarMini.textContent = computeInitials(entry.nameDisplay);
+
+          var infoCol = document.createElement('span');
+          infoCol.className = 'recent-chip-info';
+
+          var nameSpan = document.createElement('span');
+          nameSpan.className = 'recent-chip-name';
+          nameSpan.textContent = entry.nameDisplay;
+          infoCol.appendChild(nameSpan);
+
+          if (isMeaningfulValue(entry.unitDisplay)) {
+            var subSpan = document.createElement('span');
+            subSpan.className = 'recent-chip-sub';
+            subSpan.textContent = entry.unitDisplay;
+            infoCol.appendChild(subSpan);
+          }
+
+          chip.appendChild(avatarMini);
+          chip.appendChild(infoCol);
+          chip.insertAdjacentHTML('beforeend', SVG_ICONS.chevronRight);
+
           (function (selected) {
             chip.addEventListener('click', function () {
               selectSingleLecturer(selected);
@@ -3463,7 +3769,7 @@
       }
 
       /* =====================================================================
-       * 9. HỘI THOẠI & HIỂN THỊ KẾT QUẢ THƯƠNG MẠI (KHÔNG LẶP THỪA)
+       * 9. HỘI THOẠI & HIỂN THỊ KẾT QUẢ THƯƠNG MẠI
        * ===================================================================== */
       function showStatusNotice(text, isPhoneticStyle) {
         if (!text) {
@@ -3783,7 +4089,6 @@
 
       function buildNaturalSummarySpeech(entry) {
         var defaultCols = resolveDefaultHeaders();
-        // Đệm chữ "Giảng viên " đầu câu để nếu loa mới khởi động không bao giờ nuốt họ/tên
         var spokenParts = ['Giảng viên ' + expandAbbreviationsForSpeech(entry.nameDisplay)];
 
         for (var i = 0; i < defaultCols.length; i++) {
@@ -4036,7 +4341,6 @@
         var speechVal = formatValueForSpeech(displayVal, headerName);
         var speechLabel = formatColumnLabelForSpeech(headerName);
 
-        // Luôn đọc kèm tên trường ở đầu ("Ngày sinh là, ngày mùng tám...") để tuyệt đối không nuốt âm nội dung chính
         var spokenSentence = speechLabel + ' là, ' + speechVal;
         speakText(spokenSentence, false, false, formatShortFieldLabel(headerName) + ': ' + displayVal);
 
